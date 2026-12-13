@@ -66,7 +66,22 @@ export function ProductCatalog({
         })}
       </div>
 
-      <div className="mt-10 flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
+      <div className="mt-8 grid gap-4 border border-border bg-background p-5 sm:grid-cols-3">
+        <div>
+          <p className="font-mono text-xs text-primary">01 · DRAWING & SAMPLE MATCH</p>
+          <p className="mt-1 text-sm text-muted-foreground">Components machined from customer blueprints, STEP files or physical reference samples.</p>
+        </div>
+        <div>
+          <p className="font-mono text-xs text-primary">02 · VERIFIED MATERIALS</p>
+          <p className="mt-1 text-sm text-muted-foreground">Carbon steel, alloy steel, cast iron, aluminum alloys, steel tubing, brass and copper.</p>
+        </div>
+        <div>
+          <p className="font-mono text-xs text-primary">03 · TURNAROUND & OUTPUT</p>
+          <p className="mt-1 text-sm text-muted-foreground">~45-day standard batch lead time supported by 300,000-500,000 pcs monthly plant capacity.</p>
+        </div>
+      </div>
+
+      <div className="mt-8 flex flex-col gap-6 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
         <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-x-6 gap-y-2">
           {tabs.map((t) => (
             <button
