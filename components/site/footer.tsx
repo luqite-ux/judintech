@@ -24,7 +24,8 @@ export function SiteFooter({
             className="h-24 w-24 object-contain"
             width={96}
             height={96}
-            loading="lazy"
+            loading="eager"
+            fetchPriority="high"
           />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Precision CNC mechanical components for woodworking and textile machinery, made from your drawings or samples in Xinchang, Zhejiang.

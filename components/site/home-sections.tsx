@@ -130,7 +130,7 @@ export function FeaturedProducts({
   )
 }
 
-export function CaseGrid({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
+export function CaseGrid({ headingLevel = 'h3', priority = false }: { headingLevel?: 'h2' | 'h3'; priority?: boolean }) {
   const H = headingLevel
   return (
     <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
@@ -138,7 +138,15 @@ export function CaseGrid({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }
         <Reveal as="li" key={c.slug} delay={i * 80}>
           <article className="flex h-full flex-col">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.image} alt={c.title} className="aspect-square w-full object-contain" width={1200} height={1200} loading="lazy" />
+            <img
+              src={c.image}
+              alt={c.title}
+              className="aspect-square w-full object-contain"
+              width={1200}
+              height={1200}
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : 'auto'}
+            />
             <div className="flex flex-1 flex-col border-t border-border pt-4">
               <p className="font-mono text-xs text-primary">{c.process}</p>
               <H className="mt-2 text-lg font-semibold leading-snug">{c.title}</H>
@@ -205,10 +213,12 @@ export function WorkshopGallery({
   items,
   headingLevel = 'h3',
   layout = 'bento5',
+  priority = false,
 }: {
   items: readonly WorkshopItem[]
   headingLevel?: 'h2' | 'h3'
   layout?: 'bento5' | 'grid4' | 'grid3' | 'grid2'
+  priority?: boolean
 }) {
   const H = headingLevel
   const ulClass =
@@ -231,7 +241,15 @@ export function WorkshopGallery({
         >
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.src} alt={p.alt} className="aspect-[4/3] w-full object-cover" width={1600} height={1200} loading="lazy" />
+            <img
+              src={p.src}
+              alt={p.alt}
+              className="aspect-[4/3] w-full object-cover"
+              width={1600}
+              height={1200}
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : 'auto'}
+            />
             <figcaption className="mt-3">
               <H className="text-base font-semibold">{p.title}</H>
               <p className="text-sm text-muted-foreground">{p.note}</p>
@@ -274,27 +292,40 @@ export function EquipmentWorkshop() {
 
 export function EquipmentTable() {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[36rem] border-collapse text-left">
-        <caption className="sr-only">Machine inventory</caption>
-        <thead>
-          <tr className="border-b border-foreground text-sm">
-            <th scope="col" className="py-3 pr-4 font-semibold">Equipment</th>
-            <th scope="col" className="py-3 pr-4 font-semibold">Qty</th>
-            <th scope="col" className="py-3 font-semibold">Role</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border">
-          {equipment.map((e) => (
-            <tr key={e.name}>
-              <th scope="row" className="py-4 pr-4 text-base font-medium">{e.name}</th>
-              <td className="py-4 pr-4 font-mono text-sm tabular-nums">{e.count}</td>
-              <td className="py-4 text-base text-muted-foreground">{e.role}</td>
+    <>
+      <ul className="divide-y divide-border border-y border-border md:hidden">
+        {equipment.map((e) => (
+          <li key={e.name} className="py-4">
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="text-base font-medium text-foreground">{e.name}</p>
+              <span className="shrink-0 font-mono text-sm tabular-nums text-primary">{e.count}</span>
+            </div>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{e.role}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto md:block">
+        <table className="w-full min-w-[36rem] border-collapse text-left">
+          <caption className="sr-only">Machine inventory</caption>
+          <thead>
+            <tr className="border-b border-foreground text-sm">
+              <th scope="col" className="py-3 pr-4 font-semibold">Equipment</th>
+              <th scope="col" className="py-3 pr-4 font-semibold">Qty</th>
+              <th scope="col" className="py-3 font-semibold">Role</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {equipment.map((e) => (
+              <tr key={e.name}>
+                <th scope="row" className="py-4 pr-4 text-base font-medium">{e.name}</th>
+                <td className="py-4 pr-4 font-mono text-sm tabular-nums">{e.count}</td>
+                <td className="py-4 text-base text-muted-foreground">{e.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   )
 }
 

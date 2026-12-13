@@ -34,9 +34,11 @@ export function AddToQuoteButton({
 export function ProductCard({
   product,
   categoryName,
+  priority = false,
 }: {
   product: StorefrontProduct
   categoryName?: string
+  priority?: boolean
 }) {
   return (
     <article className="group flex h-full flex-col bg-background">
@@ -48,7 +50,8 @@ export function ProductCard({
           className="aspect-square w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
           width={1200}
           height={1200}
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
         />
       </Link>
       <div className="flex flex-1 flex-col border-t border-border pt-4">

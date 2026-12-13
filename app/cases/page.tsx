@@ -38,7 +38,7 @@ export default async function CasesPage() {
       />
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <CaseGrid headingLevel="h2" />
+          <CaseGrid headingLevel="h2" priority />
         </div>
       </section>
       <section className="border-b border-border bg-background">

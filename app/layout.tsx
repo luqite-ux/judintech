@@ -141,7 +141,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             navLinks={navLinks}
             navItemStyles={navModule?.styles}
           />
-          <main id="main">{children}</main>
+          <main id="main">
+            <noscript>
+              <style dangerouslySetInnerHTML={{ __html: '[data-reveal]{opacity:1!important;transform:none!important}' }} />
+            </noscript>
+            {children}
+          </main>
           <SiteFooter tenant={tenant} categories={categories} navLinks={navLinks} />
           <QuoteDrawer />
           <SearchDialog products={productDtos} categories={categories} />

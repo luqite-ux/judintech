@@ -130,7 +130,7 @@ export function HeroCarousel({
               onClick={() => go(i)}
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === index}
-              className="flex size-7 items-center justify-center focus-visible:outline-2"
+              className="flex min-h-11 min-w-8 items-center justify-center px-1 focus-visible:outline-2"
             >
               <span className={cn('block h-1 transition-[width,background-color] duration-200', i === index ? 'w-6 bg-primary' : 'w-3 bg-border')} />
             </button>

@@ -71,7 +71,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           </Link>
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image} alt={p.name} className="aspect-square w-full object-contain" width={1400} height={1400} />
+            <img src={p.image} alt={p.name} className="aspect-square w-full object-contain" width={1400} height={1400} loading="eager" fetchPriority="high" />
             <div>
               <p className="font-mono text-xs text-primary">{cat?.name ?? p.category}</p>
               <h1 className="mt-3 text-balance text-3xl font-semibold leading-tight md:text-4xl">{p.name}</h1>

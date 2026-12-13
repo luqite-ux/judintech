@@ -61,7 +61,7 @@ export default async function QualityPage() {
             ))}
           </ol>
           <div className="mt-14">
-            <WorkshopGallery items={qcPhotos} headingLevel="h3" layout="grid3" />
+            <WorkshopGallery items={qcPhotos} headingLevel="h3" layout="grid3" priority />
           </div>
         </div>
       </section>

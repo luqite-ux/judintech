@@ -86,7 +86,7 @@ export function ProductCatalog({
               'lg:col-span-3'
             return (
               <li key={p.slug} className={colSpan}>
-                <ProductCard product={p} categoryName={catName[p.category]} />
+                <ProductCard product={p} categoryName={catName[p.category]} priority={idx < 3} />
               </li>
             )
           })}
@@ -96,7 +96,27 @@ export function ProductCatalog({
       {filtered.length > 0 && (
         <div className="mt-20">
           <h2 className="text-2xl font-semibold">Specification comparison</h2>
-          <div className="mt-6 overflow-x-auto">
+          <ul className="mt-6 grid gap-4 md:hidden">
+            {filtered.map((p) => (
+              <li key={p.slug} className="border border-border bg-background p-4">
+                <Link href={`/products/${p.slug}`} className="text-base font-semibold text-foreground hover:text-primary">
+                  {p.name}
+                </Link>
+                <p className="mt-1 font-mono text-xs text-primary">{catName[p.category] ?? p.category}</p>
+                <dl className="mt-3 space-y-1.5 text-sm">
+                  <div>
+                    <dt className="inline font-medium text-foreground">Process: </dt>
+                    <dd className="inline text-muted-foreground">{p.process}</dd>
+                  </div>
+                  <div>
+                    <dt className="inline font-medium text-foreground">Materials: </dt>
+                    <dd className="inline text-muted-foreground">{p.materials}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 hidden overflow-x-auto md:block">
             <table className="w-full min-w-[48rem] border-collapse text-left">
               <caption className="sr-only">Comparison of product series by category, process and materials</caption>
               <thead>

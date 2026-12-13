@@ -29,6 +29,7 @@ export function SiteHeader({
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const mobileBtnRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -43,6 +44,18 @@ export function SiteHeader({
     setMegaOpen(false)
     setMobileOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false)
+        mobileBtnRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
 
   const links = () => Array.from(panelRef.current?.querySelectorAll<HTMLAnchorElement>('a') ?? [])
 
@@ -74,7 +87,15 @@ export function SiteHeader({
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0" aria-label={`${brandLockup} home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoUrl} alt={brandLockup} className="h-12 w-12 object-contain" width={48} height={48} />
+          <img
+            src={logoUrl}
+            alt={brandLockup}
+            className="h-12 w-12 object-contain"
+            width={48}
+            height={48}
+            loading="eager"
+            fetchPriority="high"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden flex-1 items-center gap-1 lg:flex">
@@ -190,6 +211,7 @@ export function SiteHeader({
             Request Quote
           </Link>
           <button
+            ref={mobileBtnRef}
             type="button"
             className="inline-flex size-10 items-center justify-center lg:hidden"
             aria-expanded={mobileOpen}

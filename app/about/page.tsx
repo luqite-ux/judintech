@@ -65,7 +65,7 @@ export default async function AboutPage() {
       <section className="border-b border-border bg-background">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={verifiedAssets.workshop[0].src} alt={verifiedAssets.workshop[0].alt} className="aspect-[4/3] w-full object-cover" width={1600} height={1200} loading="lazy" />
+          <img src={verifiedAssets.workshop[0].src} alt={verifiedAssets.workshop[0].alt} className="aspect-[4/3] w-full object-cover" width={1600} height={1200} loading="eager" fetchPriority="high" />
           <div>
             <SectionHeading
               eyebrow="Plant"
