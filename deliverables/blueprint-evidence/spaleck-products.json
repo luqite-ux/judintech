@@ -1,0 +1,31 @@
+{
+  "key": "spaleck-products",
+  "kind": "peer-products",
+  "url": "https://www.spaleck.eu/precision-parts/",
+  "finalUrl": "https://www.spaleck.eu/precision-parts/",
+  "status": 200,
+  "checkedAt": "2026-12-13T06:08:10.970Z",
+  "screenshot": "deliverables/blueprint-evidence/spaleck-products-desktop.png",
+  "screenshotSha256": "ae9a9e0bf274986b194bb518fef71e5fe62fbd9c8a890aab8797c0530dcbc8f7",
+  "info": {
+    "title": "Precision parts from a Leading Supplier | SPALECK Since 1869",
+    "h1": "Precision parts",
+    "headings": [
+      "Precision parts",
+      "OUR CNC SUBCONTRACTING SERVICES",
+      "CNC machining",
+      "Turned parts",
+      "Milled parts",
+      "Long turned parts",
+      "CNC machining of large parts",
+      "3D CNC component measurement",
+      "Welded assemblies",
+      "Component assembly",
+      "Your experts for CNC parts",
+      "CNC Machining of Large Parts​",
+      "We are investing in our manufacturing operations. Growth since 1869.",
+      "Request Precision Parts Online",
+      "Contract Manufacturing for Precision Parts"
+    ]
+  }
+}

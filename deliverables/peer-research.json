@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "customerIndustry": "Precision CNC mechanical parts manufacturing for woodworking machinery, textile machinery, castings, tubing & non-standard metal fittings",
+  "products": [
+    "Feeder Stand Assembly",
+    "CNC Mechanical Parts Series",
+    "Machined Castings & Housings",
+    "Precision Machined Steel Tubes",
+    "CNC Aluminum Alloy Parts",
+    "Custom Hardware Components",
+    "Copper Lightning Rod & Grounding Fittings"
+  ],
+  "targetBuyers": [
+    "European woodworking machinery OEM procurement & assembly engineers (including Italian power-feeder buyers)",
+    "Domestic and international textile machinery equipment builders",
+    "Industrial OEM sourcing managers requiring drawing-based steel, cast-iron, aluminum & copper machined components"
+  ],
+  "userStyleReferences": [
+    {
+      "url": "https://antigravity.google/",
+      "checkedAt": "2026-12-13T06:06:11.620Z",
+      "status": 200,
+      "decision": "adopt-light-editorial-pacing",
+      "evidence": {
+        "path": "deliverables/blueprint-evidence/ref-antigravity-google.json",
+        "sha256": "d9e82c1a34ec39f1466812b587d6e9a30aaefc951587a3e6d3f6e038d4d7cf5b"
+      },
+      "screenshot": {
+        "path": "deliverables/blueprint-evidence/ref-antigravity-google-desktop.png",
+        "sha256": "d5c1ceae7d8ea53714f806c01a172a7aab63b75daf36250e661e9057a9f2eb5c"
+      },
+      "observation": "Pure crisp #FFFFFF background, generous margins, clean modern sans typography and clear primary/outline CTA contrast."
+    },
+    {
+      "url": "https://openai.com/index/gpt-6-astra/",
+      "checkedAt": "2026-12-13T06:06:17.158Z",
+      "status": 200,
+      "decision": "reject-dark-palette-keep-editorial-structure",
+      "evidence": {
+        "path": "deliverables/blueprint-evidence/ref-openai-astra.json",
+        "sha256": "67850aa0d5650818b07fcd0b07b99aa9e6cc640a3405f05107bbc29085d86d03"
+      },
+      "screenshot": {
+        "path": "deliverables/blueprint-evidence/ref-openai-astra-desktop.png",
+        "sha256": "11bb3da2c4c63260ed9d271c66d8f6fc795db44ec27a1b96e02029372bd36f44"
+      },
+      "observation": "Verified dark hero palette in Chromium; explicitly excluded dark surfaces per owner directive ('但是不要黑色调的'), retaining only crisp editorial grid discipline."
+    }
+  ],
+  "peers": [
+    {
+      "name": "JW Winco",
+      "url": "https://www.jwwinco.com/en-us/home",
+      "normalizedDomain": "jwwinco.com",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "United States / Germany (Ganter Group)",
+        "whyCompetitor": "Leading industrial mechanical standard components & machinery hardware supplier with structured technical product navigation.",
+        "sourceUrl": "https://www.jwwinco.com/en-us/home"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://www.jwwinco.com/en-us/home",
+          "observation": "Pure #ffffff header & product-group gateway with global search and clean engineering hierarchy.",
+          "checkedAt": "2026-12-13T06:06:23.698Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/jwwinco-home.json",
+            "sha256": "7adb245406e4354d6e3e0a367b45c760bc4f0ef4cc2a3832560d36e85b11d513",
+            "screenshot": "deliverables/blueprint-evidence/jwwinco-home-desktop.png",
+            "screenshotSha256": "0c95ff86fb20555e5c714daef9b47ac0627573e5ed0ceacfcad1ad9e1fe1ba90"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://www.jwwinco.com/en-us/home",
+          "observation": "Top navigation centers Products mega-menu, Service, Company, Search and RFQ cart.",
+          "checkedAt": "2026-12-13T06:06:23.698Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/jwwinco-home.json",
+            "sha256": "7adb245406e4354d6e3e0a367b45c760bc4f0ef4cc2a3832560d36e85b11d513"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://www.jwwinco.com/en-us/products",
+          "observation": "Grouped mechanical component families isolated cleanly on pure white backgrounds.",
+          "checkedAt": "2026-12-13T06:06:31.075Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/jwwinco-products.json",
+            "sha256": "94fed9771ad70869379e0c590379646ea52c9b687209e4d4275efb68e567cb5f",
+            "screenshot": "deliverables/blueprint-evidence/jwwinco-products-desktop.png",
+            "screenshotSha256": "a3ff5bd2c7d7dcc3a25afe09a7ee335e7a197351da07bf224660e57f63ee02c7"
+          }
+        }
+      ],
+      "homeSections": [
+        "hero product montage",
+        "grouped standard hardware catalog",
+        "engineering quick finder"
+      ],
+      "navigation": [
+        "Products",
+        "Service",
+        "Company",
+        "Search"
+      ],
+      "productTaxonomy": [
+        "Operating Parts",
+        "Clamping & Torque Elements",
+        "Machine Components"
+      ],
+      "adopt": [
+        "pure-white product grouping",
+        "Mega Menu visual categories",
+        "quick search & inquiry basket"
+      ],
+      "reject": [
+        "Cookiebot modal clutter",
+        "e-commerce instant checkout",
+        "US branding & third-party parts"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jwwinco.com/en-us/home",
+          "observation": "Inspected live in Chromium (HTTP 200): crisp light header, Products mega-menu and machine component finder."
+        },
+        {
+          "url": "https://www.jwwinco.com/en-us/products",
+          "observation": "Inspected live in Chromium (HTTP 200): structured operating & machine elements on clean white surfaces."
+        }
+      ]
+    },
+    {
+      "name": "Protolabs",
+      "url": "https://www.protolabs.com/",
+      "normalizedDomain": "protolabs.com",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "United States",
+        "whyCompetitor": "Major digital CNC machining & contract production partner serving OEM engineers globally.",
+        "sourceUrl": "https://www.protolabs.com/"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://www.protolabs.com/",
+          "observation": "Clean daylight surface showing machined CNC metal assembly opposite clear typographic headline and direct quote CTAs.",
+          "checkedAt": "2026-12-13T06:06:53.236Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/protolabs-home.json",
+            "sha256": "6eb6ac062303064abe20f4d6bbf29880082c8ab620a9fe04696e185f8a288513",
+            "screenshot": "deliverables/blueprint-evidence/protolabs-home-desktop.png",
+            "screenshotSha256": "27f07fa2a2f5761e3629c538216be7c00659e97df14da541448f72d089bd3793"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://www.protolabs.com/",
+          "observation": "Top navigation exposes Services, Materials, Industries, Resources, About Us and prominent quote CTA.",
+          "checkedAt": "2026-12-13T06:06:53.236Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/protolabs-home.json",
+            "sha256": "6eb6ac062303064abe20f4d6bbf29880082c8ab620a9fe04696e185f8a288513"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://www.protolabs.com/services/cnc-machining/",
+          "observation": "Process breakdown separates milling/turning capability, materials, finishing and inspection.",
+          "checkedAt": "2026-12-13T06:06:58.999Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/protolabs-products.json",
+            "sha256": "dd5441d53d3c2d52ba689898012e43357b420ef516bbb03be1b5e16e8d14dfb3",
+            "screenshot": "deliverables/blueprint-evidence/protolabs-products-desktop.png",
+            "screenshotSha256": "9b1b66e414c0b966b43930330161c627636b634177a2aa43523aeb3bfe92e9fd"
+          }
+        }
+      ],
+      "homeSections": [
+        "asymmetric machined part hero",
+        "capability taxonomy",
+        "materials & finishing workflow",
+        "RFQ entry"
+      ],
+      "navigation": [
+        "Services",
+        "Materials",
+        "Industries",
+        "Resources",
+        "About Us"
+      ],
+      "productTaxonomy": [
+        "CNC Milling",
+        "CNC Turning",
+        "Cast & Secondary Machining"
+      ],
+      "adopt": [
+        "clean light editorial typography",
+        "material & machining capability breakdown",
+        "parameter-linked quote path"
+      ],
+      "reject": [
+        "NASA/Boeing/Medtronic customer logos",
+        "ISO/AS9100/ITAR badges not held by Judintech",
+        "instant online pricing"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.protolabs.com/",
+          "observation": "Inspected live in Chromium (HTTP 200): bright #ffffff editorial machining showcase & quote CTA clarity."
+        },
+        {
+          "url": "https://www.protolabs.com/services/cnc-machining/",
+          "observation": "Inspected live in Chromium (HTTP 200): CNC turning/milling specifications and material breakdown."
+        }
+      ]
+    },
+    {
+      "name": "SPALECK GmbH & Co KG",
+      "url": "https://www.spaleck.eu/en/",
+      "normalizedDomain": "spaleck.eu",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "Germany",
+        "whyCompetitor": "German precision mechanical engineering and CNC turned/milled contract manufacturer since 1869.",
+        "sourceUrl": "https://www.spaleck.eu/en/"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://www.spaleck.eu/en/",
+          "observation": "Divides mechanical engineering systems, contract CNC precision parts, and surface finishing.",
+          "checkedAt": "2026-12-13T06:06:37.538Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/spaleck-home.json",
+            "sha256": "ea65fc674bb6d3d0a34cee4971011c9c8e321c50237cba6b6f6cd4bdd60605ec",
+            "screenshot": "deliverables/blueprint-evidence/spaleck-home-desktop.png",
+            "screenshotSha256": "cd19a42ab410d3a8ec3207fd745aa55f0e2d5a62b64666b85db23200b1f06c6c"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://www.spaleck.eu/en/",
+          "observation": "Products & Services dropdown links Laser parts, CNC machining, Turned parts, Milled parts and Contract manufacturing.",
+          "checkedAt": "2026-12-13T06:06:37.538Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/spaleck-home.json",
+            "sha256": "ea65fc674bb6d3d0a34cee4971011c9c8e321c50237cba6b6f6cd4bdd60605ec"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://www.spaleck.eu/precision-parts/",
+          "observation": "Highlights precision CNC part machining with direct RFQ button.",
+          "checkedAt": "2026-12-13T06:08:10.970Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/spaleck-products.json",
+            "sha256": "98fdcfda26c1afd2825683a8930d5c44f5bf6c394222dc3a1bc8b0efa3b075e0",
+            "screenshot": "deliverables/blueprint-evidence/spaleck-products-desktop.png",
+            "screenshotSha256": "ae9a9e0bf274986b194bb518fef71e5fe62fbd9c8a890aab8797c0530dcbc8f7"
+          }
+        }
+      ],
+      "homeSections": [
+        "contract machining positioning",
+        "turned/milled service split",
+        "quality metrology"
+      ],
+      "navigation": [
+        "Products & Services",
+        "Precision Parts",
+        "Contract Manufacturing",
+        "Contact Us"
+      ],
+      "productTaxonomy": [
+        "CNC Turned Parts",
+        "CNC Milled Parts",
+        "Large & Non-Standard Parts"
+      ],
+      "adopt": [
+        "separation of standard part families vs contract CNC cases",
+        "clear machining equipment disclosure"
+      ],
+      "reject": [
+        "dark obsidian header & overlay cards",
+        "European foundry branding"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.spaleck.eu/en/",
+          "observation": "Inspected live in Chromium (HTTP 200): mechanical engineering vs contract CNC machining taxonomy."
+        },
+        {
+          "url": "https://www.spaleck.eu/precision-parts/",
+          "observation": "Inspected live in Chromium (HTTP 200): turned/milled precision CNC components & quote conversion path."
+        }
+      ]
+    },
+    {
+      "name": "Felder Group",
+      "url": "https://www.felder-group.com/en-us",
+      "normalizedDomain": "felder-group.com",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "Austria / USA",
+        "whyCompetitor": "European woodworking machinery and power feeder OEM representing Judintech's export feeder-stand end-market.",
+        "sourceUrl": "https://www.felder-group.com/en-us"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://www.felder-group.com/en-us",
+          "observation": "Woodworking machine & feeder family taxonomy aligned around wood/panel/composite/aluminum materials.",
+          "checkedAt": "2026-12-13T06:07:04.823Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/felder-home.json",
+            "sha256": "92f7519705d235940bac7c8916907f1d77faa51cd530d637ce79f644e9a5bc73",
+            "screenshot": "deliverables/blueprint-evidence/felder-home-desktop.png",
+            "screenshotSha256": "a85dc183a6de94494ccf98598677b440713863ba5fadde5625db88fa3377c003"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://www.felder-group.com/en-us",
+          "observation": "Products, Materials, Contact structure connecting machinery subsystems clearly.",
+          "checkedAt": "2026-12-13T06:07:04.823Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/felder-home.json",
+            "sha256": "92f7519705d235940bac7c8916907f1d77faa51cd530d637ce79f644e9a5bc73"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://www.felder-group.com/en-us/products/feeders-c1941",
+          "observation": "Power feeder category filter and crisp pure-white machine cards with concise bulleted technical highlights.",
+          "checkedAt": "2026-12-13T06:07:11.477Z",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/felder-products.json",
+            "sha256": "1cc89ddac8213d2704b799687f0d421c90a4ee2adcbf28df3c35729dc532c424",
+            "screenshot": "deliverables/blueprint-evidence/felder-products-desktop.png",
+            "screenshotSha256": "a3927597d6115b35b79cbef2f369c8a562c79726b76d11aa3c1531fc30168872"
+          }
+        }
+      ],
+      "homeSections": [
+        "woodworking equipment showcase",
+        "feeder category filter",
+        "material compatibility cards"
+      ],
+      "navigation": [
+        "Products",
+        "Materials",
+        "Contact"
+      ],
+      "productTaxonomy": [
+        "Feeders & Feeder Support Hardware",
+        "Panel & Solid Wood Equipment"
+      ],
+      "adopt": [
+        "woodworking power-feeder taxonomy alignment",
+        "clean bulleted technical parameters inside light cards"
+      ],
+      "reject": [
+        "red promotional deal popups",
+        "dark black top navigation bar",
+        "Felder pricing & shop cart"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.felder-group.com/en-us",
+          "observation": "Inspected live in Chromium (HTTP 200): woodworking equipment & materials classification."
+        },
+        {
+          "url": "https://www.felder-group.com/en-us/products/feeders-c1941",
+          "observation": "Inspected live in Chromium (HTTP 200): power feeder equipment cards & spec bullet clarity."
+        }
+      ]
+    }
+  ]
+}

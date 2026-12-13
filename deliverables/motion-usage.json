@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "queries": [
+    {
+      "query": "scroll",
+      "at": "2026-12-13T06:00:45.025Z",
+      "catalogHash": "2d190f64d6275820fc8fb818f19c0f360155d8f4545790b900628e67c200afdd",
+      "ids": [
+        "original-scroll-motion",
+        "original-parallax-motion",
+        "original-header-motion"
+      ]
+    },
+    {
+      "query": "bento",
+      "at": "2026-12-13T06:07:44.491Z",
+      "catalogHash": "2d190f64d6275820fc8fb818f19c0f360155d8f4545790b900628e67c200afdd",
+      "ids": [
+        "original-why-us-bento"
+      ]
+    },
+    {
+      "query": "faq",
+      "at": "2026-12-13T06:07:44.821Z",
+      "catalogHash": "2d190f64d6275820fc8fb818f19c0f360155d8f4545790b900628e67c200afdd",
+      "ids": []
+    }
+  ],
+  "decision": "none",
+  "items": [],
+  "reason": "Local motion-catalog.json Shadow DOM presets hardcode off-white #f1f7f6/#f2f1e9 surfaces incompatible with strict #ffffff pure-white theme and owner anti-dark light editorial directive; evaluated anli_library MCP components (original-product-mega-menu, original-grouped-faq, original-cards-motion, original-certificate-motion) and reimplemented accessible interaction contracts natively inside #ffffff React components plus custom procedural Three.js engineering studio."
+}

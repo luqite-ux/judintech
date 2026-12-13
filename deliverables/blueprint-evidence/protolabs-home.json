@@ -1,0 +1,140 @@
+{
+  "key": "protolabs-home",
+  "kind": "peer-home",
+  "url": "https://www.protolabs.com/",
+  "finalUrl": "https://www.protolabs.com/",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:06:53.236Z",
+  "screenshot": "deliverables/blueprint-evidence/protolabs-home-desktop.png",
+  "screenshotSha256": "27f07fa2a2f5761e3629c538216be7c00659e97df14da541448f72d089bd3793",
+  "info": {
+    "title": "Protolabs | Rapid Prototyping & On-demand Production Services",
+    "h1": "Digital Manufacturing for Early Prototyping to Final Production",
+    "navLinks": [
+      {
+        "text": "person",
+        "href": "https://buildit.protolabs.com/?lang=en-US"
+      },
+      {
+        "text": "Services",
+        "href": "/services/"
+      },
+      {
+        "text": "Services",
+        "href": "/services/"
+      },
+      {
+        "text": "Injection Molding Service",
+        "href": "/services/injection-molding/"
+      },
+      {
+        "text": "Plastic Injection Molding",
+        "href": "/services/injection-molding/plastic-injection-molding/"
+      },
+      {
+        "text": "Liquid Silicone Rubber Molding",
+        "href": "/services/injection-molding/liquid-silicone-rubber-molding/"
+      },
+      {
+        "text": "Overmolding",
+        "href": "/services/injection-molding/overmolding/"
+      },
+      {
+        "text": "Insert Molding",
+        "href": "/services/injection-molding/insert-molding/"
+      },
+      {
+        "text": "Family and Multi-Cavity Molding",
+        "href": "/services/injection-molding/family-multi-cavity/"
+      },
+      {
+        "text": "Prototyping",
+        "href": "/services/injection-molding/prototyping/"
+      },
+      {
+        "text": "Production",
+        "href": "/services/injection-molding/production/"
+      },
+      {
+        "text": "Quality",
+        "href": "/services/injection-molding/quality/"
+      },
+      {
+        "text": "Secondary Operations",
+        "href": "/services/injection-molding/secondary-operations/"
+      },
+      {
+        "text": "CNC Machining Service",
+        "href": "/services/cnc-machining/"
+      },
+      {
+        "text": "CNC Milling",
+        "href": "/services/cnc-machining/cnc-milling/"
+      },
+      {
+        "text": "CNC Turning",
+        "href": "/services/cnc-machining/cnc-turning/"
+      },
+      {
+        "text": "Production Machining",
+        "href": "/services/cnc-machining/production-capabilities/"
+      },
+      {
+        "text": "Threading Options",
+        "href": "/services/cnc-machining/threaded-holes-guidelines/"
+      },
+      {
+        "text": "Quality",
+        "href": "/services/cnc-machining/quality/"
+      },
+      {
+        "text": "Finishing Options",
+        "href": "/services/cnc-machining/post-processing/"
+      },
+      {
+        "text": "3D Printing Service",
+        "href": "/services/3d-printing/"
+      },
+      {
+        "text": "Metal 3D Printing",
+        "href": "/services/3d-printing/direct-metal-laser-sintering/"
+      },
+      {
+        "text": "Stereolithography",
+        "href": "/services/3d-printing/stereolithography/"
+      },
+      {
+        "text": "Multi Jet Fusion",
+        "href": "/services/3d-printing/multi-jet-fusion/"
+      }
+    ],
+    "headings": [
+      "Talk with Our Production Team",
+      "Digital Manufacturing for Early Prototyping to Final Production",
+      "Our Manufacturing Services",
+      "Injection Molding",
+      "CNC Machining",
+      "3D Printing",
+      "Sheet Metal Fabrication",
+      "Be Fast to Be First",
+      "What’s New at Protolabs?",
+      "24 New CNC Materials Just Landed on Protolabs Network",
+      "The Next Wave of Manufacturing Innovation",
+      "Meet ProDesk by Protolabs",
+      "Enhanced CNC Milling Services",
+      "A Trusted Partner for Full-Scale Production",
+      "Advanced Photopolymers",
+      "Inspections for Injection Molding",
+      "New Material Tool for Injection Molding",
+      "Design for Manufacturing Analysis Available for Sheet Metal Quotes"
+    ],
+    "bodySample": "Check out our Periodic Table of Materials for a quick snapshot of plastic and metal materials at Protolabs!|Explore Materialsarrow_right_alt close Services Materials Industries Resources About Us search Sign In Get Instant Quote Digital Manufacturing for Early Prototyping to Final Production We are the fastest and most comprehensive manufacturer in the world. Get an online quote for parts within days or talk with a production expert for solutions across your entire product life cycle Get Instant QuoteStart Production Quote Certification + Compliance ISO 9001:2015 | ISO 13485:2016 | AS9100D | I",
+    "bg": "rgb(255, 255, 255)",
+    "fonts": [
+      "Circular, Arial, \"Hiragino Kaku Gothic Pro\", \"Meiryo UI\", Meiryo, sans-serif",
+      "Circular, Arial, \"Hiragino Kaku Gothic Pro\", \"Meiryo UI\", Meiryo, sans-serif"
+    ]
+  }
+}

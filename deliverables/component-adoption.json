@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "sectionId": "hero-banner-carousel",
+      "query": "hero industrial cnc machinery",
+      "candidates": [
+        {
+          "id": "original-hero-motion",
+          "productionReady": false,
+          "confidence": 0.86
+        }
+      ],
+      "decision": "rejected",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "three-machining-lab",
+      "query": "interactive-3d-explainer industrial cnc machinery",
+      "candidates": [],
+      "decision": "no-match",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "manufacturing-metrics-strip",
+      "query": "trust-strip industrial cnc machinery",
+      "candidates": [],
+      "decision": "no-match",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "product-categories-spectrum",
+      "query": "product-discovery industrial cnc machinery",
+      "candidates": [
+        {
+          "id": "original-product-mega-menu",
+          "productionReady": false,
+          "confidence": 0.88
+        }
+      ],
+      "decision": "rejected",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "featured-products-grid",
+      "query": "catalog-showcase industrial cnc machinery",
+      "candidates": [],
+      "decision": "no-match",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "nonstandard-cases-showcase",
+      "query": "application-matrix industrial cnc machinery",
+      "candidates": [],
+      "decision": "no-match",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "equipment-workshop-lab",
+      "query": "process-capability industrial cnc machinery",
+      "candidates": [],
+      "decision": "no-match",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "standalone-license-qualification",
+      "query": "trust-strip industrial cnc machinery",
+      "candidates": [
+        {
+          "id": "original-certificate-motion",
+          "productionReady": false,
+          "confidence": 0.86
+        }
+      ],
+      "decision": "rejected",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "procurement-faq-accordion",
+      "query": "faq-accordion industrial cnc machinery",
+      "candidates": [
+        {
+          "id": "original-grouped-faq",
+          "productionReady": false,
+          "confidence": 0.9
+        }
+      ],
+      "decision": "rejected",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "news-updates-preview",
+      "query": "updates industrial cnc machinery",
+      "candidates": [],
+      "decision": "no-match",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    },
+    {
+      "sectionId": "rfq-contact-section",
+      "query": "rfq-form industrial cnc machinery",
+      "candidates": [],
+      "decision": "no-match",
+      "reason": "Evaluated anli_library candidates (productionValidation=unknown, Shadow DOM off-white #f1f7f6/#f6f8fa defaults); preserving their keyboard/reduced-motion/viewport contracts inside clean pure-#ffffff Next.js components and procedural Three.js engineering lab per owner instructions.",
+      "receipt": "deliverables/mcp-case-library-receipt.json"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+Build a production-grade, bright daylight industrial manufacturing storefront in Next.js 16 (App Router, TypeScript, Tailwind CSS) for **Xinchang County Jiuding Machinery Co., Ltd.** (`新昌县久鼎机械有限公司`, brand: **JUDINTECH**), a precision CNC mechanical components manufacturer based in Xinchang County, Zhejiang, China serving European woodworking machinery buyers (including long-term supply to Italian customers) and domestic textile machinery builders.
+
+### 1. OWNER VISUAL DIRECTION & SURFACE CONTRACT (STRICT)
+- **Light Editorial Architecture (ZERO Dark Theme)**: Inspired by the clean, bright whitespace, disciplined architectural spacing, and modern editorial rhythm of `https://antigravity.google/` and the modular clarity of `https://openai.com/index/gpt-6-astra/` — **strictly NO dark pages, NO black/charcoal full-page theme, NO blue-tinted cool grays (`#f8fafc`, `#f1f5f9`, `#eef2f7`)**.
+- **Pure White Canvas (`#ffffff`)**: The document `<body>`, every content `<section>`, product card, non-standard case card, FAQ surface, table panel, and the Three.js 3D viewport container MUST use pure `#ffffff` background separated gracefully by crisp neutral hairlines (`#e4e4e7`), high-contrast graphite ink (`#14171A`), neutral secondary ink (`#52525B`), and exact logo-derived precision industrial green accents (`#3F7600` primary text/action buttons passing WCAG AA >= 4.5:1 on white, `#6EC200` subtle highlight strokes).
+- **Dynamic Three.js Interactivity Instead of Static CSS Boxes**: Replace lifeless flat icon cards with genuine architectural rhythm: full-bleed Hero slides, a signature interactive Three.js CNC & Woodworking Feeder Engineering Studio directly on pure `#ffffff`, structured parameter spec tables, categorized product spectrum, dedicated Non-Standard Cases showcase, workshop equipment proof gallery, standalone Business License frame, and sticky-intro FAQ + RFQ split.
+- **Typography & Gemini Design Craft Discipline**: Use clean geometric display + body typography (`Plus Jakarta Sans` / `Inter` + `JetBrains Mono` strictly for metrics and engineering codes). Keep body/card copy disciplined (`3` readable scales), avoid tiny ALL-CAPS decorative pill tags or pill clutter, avoid nested box-in-box borders around images, and align every visual hierarchy strictly toward procurement clarity.
+- **Strictly Prohibited Copy & Claims**:
+  - NEVER include the abbreviation "B2B" in any navigation link, badge, headline, button, card, or footer (use terms such as "OEM Manufacturing", "Precision CNC Supply", "Engineering Inquiries", "Industrial Components").
+  - NEVER include any warranty or guarantee promises or keywords (`warranty`, `warranties`, `guarantee`, `guaranteed`) anywhere in copy, FAQ items, spec specs, footers, or SEO metadata.
+  - NEVER invent tolerances (`±0.005mm`), ISO/CE/IATF certificates, client company names/logos, prices, cart checkout payments, corporate email addresses (`cnxyjxc@163.com`), or demo news articles.
+  - Strictly NO video slots or video players (`VIDEO-DEFAULT-OFF`).
+
+### 2. VERIFIED R2 VISUAL ASSETS (USE EXACT URLs BELOW)
+Every attachment is a real Judintech asset:
+- **Brand Logo**: `01-logo.png` -> `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/01-logo-467090a007f7.png`
+  Render cleanly in Header & Footer with `object-contain` (never cropped/stretched); clicking Header logo navigates to `/`. Include subtle `JD` emblem SVG favicon assets (`/icon.svg`, etc.) cleanly aligned with LOGO.png.
+- **ALL 3 Hero Banners (1920x800, aspect 12:5 — render ALL 3 in full-bleed Home Hero Carousel `hero-banner-carousel`)**:
+  - Slide 1 (`02-banner-1.jpg`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/02-banner-1-c7f65b180f64.jpg`
+    Headline: *Precision CNC Parts for Woodworking & Textile Equipment*
+    Supporting copy: *Custom feeder stands, precision shafts, castings, and aluminum assemblies engineered from drawings or samples.*
+    CTA: *Browse Product Catalog* -> `/products`
+  - Slide 2 (`03-banner-2.jpg`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/03-banner-2-8661379c1407.jpg`
+    Headline: *RFCZ20 & H36 Lathes, DATAN CNC Centers & LIZZINI Grinders*
+    Supporting copy: *Integrated turning, milling, UK gear cutting, and Italian precision grinding delivering 300,000-500,000 pcs monthly.*
+    CTA: *Explore Factory Equipment* -> `/capabilities`
+  - Slide 3 (`04-banner-3.jpg`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/04-banner-3-bdd79dea5fb3.jpg`
+    Headline: *Italy Export Supply & Custom Non-Standard Machining Cases*
+    Supporting copy: *Sample-matched mass production across steel, cast iron, and non-ferrous assemblies with ~45-day standard turnaround.*
+    CTA: *View Machining Cases* -> `/cases`
+  - **CRITICAL BANNER SAFE-ZONE CONTRACT**: On all 3 banners, primary machinery hardware sits cleanly on the right side (`x: 46%..97%`), while the left side (`x: 4%..42%`) is dark slate-blue studio negative space. Keep ALL headline text, subcopy, and buttons strictly within the left safe zone with bright `#ffffff` text and ONLY a gentle left-edge readability fade (`max 50%` width gradient) so the right-hand machined components remain crystal-clear with zero dark global veil. On mobile (`390px`), display the clean full-width `aspect-[12/5]` image ABOVE a solid crisp `#14171A` text panel below (never overflowing onto desktop banner geometry).
+- **Standalone Business License (Display Individually per Owner Instruction)**:
+  - `05-business-license.jpg` -> `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/05-business-license-19b8b567c2d5.jpg`
+  Display this Business License prominently as its own standalone document showcase card on Homepage (`#standalone-license-qualification`), `/quality`, and `/about` using `object-contain` uncropped frame + clickable fullscreen lightbox viewer (`91330624313570856T`, Founded `2014-09-01`, Legal Rep `Liang Baogang`, Registered Capital `RMB 500,000`).
+- **All 7 Verified Product Families (render cleanly on pure `#ffffff` background without white inner borders)**:
+  1. `06-prod-feeder-stand.jpg` (`Feeder Stand Assembly` / `woodworking-machinery-parts`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/06-prod-feeder-stand-1e8965b96a10.jpg`
+  2. `07-prod-mechanical-parts.jpg` (`CNC Mechanical Parts Series` / `textile-mechanical-parts`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/07-prod-mechanical-parts-1ed47a35d2e1.jpg`
+  3. `08-prod-castings.jpg` (`Machined Castings & Housings` / `textile-mechanical-parts`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/08-prod-castings-d369bddd9d3c.jpg`
+  4. `09-prod-steel-tubes.jpg` (`Precision Machined Steel Tubes` / `tubing-aluminum-cnc`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/09-prod-steel-tubes-30c806b2543c.jpg`
+  5. `10-prod-aluminum-parts.jpg` (`CNC Aluminum Alloy Parts` / `tubing-aluminum-cnc`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/10-prod-aluminum-parts-141624f9c780.jpg`
+  6. `11-prod-hardware-fittings.jpg` (`Custom Hardware Components` / `hardware-electrical-fittings`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/11-prod-hardware-fittings-0b1ed5489089.jpg`
+  7. `12-prod-lightning-rod.jpg` (`Copper Lightning Rod & Grounding Fittings` / `hardware-electrical-fittings`): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/12-prod-lightning-rod-6c4f01cf7780.jpg`
+- **All 3 Dedicated Non-Standard Machining Cases (`/cases` + Home `#nonstandard-cases-showcase`)**:
+  1. `13-case-cnc-parts-1.jpg`: `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/13-case-cnc-parts-1-872c7ee9e865.jpg` (Custom Multi-Axis Machined Plates & Blocks)
+  2. `14-case-cnc-parts-2.jpg`: `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/14-case-cnc-parts-2-d82c02cb76a3.jpg` (Precision Non-Standard Bushings & Brackets)
+  3. `15-case-cast-iron.jpg`: `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/15-case-cast-iron-df79ac36b537.jpg` (Heavy Cast Iron Machinery Housings & Saddles)
+- **Workshop, Machine Bays & Export Cooperation Photos**:
+  - `16-factory-gate.jpg` (Plant Gatehouse Signage): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/16-factory-gate-481f272106b1.jpg`
+  - `17-factory-cnc-center.jpg` (DATAN ME1160 Machining Center): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/17-factory-cnc-center-dcef4a496f59.jpg`
+  - `18-factory-lizzini-grinder.jpg` (Italian LIZZINI Precision Grinder Bay): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/18-factory-lizzini-grinder-ad83aaba1f78.jpg`
+  - `19-factory-export-pallets.jpg` (Export Palletizing `JD179-02/JD179-05` Packed for Dispatch): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/19-factory-export-pallets-00b1708c01ba.jpg`
+  - `20-factory-feeder-assembly.jpg` (Woodworking Feeder Assembly Workshop): `https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/v0-input/20-factory-feeder-assembly-4578a06ffb7f.jpg`
+
+### 3. INTERACTIVE PROCEDURAL THREE.JS ENGINEERING STUDIO (`#three-machining-lab`)
+Install `three` and `@types/three` in `package.json`. Directly after the Hero Carousel on pure `#ffffff` background, create a signature client component `components/site/three-machining-lab.tsx` implementing a light-stage 3/4 isometric procedural WebGL workbench:
+- **Seamless Daylight Staging**: `WebGLRenderer({ alpha: true, antialias: true })` with soft neutral shadow ground catcher on `#ffffff` and CSS `mask-image: radial-gradient(ellipse 84% 84% at 50% 50%, #000 66%, transparent 100%)` so the 3D view floats cleanly into pure white with ZERO dark box and ZERO hard rectangular canvas frame.
+- **3 Switchable Procedural Part Geometries (faithfully modeling real factory assemblies)**:
+  1. `Woodworking Feeder Stand Assembly` — cast-iron base flange with mounting bolts, upright tubular column, articulated clamp joint, horizontal cantilever arm & locking handwheel (Italy woodworking export focus).
+  2. `RFCZ20 Stepped Precision Shaft` — precision turned alloy-steel stepped spindle, Keyway/shoulder collars & mirror LIZZINI-ground bearing journals (textile & mechanical drive line).
+  3. `ME1160 Cast Bracket Housing` — 3-axis CNC milled housing block, bored bearing seat, bolt-pattern bosses & chamfered mounting faces (`非标案例` non-standard showcase).
+- **4-Stage Manufacturing Animation Cycle + Interactive Controls**:
+  - Stages (`01 CNC Turning` -> `02 3-Axis Milling` -> `03 Gear & Precision Grinding` -> `04 Sample-Matched QC`) step cleanly with pointer orbit rotation, Pause/Resume toggle, Replay button, and compact SVG architectural schematic fallback if `prefers-reduced-motion: reduce` or WebGL unavailable.
+  - Selecting **Application Line** (`Italy Woodworking Export`, `Domestic Textile Machinery`, `Non-Standard Drawing / Sample`) + **Workpiece Mode** updates the 3D scene and displays real factory parameters (`Equipment Match`, `Material Scope`, `Capacity 300K-500K/mo`, `Standard Lead ~45 Days`) plus **"Request Quote for This Part Spec"** button that smoothly scrolls to `#rfq-inquiry` and pre-fills the specification field.
+
+### 4. COMPLETE SITE STRUCTURE, ROUTES & VERIFIED FACTS
+- **Required Routes (Real Complete Editable Next.js App Router Files — NO stubs)**:
+  - `app/page.tsx` (`/` — 11 cohesive daylight `#ffffff` sections matching above: `hero-banner-carousel`, `three-machining-lab`, `manufacturing-metrics-strip`, `product-categories-spectrum`, `featured-products-grid`, `nonstandard-cases-showcase`, `equipment-workshop-lab`, `standalone-license-qualification`, `procurement-faq-accordion`, `news-updates-preview`, `rfq-contact-section`)
+  - `app/products/page.tsx` (`/products` — filterable 4-category catalog, search, spec comparison table, quote drawer integration)
+  - `app/products/[slug]/page.tsx` (`/products/[slug]` — complete detail view for all 7 product series with application notes, verified material/process parameters, and Add-to-Quote + direct RFQ form; dynamic `notFound()` for unknown slugs)
+  - `app/cases/page.tsx` (`/cases` — dedicated Non-Standard Machining Cases page showcasing all 3 `非标案例` projects, `JD179-02/JD179-05` export crates, Italian woodworking export & domestic textile partnerships, cleanly without inventing customer company names)
+  - `app/capabilities/page.tsx` (`/capabilities` — complete 1,600 m² facility & 37-machine inventory schedule: 3 RFCZ20, 6 H36, 4 XQ6225, DATAN ME1160/ME650/VL740, 1 UK gear machine, 2 Italian LIZZINI grinders, 15 finishing units)
+  - `app/quality/page.tsx` (`/quality` — standalone Business License individual display with full lightbox inspection, `91330624313570856T`, incoming -> in-process -> sample-matched outgoing QC flow)
+  - `app/about/page.tsx` (`/about` — founded September 1, 2014, Legal Rep Liang Baogang, RMB 500,000 registered capital, workshop & warehouse overview, standalone Business License card)
+  - `app/news/page.tsx` (`/news` — clean CMS-ready empty state on Day 1) & `app/news/[slug]/page.tsx` (dynamic template returning `notFound()`)
+  - `app/contact/page.tsx` (`/contact` — verified address `No. 99 Xinhe South Road, Nanming Subdistrict, Xinchang County, Zhejiang, China`, phone `+86 13858416778`, interactive FAQ accordion, and low-friction RFQ form with explicit labeled 4-char CAPTCHA slot UI; **leave corporate email unrendered/pending until formal domain delivery**, NO placeholder email `cnxyjxc@163.com`)
+  - `app/not-found.tsx`
+- **Motion & Viewport Discipline**: Wrap lower sections in a clean native `IntersectionObserver` `<Reveal>` component (`threshold: 0.1`, rootMargin `0px 0px -4% 0px`) that NEVER pre-triggers via timers or 15s global timeouts (`VIS-MOTION-NO-PREMATURE-COMPLETION`), and renders visible immediately under `prefers-reduced-motion: reduce`.
+- **Navigation Header**: JUDINTECH `LOGO.png` linking `/`, interactive `Products` Mega Menu dropdown showing all 4 categories with thumbnails & keyboard navigation (`Arrow`/`Escape`), `Cases` (`/cases`), `Capabilities` (`/capabilities`), `Quality` (`/quality`), `About` (`/about`), `News` (`/news`), `Contact` (`/contact`), Search trigger, Quote List Drawer badge, and `Request Quote` CTA.
+- **Footer**: `© {currentYear} Xinchang County Jiuding Machinery Co., Ltd. (JUDINTECH)`, clean 4-column architecture, verified phone & address, zero warranty claims.
+- **Scope Boundary**: Do NOT add Supabase clients, `/admin` routes, HMAC secret keys, or fake form success timeouts (`alert`/`setTimeout`); build crisp loading/error/reset UI state on the inquiry form ready for backend route wiring after handoff.

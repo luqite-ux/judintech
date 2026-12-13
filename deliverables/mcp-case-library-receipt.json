@@ -1,0 +1,36 @@
+{
+  "provider": "migrated-settings_anli_library",
+  "projectId": "judintech-1673-c8950379",
+  "localContext": {
+    "projectId": "project-63c9cda5-6db5-4476-b228-74f7b8ef2160",
+    "runId": "run-d9368ae2-e66e-4287-b6aa-6faaba7be229",
+    "purpose": "build"
+  },
+  "queries": [
+    {
+      "tool": "search_cases",
+      "query": "cnc machining precision parts",
+      "total": 25,
+      "inspectedSlugs": [
+        "jiding-cnc-machining",
+        "trumpf-laser-machines",
+        "mazak-machine-tools",
+        "rapiddirect-cnc",
+        "wayken-rapid-manufacturing"
+      ]
+    },
+    {
+      "tool": "search_components",
+      "query": "interactive 3d product bento carousel gallery FAQ mega menu",
+      "matchedIds": [
+        "original-product-mega-menu",
+        "original-grouped-faq",
+        "original-cards-motion",
+        "original-certificate-motion",
+        "original-hero-motion",
+        "original-why-us-bento"
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-13T06:15:20Z"
+}

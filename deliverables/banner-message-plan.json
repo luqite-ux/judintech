@@ -1,0 +1,44 @@
+[
+  {
+    "banner_id": "banner-1",
+    "message_role": "core_machining_parts_supply",
+    "eyebrow": "JUDINTECH · Xinchang, Zhejiang",
+    "headline": "Precision CNC Parts for Woodworking & Textile Equipment",
+    "supporting_copy": "Custom feeder stands, precision shafts, castings, and aluminum assemblies engineered from drawings or samples.",
+    "evidence_refs": [
+      "banner背景图/1.jpg",
+      "企业资料!C15",
+      "产品图片/送料机支架.jpg"
+    ],
+    "primary_cta_label": "Browse Product Catalog",
+    "primary_cta_target": "/products"
+  },
+  {
+    "banner_id": "banner-2",
+    "message_role": "workshop_equipment_capacity",
+    "eyebrow": "37 Production & Metrology Machines · 1,600 m²",
+    "headline": "RFCZ20 & H36 Lathes, DATAN CNC Centers & LIZZINI Grinders",
+    "supporting_copy": "Integrated turning, milling, UK gear cutting, and Italian precision grinding delivering 300,000-500,000 pcs monthly.",
+    "evidence_refs": [
+      "banner背景图/2.jpg",
+      "企业资料!C16:C18",
+      "图片/工厂环境/工厂 (6).jpg"
+    ],
+    "primary_cta_label": "Explore Factory Equipment",
+    "primary_cta_target": "/capabilities"
+  },
+  {
+    "banner_id": "banner-3",
+    "message_role": "nonstandard_cases_export_delivery",
+    "eyebrow": "Export-Proven Delivery · >98% On-Time Rate",
+    "headline": "Italy Export Supply & Custom Non-Standard Machining Cases",
+    "supporting_copy": "Sample-matched mass production across steel, cast iron, and non-ferrous assemblies with ~45-day standard turnaround.",
+    "evidence_refs": [
+      "banner背景图/3.jpg",
+      "非标案例/机械配件 (1).jpg",
+      "图片/工厂环境/工厂 (9).jpg"
+    ],
+    "primary_cta_label": "View Machining Cases",
+    "primary_cta_target": "/cases"
+  }
+]

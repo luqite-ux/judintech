@@ -1,0 +1,287 @@
+{
+  "pages": {
+    "home": {
+      "order": [
+        "navigation",
+        "hero",
+        "stage",
+        "seo"
+      ],
+      "modules": {
+        "navigation": {
+          "hidden": false,
+          "values": {
+            "links": [
+              {
+                "id": "nav-products",
+                "label": {
+                  "en": "Products"
+                },
+                "href": "/products"
+              },
+              {
+                "id": "nav-cases",
+                "label": {
+                  "en": "Cases"
+                },
+                "href": "/cases"
+              },
+              {
+                "id": "nav-capabilities",
+                "label": {
+                  "en": "Capabilities"
+                },
+                "href": "/capabilities"
+              },
+              {
+                "id": "nav-quality",
+                "label": {
+                  "en": "Quality"
+                },
+                "href": "/quality"
+              },
+              {
+                "id": "nav-about",
+                "label": {
+                  "en": "About"
+                },
+                "href": "/about"
+              },
+              {
+                "id": "nav-news",
+                "label": {
+                  "en": "News"
+                },
+                "href": "/news"
+              },
+              {
+                "id": "nav-contact",
+                "label": {
+                  "en": "Contact"
+                },
+                "href": "/contact"
+              }
+            ]
+          }
+        },
+        "hero": {
+          "hidden": false,
+          "values": {
+            "eyebrow": {
+              "en": "JUDINTECH / XINCHANG, ZHEJIANG"
+            },
+            "headline": {
+              "en": "Precision CNC Parts for Woodworking & Textile Equipment"
+            },
+            "supporting_copy": {
+              "en": "Custom feeder stands, precision shafts, castings, and aluminum assemblies engineered from drawings or samples."
+            },
+            "cta_label": {
+              "en": "Browse Product Catalog"
+            },
+            "cta_href": "/products",
+            "desktop_image": {
+              "assetId": "4c046828-7f38-48b1-9427-156f9a0af503",
+              "alt": {
+                "en": "Row of CNC turning centers inside the Judintech production hall"
+              }
+            },
+            "mobile_image": {
+              "assetId": "4c046828-7f38-48b1-9427-156f9a0af503",
+              "alt": {
+                "en": "Row of CNC turning centers inside the Judintech production hall"
+              }
+            }
+          }
+        },
+        "stage": {
+          "hidden": false,
+          "values": {
+            "heading": {
+              "en": "Walk a part through the shop floor"
+            },
+            "subtitle": {
+              "en": "Choose an application line and a workpiece, then follow it from turning to sample-matched inspection. Drag the model to orbit."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "JUDINTECH | Precision CNC Parts & Feeder Stands"
+            },
+            "description": {
+              "en": "Custom CNC machining of woodworking feeder stands, stepped shafts, castings and aluminum parts in Xinchang, China. 300K-500K pcs monthly output."
+            }
+          }
+        }
+      }
+    },
+    "products": {
+      "order": [
+        "intro",
+        "seo"
+      ],
+      "modules": {
+        "intro": {
+          "hidden": false,
+          "values": {
+            "heading": {
+              "en": "Seven component series across four families"
+            },
+            "subtitle": {
+              "en": "Every series is produced to customer engineering drawing or physical sample across turning, milling, gear cutting and grinding."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "Product Catalog | JUDINTECH CNC Components"
+            },
+            "description": {
+              "en": "Browse woodworking feeder stands, CNC mechanical parts, machined castings, ground steel tubes, aluminum parts and hardware fittings."
+            }
+          }
+        }
+      }
+    },
+    "cases": {
+      "order": [
+        "seo"
+      ],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "Non-Standard Machining Cases | JUDINTECH"
+            },
+            "description": {
+              "en": "Custom non-standard CNC plates, bushings, and heavy cast iron housings exported to Italian woodworking builders and textile OEMs."
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "order": [
+        "intro",
+        "seo"
+      ],
+      "modules": {
+        "intro": {
+          "hidden": false,
+          "values": {
+            "heading": {
+              "en": "1,600 sq m of turning, milling, gear cutting and grinding"
+            },
+            "subtitle": {
+              "en": "37 machines including RFCZ20 and H36 lathes, DATAN centers and Italian LIZZINI grinders delivering 300,000-500,000 pieces monthly."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "Machining Capabilities & Equipment | JUDINTECH"
+            },
+            "description": {
+              "en": "1,600 sq m plant with 37 machines: RFCZ20 and H36 CNC lathes, DATAN centers, UK gear cutting and LIZZINI cylindrical grinders."
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "order": [
+        "seo"
+      ],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "Quality & Business License | JUDINTECH"
+            },
+            "description": {
+              "en": "Incoming material check, in-process verification, sample-matched outgoing inspection and official company business license."
+            }
+          }
+        }
+      }
+    },
+    "about": {
+      "order": [
+        "intro",
+        "seo"
+      ],
+      "modules": {
+        "intro": {
+          "hidden": false,
+          "values": {
+            "heading": {
+              "en": "A Xinchang machining plant since 2014"
+            },
+            "subtitle": {
+              "en": "Xinchang County Jiuding Machinery Co., Ltd. machines precision CNC parts from drawings or physical samples."
+            },
+            "body_summary": {
+              "en": "Our 1,600 sq m facility combines a machining workshop, feeder assembly bench and packing warehouse for export pallets. Long-term Italian woodworking customers and domestic textile machinery builders rely on our sample-matched production."
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "About Us | Xinchang County Jiuding Machinery"
+            },
+            "description": {
+              "en": "Founded in 2014 in Xinchang, Zhejiang, producing custom CNC feeder stands, shafts, castings and hardware for global machinery builders."
+            }
+          }
+        }
+      }
+    },
+    "news": {
+      "order": [
+        "seo"
+      ],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "Company Updates & News | JUDINTECH"
+            },
+            "description": {
+              "en": "Manufacturing notes, capability updates and engineering articles from Xinchang County Jiuding Machinery Co., Ltd."
+            }
+          }
+        }
+      }
+    },
+    "contact": {
+      "order": [
+        "seo"
+      ],
+      "modules": {
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "Contact & Request Quote | JUDINTECH"
+            },
+            "description": {
+              "en": "Send engineering drawings, material grade and target quantity to request a custom machining quotation from JUDINTECH."
+            }
+          }
+        }
+      }
+    }
+  }
+}

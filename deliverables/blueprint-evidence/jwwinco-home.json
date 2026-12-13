@@ -1,0 +1,142 @@
+{
+  "key": "jwwinco-home",
+  "kind": "peer-home",
+  "url": "https://www.jwwinco.com/en-us/home",
+  "finalUrl": "https://www.jwwinco.com/en-us/home",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:06:23.698Z",
+  "screenshot": "deliverables/blueprint-evidence/jwwinco-home-desktop.png",
+  "screenshotSha256": "0c95ff86fb20555e5c714daef9b47ac0627573e5ed0ceacfcad1ad9e1fe1ba90",
+  "info": {
+    "title": "JW Winco | Home",
+    "h1": "Standard Parts. Easy. Essential. Winco.",
+    "navLinks": [
+      {
+        "text": "My Account",
+        "href": "/en-us/my-winco"
+      },
+      {
+        "text": "My customer data",
+        "href": "/en-us/my-winco/customer-data"
+      },
+      {
+        "text": "Previous Shopping Carts",
+        "href": "/en-us/my-winco/previous-orders"
+      },
+      {
+        "text": "Track Shipment",
+        "href": "/en-us/service/shipping-info/track-winco-shipping"
+      },
+      {
+        "text": "Favorites",
+        "href": "/en-us/my-winco/list-of-favourites"
+      },
+      {
+        "text": "Project lists",
+        "href": "/en-us/my-winco/project-lists"
+      },
+      {
+        "text": "Log off",
+        "href": "/en-us/my-winco/logout?returnUrl=%2Fen-us%2Fhome"
+      },
+      {
+        "text": "My Account",
+        "href": "/en-us/my-winco"
+      },
+      {
+        "text": "Forgot Password?",
+        "href": "https://store.jwwinco.com/Default.aspx?Page=Forgot%20Password&emailaddress=&ContentPage=TRUE"
+      },
+      {
+        "text": "No account? Go to Registration",
+        "href": "/en-us/my-winco"
+      },
+      {
+        "text": "USA",
+        "href": "/en-us/home"
+      },
+      {
+        "text": "EN",
+        "href": "/en-us/home"
+      },
+      {
+        "text": "Mexico",
+        "href": "https://www.jwwinco.mx/en-us/home"
+      },
+      {
+        "text": "EN",
+        "href": "https://www.jwwinco.mx/en-us/home"
+      },
+      {
+        "text": "ES",
+        "href": "https://www.jwwinco.mx/es-mx/home"
+      },
+      {
+        "text": "Canada",
+        "href": "https://www.jwwinco.ca/en-us/home"
+      },
+      {
+        "text": "EN",
+        "href": "https://www.jwwinco.ca/en-us/home"
+      },
+      {
+        "text": "FR",
+        "href": "https://www.jwwinco.ca/fr-ca/home"
+      },
+      {
+        "text": "Cart",
+        "href": "/en-us/shopping-cart"
+      },
+      {
+        "text": "Empty cart",
+        "href": "/en-us/shopping-cart/delete?returnUrl=%2Fen-us%2Fhome"
+      },
+      {
+        "text": "Open cart",
+        "href": "/en-us/shopping-cart"
+      },
+      {
+        "text": "Revolving Handles (19)",
+        "href": "/en-us/products/1.1-Operating-with-handles-and-knobs/revolving-handles"
+      },
+      {
+        "text": "Fixed Handles (6)",
+        "href": "/en-us/products/1.1-Operating-with-handles-and-knobs/fixed-handles"
+      },
+      {
+        "text": "Retractable Handles (9)",
+        "href": "/en-us/products/1.1-Operating-with-handles-and-knobs/retractable-handles"
+      }
+    ],
+    "headings": [
+      "JW Winco Services",
+      "Request Callback",
+      "JW Winco Handbook",
+      "Your Contact",
+      "JW Winco News",
+      "Standard Parts. Easy. Essential. Winco.",
+      "Indexing Plungers with Special Tip",
+      "High Response Couplings GN 2248",
+      "Featured Products",
+      "NEW GN 62444",
+      "NEW GN 2260",
+      "NEW DIN 3017",
+      "NEW EN 531.5",
+      "NEW EN 22894",
+      "NEW WN 136",
+      "JW Winco News",
+      "Washers and Disks from JW Winco: Small Parts, Many Possibilities",
+      "Indexing Plunger Tips for Special Requirements"
+    ],
+    "bodySample": "This website uses cookies We use cookies for content, service improvement, ads personalisation, to provide social media features, and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Deny My Account USA EN Cart Products Service Company Standard Parts. Easy. Essential. Winco. Product of the Year Indexing Plungers with Special Tip With the indexing plunger stan",
+    "bg": "rgb(255, 255, 255)",
+    "fonts": [
+      "Helvetica, Arial, sans-serif",
+      "TexGyreheros, Helvetica, Arial, sans-serif",
+      "TexGyreheros, Helvetica, Arial, sans-serif",
+      "TexGyreheros, Helvetica, Arial, sans-serif"
+    ]
+  }
+}

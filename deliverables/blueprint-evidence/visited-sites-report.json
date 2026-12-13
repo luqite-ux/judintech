@@ -1,0 +1,125 @@
+{
+  "checkedAt": "2026-12-13T06:07:11.565Z",
+  "results": [
+    {
+      "key": "ref-antigravity-google",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "Google Antigravity — Gemini AI Agent Platform for Coding, ID",
+      "h1": "Experience liftoff with the next-gen agent platformExperienc",
+      "json": "deliverables/blueprint-evidence/ref-antigravity-google.json",
+      "jsonSha256": "d9e82c1a34ec39f1466812b587d6e9a30aaefc951587a3e6d3f6e038d4d7cf5b",
+      "screenshot": "deliverables/blueprint-evidence/ref-antigravity-google-desktop.png",
+      "screenshotSha256": "d5c1ceae7d8ea53714f806c01a172a7aab63b75daf36250e661e9057a9f2eb5c"
+    },
+    {
+      "key": "ref-openai-astra",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "GPT-6 Astra: A new generation of intelligence | OpenAI",
+      "h1": "GPT-6 Astra: A new generation of intelligence",
+      "json": "deliverables/blueprint-evidence/ref-openai-astra.json",
+      "jsonSha256": "67850aa0d5650818b07fcd0b07b99aa9e6cc640a3405f05107bbc29085d86d03",
+      "screenshot": "deliverables/blueprint-evidence/ref-openai-astra-desktop.png",
+      "screenshotSha256": "11bb3da2c4c63260ed9d271c66d8f6fc795db44ec27a1b96e02029372bd36f44"
+    },
+    {
+      "key": "jwwinco-home",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "JW Winco | Home",
+      "h1": "Standard Parts. Easy. Essential. Winco.",
+      "json": "deliverables/blueprint-evidence/jwwinco-home.json",
+      "jsonSha256": "7adb245406e4354d6e3e0a367b45c760bc4f0ef4cc2a3832560d36e85b11d513",
+      "screenshot": "deliverables/blueprint-evidence/jwwinco-home-desktop.png",
+      "screenshotSha256": "0c95ff86fb20555e5c714daef9b47ac0627573e5ed0ceacfcad1ad9e1fe1ba90"
+    },
+    {
+      "key": "jwwinco-products",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "Products | JW Winco",
+      "h1": "All Product Groups - JW Winco Standard Parts",
+      "json": "deliverables/blueprint-evidence/jwwinco-products.json",
+      "jsonSha256": "94fed9771ad70869379e0c590379646ea52c9b687209e4d4275efb68e567cb5f",
+      "screenshot": "deliverables/blueprint-evidence/jwwinco-products-desktop.png",
+      "screenshotSha256": "a3ff5bd2c7d7dcc3a25afe09a7ee335e7a197351da07bf224660e57f63ee02c7"
+    },
+    {
+      "key": "spaleck-home",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "SPALECK GmbH & Co KG | Home | Since 1869",
+      "h1": "Mechanical Engineering & Contract Manufacturing for Industry",
+      "json": "deliverables/blueprint-evidence/spaleck-home.json",
+      "jsonSha256": "ea65fc674bb6d3d0a34cee4971011c9c8e321c50237cba6b6f6cd4bdd60605ec",
+      "screenshot": "deliverables/blueprint-evidence/spaleck-home-desktop.png",
+      "screenshotSha256": "cd19a42ab410d3a8ec3207fd745aa55f0e2d5a62b64666b85db23200b1f06c6c"
+    },
+    {
+      "key": "spaleck-products",
+      "status": 404,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "Die Seite wurde nicht gefunden. - www.spaleck.de",
+      "h1": "The page can’t be found.",
+      "json": "deliverables/blueprint-evidence/spaleck-products.json",
+      "jsonSha256": "c7c8767ee95541f23e3d7bace97a9a82eff084d33a150680da0f43ccbfc9a34c",
+      "screenshot": "deliverables/blueprint-evidence/spaleck-products-desktop.png",
+      "screenshotSha256": "ffddad9d7e4fc5ce4802717b7faee3c0aa6aa74e013ce576dfa72f805f0cd3f7"
+    },
+    {
+      "key": "protolabs-home",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "Protolabs | Rapid Prototyping & On-demand Production Service",
+      "h1": "Digital Manufacturing for Early Prototyping to Final Product",
+      "json": "deliverables/blueprint-evidence/protolabs-home.json",
+      "jsonSha256": "6eb6ac062303064abe20f4d6bbf29880082c8ab620a9fe04696e185f8a288513",
+      "screenshot": "deliverables/blueprint-evidence/protolabs-home-desktop.png",
+      "screenshotSha256": "27f07fa2a2f5761e3629c538216be7c00659e97df14da541448f72d089bd3793"
+    },
+    {
+      "key": "protolabs-products",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "Online CNC Machining Service | Get a Quote",
+      "h1": "Online CNC Machining Service",
+      "json": "deliverables/blueprint-evidence/protolabs-products.json",
+      "jsonSha256": "dd5441d53d3c2d52ba689898012e43357b420ef516bbb03be1b5e16e8d14dfb3",
+      "screenshot": "deliverables/blueprint-evidence/protolabs-products-desktop.png",
+      "screenshotSha256": "9b1b66e414c0b966b43930330161c627636b634177a2aa43523aeb3bfe92e9fd"
+    },
+    {
+      "key": "felder-home",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "Woodworking machines | Felder Group",
+      "h1": "AS UNIQUE AS YOUR CHALLENGES.",
+      "json": "deliverables/blueprint-evidence/felder-home.json",
+      "jsonSha256": "92f7519705d235940bac7c8916907f1d77faa51cd530d637ce79f644e9a5bc73",
+      "screenshot": "deliverables/blueprint-evidence/felder-home-desktop.png",
+      "screenshotSha256": "a85dc183a6de94494ccf98598677b440713863ba5fadde5625db88fa3377c003"
+    },
+    {
+      "key": "felder-products",
+      "status": 200,
+      "blockedChallenge": false,
+      "error": null,
+      "title": "Products| Felder Group",
+      "h1": "",
+      "json": "deliverables/blueprint-evidence/felder-products.json",
+      "jsonSha256": "1cc89ddac8213d2704b799687f0d421c90a4ee2adcbf28df3c35729dc532c424",
+      "screenshot": "deliverables/blueprint-evidence/felder-products-desktop.png",
+      "screenshotSha256": "a3927597d6115b35b79cbef2f369c8a562c79726b76d11aa3c1531fc30168872"
+    }
+  ]
+}

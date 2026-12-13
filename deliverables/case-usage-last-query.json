@@ -1,0 +1,51 @@
+{
+  "context": {
+    "projectId": "project-63c9cda5-6db5-4476-b228-74f7b8ef2160",
+    "runId": "run-d9368ae2-e66e-4287-b6aa-6faaba7be229",
+    "purpose": "build"
+  },
+  "localRequestId": "query-5f55b771-2e6a-44a9-8d3e-8ebf8e97d059",
+  "request": {
+    "match": "fuzzy",
+    "sort": "relevance",
+    "limit": "5",
+    "query": "precision CNC mechanical parts woodworking feeder",
+    "industry": "Industrial Machinery"
+  },
+  "at": "2026-12-13T06:00:44.875Z",
+  "status": 200,
+  "response": {
+    "total": 0,
+    "limit": 5,
+    "items": [],
+    "meta": {
+      "searchVersion": "fuzzy-v2",
+      "normalizedIndustry": "机械设备与工业自动化",
+      "normalizedRegion": null,
+      "normalizedSort": "relevance",
+      "concepts": [
+        "cnc",
+        "precision",
+        "mechanical",
+        "parts",
+        "woodworking",
+        "feeder"
+      ],
+      "rawTerms": [
+        "precision",
+        "mechanical",
+        "parts",
+        "woodworking",
+        "feeder"
+      ],
+      "ignoredGenericTerms": true,
+      "matchDetails": [],
+      "experimental": true,
+      "requestId": "query-5f55b771-2e6a-44a9-8d3e-8ebf8e97d059",
+      "traceStatus": "recorded",
+      "responseHash": "18ea150d0a28efe040c9228247fd75734725503f49584a669cff987e22b1aded",
+      "contextStatus": "linked",
+      "transport": "mcp"
+    }
+  }
+}

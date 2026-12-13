@@ -1,0 +1,133 @@
+{
+  "key": "felder-products",
+  "kind": "peer-products",
+  "url": "https://www.felder-group.com/en-us/products/feeders-c1941",
+  "finalUrl": "https://www.felder-group.com/en-us/products/feeders-c1941",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:07:11.477Z",
+  "screenshot": "deliverables/blueprint-evidence/felder-products-desktop.png",
+  "screenshotSha256": "a3927597d6115b35b79cbef2f369c8a562c79726b76d11aa3c1531fc30168872",
+  "info": {
+    "title": "Products| Felder Group",
+    "h1": "",
+    "navLinks": [
+      {
+        "text": "Products",
+        "href": "/en-us/products"
+      },
+      {
+        "text": "Shop",
+        "href": "/en-us/shop"
+      },
+      {
+        "text": "Used machines",
+        "href": "https://www.world4machines.com/en-us"
+      },
+      {
+        "text": "% Deals %",
+        "href": "/en-us/deals"
+      },
+      {
+        "text": "Contact",
+        "href": "javascript:void(0)"
+      },
+      {
+        "text": "Career",
+        "href": "https://felder-group.jobs/en"
+      },
+      {
+        "text": "+1 866-792-5288",
+        "href": "tel:+18667925288"
+      },
+      {
+        "text": "Hello, Login",
+        "href": "https://felder.id/realms/felder/protocol/openid-connect/auth?client_id=felder-group&response_type=code&scope=openid&ui_locales=en&origin-locale=en-us&evmo-project-register=FG&evmo-key-register=Registration&evmo-message-register=FP%20Register&machineId=&machineBrand=&client_id-register=felder-group&redirect_uri=https%3A%2F%2Fwww.felder-group.com%2Fen-us%2Flogin-check%3Fevmo-key%3DLogin%26evmo-message%3DFP%2520Login%26machineId%3D%26machineBrand%3D%26ref%3Dhttps%253A%252F%252Fwww.felder-group.com%252Fen-us%252Fproducts%252Ffeeders-c1941"
+      },
+      {
+        "text": "ES - Español",
+        "href": "https://www.felder-group.com/es-us/productos"
+      },
+      {
+        "text": "Products",
+        "href": "/en-us/products"
+      },
+      {
+        "text": "Shop",
+        "href": "/en-us/shop"
+      },
+      {
+        "text": "Used machines",
+        "href": "https://www.world4machines.com/en-us"
+      },
+      {
+        "text": "Contact",
+        "href": null
+      },
+      {
+        "text": "Career",
+        "href": "https://felder-group.jobs/en"
+      },
+      {
+        "text": "Materials",
+        "href": "javascript:void(0)"
+      },
+      {
+        "text": "Back",
+        "href": "javascript:void(0)"
+      },
+      {
+        "text": "Materials",
+        "href": "/en-us/materials"
+      },
+      {
+        "text": "Solid wood",
+        "href": "/en-us/materials/solid-wood"
+      },
+      {
+        "text": "Panel material",
+        "href": "/en-us/materials/panel-material"
+      },
+      {
+        "text": "Plastics and composites",
+        "href": "/en-us/materials/plastics-and-composites"
+      },
+      {
+        "text": "Aluminium",
+        "href": "/en-us/materials/aluminium"
+      },
+      {
+        "text": "News, Exhibitions & Events",
+        "href": "/en-us/news-exhibitions-events"
+      },
+      {
+        "text": "Tips & Do-it-yourself",
+        "href": "/en-us/tips-and-do-it-yourself"
+      },
+      {
+        "text": "Customer testimonials",
+        "href": "/en-us/customer-testimonials"
+      }
+    ],
+    "headings": [
+      "CAP 25.13",
+      "kappa automatic 100 edition",
+      "HVP Typ 2",
+      "HVP Typ 3",
+      "profil 92 M e-motion",
+      "kappa 590 x-motion",
+      "puReady",
+      "HVP Typ 1",
+      "kappa 590 e-motion",
+      "storEdge",
+      "6 axis robotics",
+      "kappa 450 x-motion"
+    ],
+    "bodySample": "Products Shop Used machines % Deals % Contact Career Felder Group USA +1 866-792-5288 Hello, Login EN Sliding Table Saws Jointer-Planers/ Jointers/Planers Shapers Saw-Shapers 5 Function Combination Machines CNC Machine Centers Edgebanders Wide Belt Sanding Machines Stroke & Edge Sanders Brushing and Brush Sanding machines Bandsaws Boring and Mortising Machines Beamsaw / Vertical saw Heating plate presses, vacuum and cabinet presses Dust Extractors Clean-air dust extractors & extraction units Power Feeders Workshop Equipment F4Solutions Software Automation & Material Handling Project Management",
+    "bg": "rgb(255, 255, 255)",
+    "fonts": [
+      "\"Open Sans\", sans-serif"
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "templateFamily": "industrial-machinery",
+  "navigation": [
+    {
+      "label": "Home",
+      "route": "/",
+      "level": 1,
+      "source": "customer materials + overseas machinery peers",
+      "referencePeer": "protolabs.com"
+    },
+    {
+      "label": "Products",
+      "route": "/products",
+      "level": 1,
+      "source": "产品图片/*.jpg + 企业资料!C8,C15",
+      "referencePeer": "jwwinco.com"
+    },
+    {
+      "label": "Cases",
+      "route": "/cases",
+      "level": 1,
+      "source": "非标案例/*.jpg + Italy/Textile customer markets",
+      "referencePeer": "spaleck.eu"
+    },
+    {
+      "label": "Capabilities",
+      "route": "/capabilities",
+      "level": 1,
+      "source": "企业资料!C16:C18 + 工厂 (1..11).jpg",
+      "referencePeer": "protolabs.com"
+    },
+    {
+      "label": "Quality",
+      "route": "/quality",
+      "level": 1,
+      "source": "营业执照.jpg + FAQ问题!Row 25-26",
+      "referencePeer": "spaleck.eu"
+    },
+    {
+      "label": "About",
+      "route": "/about",
+      "level": 1,
+      "source": "公司简介.txt + 营业执照.jpg + 企业资料!C3:C18",
+      "referencePeer": "jwwinco.com"
+    },
+    {
+      "label": "News",
+      "route": "/news",
+      "level": 1,
+      "source": "CMS articles table (honest empty state Day 1)",
+      "referencePeer": "protolabs.com"
+    },
+    {
+      "label": "Contact",
+      "route": "/contact",
+      "level": 1,
+      "source": "企业资料!C4,C6 + FAQ问题",
+      "referencePeer": "jwwinco.com"
+    }
+  ],
+  "productTaxonomy": [
+    {
+      "customerProduct": "木工机械零部件 / 送料机支架",
+      "category": "Woodworking Machinery & Feeder Parts",
+      "route": "/products?category=woodworking-machinery-parts",
+      "source": "企业资料!C8,C15 / 产品图片/送料机支架.jpg"
+    },
+    {
+      "customerProduct": "纺织机械与精密机械配件 / 铸件",
+      "category": "Textile & Precision Mechanical Parts",
+      "route": "/products?category=textile-mechanical-parts",
+      "source": "企业资料!C8,C15 / 产品图片/机械配件.jpg, 铸件产品.jpg"
+    },
+    {
+      "customerProduct": "精密钢管与铝合金CNC配件",
+      "category": "Precision Steel Tubes & Aluminum CNC Parts",
+      "route": "/products?category=tubing-aluminum-cnc",
+      "source": "产品图片/钢管产品.jpg, 铝合金产品.jpg"
+    },
+    {
+      "customerProduct": "定制五金配件与避雷铜配件",
+      "category": "Custom Hardware & Electrical Fittings",
+      "route": "/products?category=hardware-electrical-fittings",
+      "source": "产品图片/五金配件.jpg, 避雷针配件.jpg"
+    }
+  ],
+  "homepageSections": [
+    {
+      "sectionId": "hero-banner-carousel",
+      "type": "hero",
+      "informationGain": "Showcases all 3 customer CNC/machinery banners with crisp left safe-zone typography and uncropped right-hand subjects.",
+      "purpose": "Immediate capability & equipment positioning.",
+      "factSource": "banner背景图/1.jpg, 2.jpg, 3.jpg",
+      "contentType": "hero",
+      "desktopStrategy": "Pure #ffffff surround with crisp slide safe-zone contrast and subtle left scrim only.",
+      "mobile390Strategy": "12:5 top visual above opaque slate editorial card.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "jwwinco.com"
+      ]
+    },
+    {
+      "sectionId": "three-machining-lab",
+      "type": "interactive-3d-explainer",
+      "informationGain": "Interactive Three.js CNC turning, milling & woodworking feeder configurator linked cleanly to #rfq-inquiry.",
+      "purpose": "Replace static boxes with real interactive 3D engineering exploration.",
+      "factSource": "企业资料!C15,C17 + 产品图片/送料机支架.jpg",
+      "contentType": "interactive-3d-explainer",
+      "desktopStrategy": "Light #ffffff WebGL stage with radial mask feathering & zero dark blocks.",
+      "mobile390Strategy": "Responsive 300px Three.js canvas + stackable selector pills & SVG fallback.",
+      "componentDecision": "Customer-specific Three.js Next.js client component.",
+      "referencePeers": [
+        "protolabs.com"
+      ]
+    },
+    {
+      "sectionId": "manufacturing-metrics-strip",
+      "type": "trust-strip",
+      "informationGain": "Displays founded date 2014, 1,600 m², 37 machines, 300K-500K pcs/mo & >98% OTD.",
+      "purpose": "Establish verifiable factory scale.",
+      "factSource": "企业资料!C15:C18 + FAQ!D22",
+      "contentType": "trust-strip",
+      "desktopStrategy": "Pure #ffffff hairline architectural KPI strip with IntersectionObserver CountUp.",
+      "mobile390Strategy": "Compact 2-column responsive metric grid.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "spaleck.eu"
+      ]
+    },
+    {
+      "sectionId": "product-categories-spectrum",
+      "type": "product-discovery",
+      "informationGain": "Structured 4-category navigator linking search, parameter finder & multi-item quote basket.",
+      "purpose": "Guide engineers to relevant machining category cleanly.",
+      "factSource": "企业资料!C8,C15 + 产品图片/*",
+      "contentType": "product-discovery",
+      "desktopStrategy": "Equal-height category grid on pure #ffffff canvas.",
+      "mobile390Strategy": "Single-column stacked cards.",
+      "componentDecision": "Adapted anli_library original-product-mega-menu pattern in #ffffff React.",
+      "referencePeers": [
+        "jwwinco.com"
+      ]
+    },
+    {
+      "sectionId": "featured-products-grid",
+      "type": "catalog-showcase",
+      "informationGain": "Displays all 7 verified component families with clean HTML parameter specs (no fabricated tolerances).",
+      "purpose": "Compare machining categories and trigger RFQs.",
+      "factSource": "产品图片/*.jpg + 公司简介.txt + FAQ问题",
+      "contentType": "catalog-showcase",
+      "desktopStrategy": "4-col #ffffff card grid matching page surface seamlessly.",
+      "mobile390Strategy": "Single/dual-column crisp product cards.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "felder-group.com"
+      ]
+    },
+    {
+      "sectionId": "nonstandard-cases-showcase",
+      "type": "application-matrix",
+      "informationGain": "Exhibits dedicated 非标案例/ custom jobs alongside verified Italy woodworking export & domestic textile partnerships.",
+      "purpose": "Satisfy owner's Case & Customer Cooperation visibility requirements truthfully.",
+      "factSource": "非标案例/*.jpg + 企业资料!C15 + 工厂 (9),(10).jpg",
+      "contentType": "application-matrix",
+      "desktopStrategy": "Light editorial cards + pallet/assembly cooperation proof strip.",
+      "mobile390Strategy": "Vertical stacked case cards with lightbox inspection.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "spaleck.eu"
+      ]
+    },
+    {
+      "sectionId": "equipment-workshop-lab",
+      "type": "process-capability",
+      "informationGain": "Documents RFCZ20, H36, XQ6225, DATAN ME1160/ME650/VL740, UK gear & Italian LIZZINI grinders with live photos.",
+      "purpose": "Prove imported & CNC hardware infrastructure.",
+      "factSource": "企业资料!C17 + 工厂 (1..11).jpg",
+      "contentType": "process-capability",
+      "desktopStrategy": "Architectural photo Bento + clean equipment table.",
+      "mobile390Strategy": "Clean vertical gallery + horizontal-free equipment specs.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "protolabs.com"
+      ]
+    },
+    {
+      "sectionId": "standalone-license-qualification",
+      "type": "trust-strip",
+      "informationGain": "Showcases 营业执照.jpg individually in uncropped crisp frame with registry code 91330624313570856T.",
+      "purpose": "Satisfy owner directive to feature every certificate individually without fabricating ISO/CE docs.",
+      "factSource": "营业执照.jpg",
+      "contentType": "trust-strip",
+      "desktopStrategy": "Clean paper frame object-contain + click-to-zoom lightbox.",
+      "mobile390Strategy": "Single-column legible license showcase.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "spaleck.eu"
+      ]
+    },
+    {
+      "sectionId": "procurement-faq-accordion",
+      "type": "faq-accordion",
+      "informationGain": "Answers 7 grouped verified procurement FAQs (specs, export markets, samples, MOQ, ~45d delivery, progress updates).",
+      "purpose": "Resolve commercial questions without warranty/unverified claims.",
+      "factSource": "FAQ问题!Row 4..29",
+      "contentType": "faq-accordion",
+      "desktopStrategy": "Pure #ffffff 2-column sticky intro + accessible accordion.",
+      "mobile390Strategy": "Touch-safe single-column accordion.",
+      "componentDecision": "Adapted anli_library original-grouped-faq pattern in pure #ffffff React.",
+      "referencePeers": [
+        "jwwinco.com"
+      ]
+    },
+    {
+      "sectionId": "news-updates-preview",
+      "type": "updates",
+      "informationGain": "Honest empty Day-1 state ready for CMS articles.",
+      "purpose": "CMS article route transparency without fake posts.",
+      "factSource": "Supabase articles table",
+      "contentType": "updates",
+      "desktopStrategy": "Clean #ffffff hairline empty state.",
+      "mobile390Strategy": "Compact card layout.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "protolabs.com"
+      ]
+    },
+    {
+      "sectionId": "rfq-contact-section",
+      "type": "rfq-form",
+      "informationGain": "Parameter-prefillable RFQ form with 4-character SVG image CAPTCHA and verified Xinchang factory contacts.",
+      "purpose": "Convert OEM visitors into verified backend inquiries.",
+      "factSource": "企业资料!C4,C6",
+      "contentType": "rfq-form",
+      "desktopStrategy": "Equal-height 2-col white card layout.",
+      "mobile390Strategy": "Single column mobile-first form + CAPTCHA.",
+      "componentDecision": "Customer-specific Next.js implementation.",
+      "referencePeers": [
+        "protolabs.com"
+      ]
+    }
+  ]
+}

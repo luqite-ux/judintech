@@ -1,0 +1,136 @@
+{
+  "key": "jwwinco-products",
+  "kind": "peer-products",
+  "url": "https://www.jwwinco.com/en-us/products",
+  "finalUrl": "https://www.jwwinco.com/en-us/products/Winco-Standard-Machine-elements",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:06:31.075Z",
+  "screenshot": "deliverables/blueprint-evidence/jwwinco-products-desktop.png",
+  "screenshotSha256": "a3ff5bd2c7d7dcc3a25afe09a7ee335e7a197351da07bf224660e57f63ee02c7",
+  "info": {
+    "title": "Products | JW Winco",
+    "h1": "All Product Groups - JW Winco Standard Parts",
+    "navLinks": [
+      {
+        "text": "My Account",
+        "href": "/en-us/my-winco"
+      },
+      {
+        "text": "My customer data",
+        "href": "/en-us/my-winco/customer-data"
+      },
+      {
+        "text": "Previous Shopping Carts",
+        "href": "/en-us/my-winco/previous-orders"
+      },
+      {
+        "text": "Track Shipment",
+        "href": "/en-us/service/shipping-info/track-winco-shipping"
+      },
+      {
+        "text": "Favorites",
+        "href": "/en-us/my-winco/list-of-favourites"
+      },
+      {
+        "text": "Project lists",
+        "href": "/en-us/my-winco/project-lists"
+      },
+      {
+        "text": "Log off",
+        "href": "/en-us/my-winco/logout?returnUrl=%2Fen-us%2Fproducts%2FWinco-Standard-Machine-elements"
+      },
+      {
+        "text": "My Account",
+        "href": "/en-us/my-winco"
+      },
+      {
+        "text": "Forgot Password?",
+        "href": "https://store.jwwinco.com/Default.aspx?Page=Forgot%20Password&emailaddress=&ContentPage=TRUE"
+      },
+      {
+        "text": "No account? Go to Registration",
+        "href": "/en-us/my-winco"
+      },
+      {
+        "text": "USA",
+        "href": "/en-us/products/Winco-Standard-Machine-elements"
+      },
+      {
+        "text": "EN",
+        "href": "/en-us/products/Winco-Standard-Machine-elements"
+      },
+      {
+        "text": "Mexico",
+        "href": "https://www.jwwinco.mx/en-us/products/Winco-Standard-Machine-elements"
+      },
+      {
+        "text": "EN",
+        "href": "https://www.jwwinco.mx/en-us/products/Winco-Standard-Machine-elements"
+      },
+      {
+        "text": "ES",
+        "href": "https://www.jwwinco.mx/es-mx/productos/Elementos-de-maquinaria-estndar-de-Winco"
+      },
+      {
+        "text": "Canada",
+        "href": "https://www.jwwinco.ca/en-us/products/Winco-Standard-Machine-elements"
+      },
+      {
+        "text": "EN",
+        "href": "https://www.jwwinco.ca/en-us/products/Winco-Standard-Machine-elements"
+      },
+      {
+        "text": "FR",
+        "href": "https://www.jwwinco.ca/fr-ca/produits/Elements-de-machine-standard-Winco"
+      },
+      {
+        "text": "Cart",
+        "href": "/en-us/shopping-cart"
+      },
+      {
+        "text": "Empty cart",
+        "href": "/en-us/shopping-cart/delete?returnUrl=%2Fen-us%2Fproducts%2FWinco-Standard-Machine-elements"
+      },
+      {
+        "text": "Open cart",
+        "href": "/en-us/shopping-cart"
+      },
+      {
+        "text": "Revolving Handles (19)",
+        "href": "/en-us/products/1.1-Operating-with-handles-and-knobs/revolving-handles"
+      },
+      {
+        "text": "Fixed Handles (6)",
+        "href": "/en-us/products/1.1-Operating-with-handles-and-knobs/fixed-handles"
+      },
+      {
+        "text": "Retractable Handles (9)",
+        "href": "/en-us/products/1.1-Operating-with-handles-and-knobs/retractable-handles"
+      }
+    ],
+    "headings": [
+      "JW Winco Services",
+      "Request Callback",
+      "JW Winco Handbook",
+      "Your Contact",
+      "JW Winco News",
+      "All Product Groups - JW Winco Standard Parts",
+      "1.0 Operating Parts",
+      "2.0 Clamping Parts",
+      "3.0 Machine Parts",
+      "Upcoming Trade Shows",
+      "Winco's Handbook",
+      "More than Standard",
+      "Your Contact",
+      "JW Winco Services"
+    ],
+    "bodySample": "This website uses cookies We use cookies for content, service improvement, ads personalisation, to provide social media features, and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Deny My Account USA EN Cart Products Service Company You are here: All Products All Product Groups - JW Winco Standard Parts JW Winco A Ganter Company, is a leading supplier of S",
+    "bg": "rgb(255, 255, 255)",
+    "fonts": [
+      "Helvetica, Arial, sans-serif",
+      "Helvetica, Arial, sans-serif"
+    ]
+  }
+}

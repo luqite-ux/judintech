@@ -1,0 +1,125 @@
+{
+  "key": "ref-antigravity-google",
+  "kind": "style-ref",
+  "url": "https://antigravity.google/",
+  "finalUrl": "https://antigravity.google/",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:06:11.620Z",
+  "screenshot": "deliverables/blueprint-evidence/ref-antigravity-google-desktop.png",
+  "screenshotSha256": "d5c1ceae7d8ea53714f806c01a172a7aab63b75daf36250e661e9057a9f2eb5c",
+  "info": {
+    "title": "Google Antigravity — Gemini AI Agent Platform for Coding, IDE, CLI & Work",
+    "h1": "Experience liftoff with the next-gen agent platformExperience liftoff with the next-gen agent platform",
+    "navLinks": [
+      {
+        "text": "Press guidelines",
+        "href": "/press/"
+      },
+      {
+        "text": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "text": "Enterprise",
+        "href": "/use-cases/enterprise/"
+      },
+      {
+        "text": "Open web appWeb app",
+        "href": "https://antigravity.google.com"
+      },
+      {
+        "text": "Download",
+        "href": "/download/"
+      },
+      {
+        "text": "Open web appWeb app",
+        "href": "https://antigravity.google.com"
+      },
+      {
+        "text": "See overview",
+        "href": "/product/"
+      },
+      {
+        "text": "Antigravity App",
+        "href": "/product/antigravity-2/"
+      },
+      {
+        "text": "Antigravity extensions",
+        "href": "/docs/ide/extensions/"
+      },
+      {
+        "text": "Antigravity CLI",
+        "href": "/product/antigravity-cli/"
+      },
+      {
+        "text": "Antigravity IDE",
+        "href": "/product/antigravity-ide/"
+      },
+      {
+        "text": "Antigravity SDK",
+        "href": "/product/antigravity-sdk/"
+      },
+      {
+        "text": "See overview",
+        "href": "/use-cases/"
+      },
+      {
+        "text": "Quickstart docs",
+        "href": "/docs/getting-started/"
+      },
+      {
+        "text": "Frontend development",
+        "href": "/use-cases/frontend/"
+      },
+      {
+        "text": "Full-stack development",
+        "href": "/use-cases/fullstack/"
+      },
+      {
+        "text": "Legacy and codebase migrations",
+        "href": "/use-cases/legacy-migrations/"
+      },
+      {
+        "text": "Technical debt and backlog burndown",
+        "href": "/use-cases/tech-debt/"
+      },
+      {
+        "text": "Automated testing and QA verification",
+        "href": "/use-cases/automated-testing/"
+      },
+      {
+        "text": "Incident triage and root cause analysis",
+        "href": "/use-cases/incident-triage/"
+      },
+      {
+        "text": "Data pipelines and SQL engineering",
+        "href": "/use-cases/data-pipelines/"
+      },
+      {
+        "text": "Developer onboarding and architecture",
+        "href": "/use-cases/onboarding-architecture/"
+      },
+      {
+        "text": "Full-stack prototyping",
+        "href": "/use-cases/fullstack-prototyping/"
+      },
+      {
+        "text": "Enterprise architecture and strategy",
+        "href": "/use-cases/enterprise-architecture/"
+      }
+    ],
+    "headings": [
+      "Experience liftoff with the next-gen agent platformExperience liftoff with the next-gen agent platform",
+      "Built for developersfor the agent-first era",
+      "Stay in sync with Google Antigravity"
+    ],
+    "bodySample": "Products Use cases Pricing Enterprise Resources Open web app Download EN English (United States) Bahasa Indonesia (Indonesia) Deutsch (Deutschland) English (Canada) English (United Kingdom) Español (España) Español (México) Français (France) Italiano (Italia) Polski (Polska) Português (Brasil) हिन्दी (भारत) ไทย (ประเทศไทย) 日本語 (日本) 简体中文 (中国) 繁體中文 (台灣) 한국어 (대한민국) NEW Gemini 4 Neon and Orchestrator now in Google Antigravity Read post Experience liftoff with the next-gen agent platform Experience liftoff with the next-gen agent platform Open web app Download Play intro Google Antigravity is our a",
+    "bg": "rgba(0, 0, 0, 0)",
+    "fonts": [
+      "\"Google Sans Flex\", \"Google Sans\", sans-serif",
+      "\"Google Sans Flex\", \"Google Sans\", sans-serif"
+    ]
+  }
+}

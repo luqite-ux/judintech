@@ -1,0 +1,204 @@
+{
+  "items": [
+    {
+      "name": "01-logo.png",
+      "kind": "brand",
+      "sourceRel": "LOGO.png",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\01-logo.png",
+      "width": 640,
+      "height": 640,
+      "bytes": 289856,
+      "sha256": "467090a007f79e92493d55708465c22a251d945d5fa9e42381209b09cd521d37"
+    },
+    {
+      "name": "02-banner-1.jpg",
+      "kind": "banner",
+      "sourceRel": "banner背景图/1.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\02-banner-1.jpg",
+      "width": 1920,
+      "height": 800,
+      "bytes": 181194,
+      "sha256": "c7f65b180f6433305fec961bd9e03c04fa58786bf06df0e377e1097c84d2c415"
+    },
+    {
+      "name": "03-banner-2.jpg",
+      "kind": "banner",
+      "sourceRel": "banner背景图/2.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\03-banner-2.jpg",
+      "width": 1920,
+      "height": 800,
+      "bytes": 189469,
+      "sha256": "8661379c1407cf6ae971b03a69a672d484fe7637326a8ea0c673948fcf723ed0"
+    },
+    {
+      "name": "04-banner-3.jpg",
+      "kind": "banner",
+      "sourceRel": "banner背景图/3.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\04-banner-3.jpg",
+      "width": 1920,
+      "height": 800,
+      "bytes": 155373,
+      "sha256": "bdd79dea5fb3e8cd0a49802b617a494ccb05a10e5e4f18ba386b96683cacfba7"
+    },
+    {
+      "name": "05-business-license.jpg",
+      "kind": "certificate",
+      "sourceRel": "营业执照.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\05-business-license.jpg",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 349700,
+      "sha256": "19b8b567c2d58a80a8126726e78b64076e45484b6fb3910b4aaa4c4afc306c1f"
+    },
+    {
+      "name": "06-prod-feeder-stand.jpg",
+      "kind": "product",
+      "sourceRel": "产品图片/送料机支架.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\06-prod-feeder-stand.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 46292,
+      "sha256": "1e8965b96a1057933562b9bd2fe25d38b5546bb0859e660c02ccb37adb58c339"
+    },
+    {
+      "name": "07-prod-mechanical-parts.jpg",
+      "kind": "product",
+      "sourceRel": "产品图片/机械配件.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\07-prod-mechanical-parts.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 71767,
+      "sha256": "1ed47a35d2e14e9dcf3fc8cf1ce885ad18c8c3e2366587bc77f4a27df9bf114e"
+    },
+    {
+      "name": "08-prod-castings.jpg",
+      "kind": "product",
+      "sourceRel": "产品图片/铸件产品.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\08-prod-castings.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 60837,
+      "sha256": "d369bddd9d3c113f298bf9c810f2d72c98ad6db7cecc09651bafc86b66ab1d75"
+    },
+    {
+      "name": "09-prod-steel-tubes.jpg",
+      "kind": "product",
+      "sourceRel": "产品图片/钢管产品.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\09-prod-steel-tubes.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 36490,
+      "sha256": "30c806b2543c582ddee6f084f7098b66e690f1c0d04bb5d7611b957fdcc7a40c"
+    },
+    {
+      "name": "10-prod-aluminum-parts.jpg",
+      "kind": "product",
+      "sourceRel": "产品图片/铝合金产品.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\10-prod-aluminum-parts.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 62895,
+      "sha256": "141624f9c780fd98aa52bf52ed28c93c652eff59a9905bd3b5bdf7d527774a67"
+    },
+    {
+      "name": "11-prod-hardware-fittings.jpg",
+      "kind": "product",
+      "sourceRel": "产品图片/五金配件.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\11-prod-hardware-fittings.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 82279,
+      "sha256": "0b1ed5489089351412b60fa78f689f76666029af16a49668cd958830390d9fd2"
+    },
+    {
+      "name": "12-prod-lightning-rod.jpg",
+      "kind": "product",
+      "sourceRel": "产品图片/避雷针配件.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\12-prod-lightning-rod.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 40930,
+      "sha256": "6c4f01cf7780f16783ab249e3ff25fdb825defa4c9aa8d097986b4410037d818"
+    },
+    {
+      "name": "13-case-cnc-parts-1.jpg",
+      "kind": "case",
+      "sourceRel": "非标案例/机械配件 (1).jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\13-case-cnc-parts-1.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 62522,
+      "sha256": "872c7ee9e86575424eb6450fd4dd890619ade5d6df01db25ec14432beeb24e1b"
+    },
+    {
+      "name": "14-case-cnc-parts-2.jpg",
+      "kind": "case",
+      "sourceRel": "非标案例/机械配件 (2).jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\14-case-cnc-parts-2.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 53271,
+      "sha256": "d82c02cb76a36ac8729b445aa8a9d377ae0551260bd4732de6fb253a752ef565"
+    },
+    {
+      "name": "15-case-cast-iron.jpg",
+      "kind": "case",
+      "sourceRel": "非标案例/铸铁件配件.jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\15-case-cast-iron.jpg",
+      "width": 1200,
+      "height": 1200,
+      "bytes": 74895,
+      "sha256": "df79ac36b537b66e694f7d909efb7c424bd3600eefa7eea2202a3b3b5f3a5736"
+    },
+    {
+      "name": "16-factory-gate.jpg",
+      "kind": "factory",
+      "sourceRel": "图片/工厂环境/工厂 (1).jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\16-factory-gate.jpg",
+      "width": 1400,
+      "height": 1050,
+      "bytes": 227152,
+      "sha256": "481f272106b1bfd3eaab6a17765632fe5d3f29ccbdb1a20eb860f1c2e653f00d"
+    },
+    {
+      "name": "17-factory-cnc-center.jpg",
+      "kind": "factory",
+      "sourceRel": "图片/工厂环境/工厂 (3).jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\17-factory-cnc-center.jpg",
+      "width": 1400,
+      "height": 1050,
+      "bytes": 265264,
+      "sha256": "dcef4a496f590bcd42edd907889cf049907cca360d8e7bcc836e930ee05d6bf1"
+    },
+    {
+      "name": "18-factory-lizzini-grinder.jpg",
+      "kind": "factory",
+      "sourceRel": "图片/工厂环境/工厂 (6).jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\18-factory-lizzini-grinder.jpg",
+      "width": 1400,
+      "height": 1050,
+      "bytes": 240051,
+      "sha256": "ad83aaba1f78f9aa892ea2c1b168e51df723165226efc80b8cb4e240c12c8bf9"
+    },
+    {
+      "name": "19-factory-export-pallets.jpg",
+      "kind": "factory",
+      "sourceRel": "图片/工厂环境/工厂 (9).jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\19-factory-export-pallets.jpg",
+      "width": 1400,
+      "height": 1050,
+      "bytes": 232192,
+      "sha256": "00b1708c01baeafb46b11f77c07acb5596b841625e302bfa161770fa184a9ef6"
+    },
+    {
+      "name": "20-factory-feeder-assembly.jpg",
+      "kind": "factory",
+      "sourceRel": "图片/工厂环境/工厂 (10).jpg",
+      "localPath": "D:\\Cursor\\Grand\\dulizhan\\judintech\\.codex-delivery\\v0-assets-staging\\20-factory-feeder-assembly.jpg",
+      "width": 1400,
+      "height": 1050,
+      "bytes": 290549,
+      "sha256": "4578a06ffb7f19e33df2fc943c032692341d04ea107d17bf323fc81d6e7b98df"
+    }
+  ]
+}

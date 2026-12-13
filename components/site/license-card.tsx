@@ -1,0 +1,99 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { Maximize2, X } from 'lucide-react'
+import { verifiedAssets, type StorefrontTenant } from '@/lib/engineering-reference'
+
+export function LicenseShowcase({
+  id = 'standalone-license-qualification',
+  tenant,
+}: {
+  id?: string
+  tenant?: StorefrontTenant
+}) {
+  const [open, setOpen] = useState(false)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    closeRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+      triggerRef.current?.focus()
+    }
+  }, [open])
+
+  const creditCode = tenant?.creditCode ?? '91330624313570856T'
+  const founded = tenant?.founded ?? '2014-09-01'
+  const legalRep = tenant?.legalRep ?? 'Liang Baogang'
+  const capital = tenant?.capital ?? 'RMB 500,000'
+  const legalName = tenant?.legalName ?? 'Xinchang County Jiuding Machinery Co., Ltd.'
+
+  const facts = [
+    ['Unified Social Credit Code', creditCode],
+    ['Founded', founded],
+    ['Legal Representative', legalRep],
+    ['Registered Capital', capital],
+  ]
+
+  return (
+    <div id={id} className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setOpen(true)}
+          className="group block w-full text-left focus-visible:outline-2"
+          aria-label="Open business license in fullscreen viewer"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={verifiedAssets.license}
+            alt="Business license of Xinchang County Jiuding Machinery Co., Ltd."
+            className="aspect-[4/3] w-full border border-border bg-background object-contain"
+            width={1600}
+            height={1200}
+            loading="lazy"
+          />
+          <span className="mt-3 inline-flex items-center gap-2 border border-border bg-background px-4 py-2 text-sm font-medium text-foreground group-hover:border-primary group-hover:text-primary">
+            <Maximize2 className="size-4" aria-hidden />
+            Inspect business license fullscreen
+          </span>
+        </button>
+      </div>
+      <dl className="divide-y divide-border border-y border-border">
+        {facts.map(([k, v]) => (
+          <div key={k} className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
+            <dt className="text-sm text-muted-foreground">{k}</dt>
+            <dd className="font-mono text-base">{v}</dd>
+          </div>
+        ))}
+        <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
+          <dt className="text-sm text-muted-foreground">Registered Name</dt>
+          <dd className="text-base">{legalName}</dd>
+        </div>
+      </dl>
+
+      {open && (
+        <div role="dialog" aria-modal="true" aria-label="Business license viewer" className="fixed inset-0 z-[80] flex items-center justify-center bg-background p-4">
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close viewer"
+            className="absolute right-4 top-4 inline-flex size-11 items-center justify-center border border-border bg-background hover:text-primary"
+          >
+            <X className="size-5" />
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={verifiedAssets.license} alt="Business license, full size" className="max-h-full max-w-full object-contain" />
+        </div>
+      )}
+    </div>
+  )
+}

@@ -1,0 +1,80 @@
+{
+  "key": "ref-openai-astra",
+  "kind": "style-ref",
+  "url": "https://openai.com/index/gpt-6-astra/",
+  "finalUrl": "https://openai.com/index/gpt-6-astra/",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:06:17.158Z",
+  "screenshot": "deliverables/blueprint-evidence/ref-openai-astra-desktop.png",
+  "screenshotSha256": "11bb3da2c4c63260ed9d271c66d8f6fc795db44ec27a1b96e02029372bd36f44",
+  "info": {
+    "title": "GPT-6 Astra: A new generation of intelligence | OpenAI",
+    "h1": "GPT-6 Astra: A new generation of intelligence",
+    "navLinks": [
+      {
+        "text": "Skip to main content",
+        "href": "#main"
+      },
+      {
+        "text": "Research",
+        "href": "/research/index/"
+      },
+      {
+        "text": "Business",
+        "href": "/business/"
+      },
+      {
+        "text": "Developers",
+        "href": "/api/"
+      },
+      {
+        "text": "Company",
+        "href": "/about/"
+      },
+      {
+        "text": "Foundation(opens in a new window)",
+        "href": "https://openaifoundation.org"
+      },
+      {
+        "text": "Try ChatGPT(opens in a new window)",
+        "href": "https://chatgpt.com/"
+      },
+      {
+        "text": "Foundation(opens in a new window)",
+        "href": "https://openaifoundation.org"
+      },
+      {
+        "text": "Try ChatGPT(opens in a new window)",
+        "href": "https://chatgpt.com/"
+      }
+    ],
+    "headings": [
+      "GPT-6 Astra: A new generation of intelligence",
+      "A new generation of intelligence",
+      "The world’s best computer use model",
+      "A step change in professional work",
+      "Coding",
+      "Advancing scientific discovery",
+      "Cybersecurity",
+      "Aligning and deploying GPT‑6 Astra responsibly",
+      "Availability",
+      "Computer Use",
+      "Professional",
+      "Coding",
+      "Academic",
+      "Science and Health",
+      "Cybersecurity",
+      "Alignment",
+      "Long Context",
+      "Abstract reasoning"
+    ],
+    "bodySample": "Skip to main content Research Products Business Developers Company Foundation (opens in a new window) Log in Try ChatGPT (opens in a new window) OpenAI GPT-6 Astra: A new generation of intelligence A new generation of intelligence Update on December 11, 2026: Learn about GPT‑6.3 Astra⁠. Update on November 17, 2026: Learn about OpenAI's latest model: GPT‑6.2 Astra and Sol⁠. Update on September 29, 2026: Learn about OpenAI's latest model: GPT‑6 .1 Sol⁠. Update on September 22, 2026: We are expanding our GPT‑6 family with GPT‑6 Sol and GPT‑6 Luna. Learn more. We’re introducing GPT‑6 Astra, the wo",
+    "bg": "rgb(0, 0, 0)",
+    "fonts": [
+      "\"OpenAI Sans\", \"OpenAI Sans Variable Scripts\", sans-serif",
+      "\"OpenAI Sans\", \"OpenAI Sans Variable Scripts\", sans-serif"
+    ]
+  }
+}

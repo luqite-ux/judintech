@@ -1,0 +1,140 @@
+{
+  "key": "spaleck-home",
+  "kind": "peer-home",
+  "url": "https://www.spaleck.eu/en/",
+  "finalUrl": "https://www.spaleck.eu/",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:06:37.538Z",
+  "screenshot": "deliverables/blueprint-evidence/spaleck-home-desktop.png",
+  "screenshotSha256": "cd19a42ab410d3a8ec3207fd745aa55f0e2d5a62b64666b85db23200b1f06c6c",
+  "info": {
+    "title": "SPALECK GmbH & Co KG | Home | Since 1869",
+    "h1": "Mechanical Engineering & Contract Manufacturing for Industry & the Environment",
+    "navLinks": [
+      {
+        "text": "Metal processing",
+        "href": "https://www.spaleck.eu/metalworking/"
+      },
+      {
+        "text": "Laser parts",
+        "href": "https://www.spaleck.eu/metalworking/laser-cut-parts/"
+      },
+      {
+        "text": "Bending & forming",
+        "href": "https://www.spaleck.eu/metalworking/bending-forming/"
+      },
+      {
+        "text": "Welded assemblies",
+        "href": "https://www.spaleck.eu/metalworking/welded-assemblies/"
+      },
+      {
+        "text": "Robot welding",
+        "href": "https://www.spaleck.eu/metalworking/robot-welding/"
+      },
+      {
+        "text": "Surface treatment",
+        "href": "https://www.spaleck.eu/metalworking/surface-treatment/"
+      },
+      {
+        "text": "Component assembly",
+        "href": "https://www.spaleck.eu/metalworking/assembly-of-components/"
+      },
+      {
+        "text": "DIN EN 15085-2 CL1",
+        "href": "https://www.spaleck.eu/metalworking/din-en-15085-2-cl1/"
+      },
+      {
+        "text": "EN 17460 Bonding",
+        "href": "https://www.spaleck.eu/metalworking/bonding-in-accordance-with-en-17460/"
+      },
+      {
+        "text": "Precision parts",
+        "href": "https://www.spaleck.eu/precision-parts/"
+      },
+      {
+        "text": "CNC machining",
+        "href": "https://www.spaleck.eu/precision-parts/cnc-machining/"
+      },
+      {
+        "text": "Turned parts",
+        "href": "https://www.spaleck.eu/precision-parts/turned-parts/"
+      },
+      {
+        "text": "Milled parts",
+        "href": "https://www.spaleck.eu/precision-parts/milled-parts/"
+      },
+      {
+        "text": "Long turned parts",
+        "href": "https://www.spaleck.eu/precision-parts/long-turned-parts/"
+      },
+      {
+        "text": "CNC machining of large parts",
+        "href": "https://www.spaleck.eu/precision-parts/cnc-machining-of-large-parts/"
+      },
+      {
+        "text": "3D CNC component measurement",
+        "href": "https://www.spaleck.eu/precision-parts/3d-measurement-of-components/"
+      },
+      {
+        "text": "Component assembly",
+        "href": "https://www.spaleck.eu/metalworking/assembly-of-components/"
+      },
+      {
+        "text": "Contract manufacturing",
+        "href": "https://www.spaleck.eu/precision-parts/contract-manufacturing/"
+      },
+      {
+        "text": "Surface finishing",
+        "href": "https://www.spaleck.eu/surface-finishing/"
+      },
+      {
+        "text": "Vibratory finishing",
+        "href": "https://www.spaleck.eu/surface-finishing/tumble-polishing/"
+      },
+      {
+        "text": "Electroplating",
+        "href": "https://www.spaleck.eu/surface-finishing/electroplating/"
+      },
+      {
+        "text": "References",
+        "href": "https://www.spaleck.eu/surface-finishing/references/"
+      },
+      {
+        "text": "Quality assurance",
+        "href": "https://www.spaleck.eu/surface-finishing/quality-assurance/"
+      },
+      {
+        "text": "Screening machines",
+        "href": "https://www.spaleck.eu/screening-machines/"
+      }
+    ],
+    "headings": [
+      "Mechanical Engineering & Contract Manufacturing for Industry & the Environment",
+      "Contract Manufacturing for Metalworking, Machining, and Surface Finishing",
+      "Metalworking & Welded Assemblies",
+      "CNC Machining & Precision Parts",
+      "Electroplating & Contract Tumbling",
+      "Mechanical Engineering for Screening Machines, Conveyor and Separation Technology, Water Technology, and Industrial Dampers",
+      "Screening Machines & Conveyor Systems for Recycling",
+      "Conveying, Dosing, and Separation Technology for the Pharmaceutical, Food, and Chemical Industries",
+      "Industrial Water & Process Water Treatment",
+      "Industrial Valves and Fittings for Industrial Plants",
+      "RECYCLING TECHNOLOGY BY SPALECK",
+      "Technology and Manufacturing in Various Industries",
+      "Recycling & Environmental Technology",
+      "Water Technology & Circulatory Processes",
+      "Food and Process Industries",
+      "Machinery & Plant Engineering",
+      "Rail Technology & Mobility",
+      "Medical & Semiconductor Technology"
+    ],
+    "bodySample": "Skip to content PRODUCTS & SERVICES OPEN PRODUCTS & SERVICES BLOG SPALECK GROUP CAREER OPEN CAREER SUSTAINABILITY CONTACT US Jobs Contacts Request Chat SPALECK - FORWARD THINKING. SINCE 1869. Mechanical Engineering & Contract Manufacturing for Industry & the Environment DISCOVER SOLUTIONS REQUEST A QUOTE Mechanical Engineering Premium Contract Manufacturing Systems for the Project Business Years of experience 0 + Employees 0 + Locations Worldwide 0 Product areas 0 Our goal: climate neutral 1869 DOCUMENTED, CERTIFIED, AND WITH A HIGH DEGREE OF VERTICAL INTEGRATION Contract Manufacturing for Met",
+    "bg": "rgb(40, 40, 51)",
+    "fonts": [
+      "Montserrat, sans-serif",
+      "Montserrat, sans-serif"
+    ]
+  }
+}

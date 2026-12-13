@@ -1,0 +1,23 @@
+{
+  "domain": "judintech.vercel.app",
+  "adapterVersion": "1",
+  "capabilities": [
+    "preview"
+  ],
+  "modules": [
+    "home.navigation",
+    "home.hero",
+    "home.stage",
+    "home.seo",
+    "products.intro",
+    "products.seo",
+    "cases.seo",
+    "capabilities.intro",
+    "capabilities.seo",
+    "quality.seo",
+    "about.intro",
+    "about.seo",
+    "news.seo",
+    "contact.seo"
+  ]
+}

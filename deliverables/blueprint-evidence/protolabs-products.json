@@ -1,0 +1,140 @@
+{
+  "key": "protolabs-products",
+  "kind": "peer-products",
+  "url": "https://www.protolabs.com/services/cnc-machining/",
+  "finalUrl": "https://www.protolabs.com/services/cnc-machining/",
+  "status": 200,
+  "blockedChallenge": false,
+  "error": null,
+  "checkedAt": "2026-12-13T06:06:58.999Z",
+  "screenshot": "deliverables/blueprint-evidence/protolabs-products-desktop.png",
+  "screenshotSha256": "9b1b66e414c0b966b43930330161c627636b634177a2aa43523aeb3bfe92e9fd",
+  "info": {
+    "title": "Online CNC Machining Service | Get a Quote",
+    "h1": "Online CNC Machining Service",
+    "navLinks": [
+      {
+        "text": "person",
+        "href": "https://buildit.protolabs.com/?lang=en-US"
+      },
+      {
+        "text": "Services",
+        "href": "/services/"
+      },
+      {
+        "text": "Services",
+        "href": "/services/"
+      },
+      {
+        "text": "Injection Molding Service",
+        "href": "/services/injection-molding/"
+      },
+      {
+        "text": "Plastic Injection Molding",
+        "href": "/services/injection-molding/plastic-injection-molding/"
+      },
+      {
+        "text": "Liquid Silicone Rubber Molding",
+        "href": "/services/injection-molding/liquid-silicone-rubber-molding/"
+      },
+      {
+        "text": "Overmolding",
+        "href": "/services/injection-molding/overmolding/"
+      },
+      {
+        "text": "Insert Molding",
+        "href": "/services/injection-molding/insert-molding/"
+      },
+      {
+        "text": "Family and Multi-Cavity Molding",
+        "href": "/services/injection-molding/family-multi-cavity/"
+      },
+      {
+        "text": "Prototyping",
+        "href": "/services/injection-molding/prototyping/"
+      },
+      {
+        "text": "Production",
+        "href": "/services/injection-molding/production/"
+      },
+      {
+        "text": "Quality",
+        "href": "/services/injection-molding/quality/"
+      },
+      {
+        "text": "Secondary Operations",
+        "href": "/services/injection-molding/secondary-operations/"
+      },
+      {
+        "text": "CNC Machining Service",
+        "href": "/services/cnc-machining/"
+      },
+      {
+        "text": "CNC Milling",
+        "href": "/services/cnc-machining/cnc-milling/"
+      },
+      {
+        "text": "CNC Turning",
+        "href": "/services/cnc-machining/cnc-turning/"
+      },
+      {
+        "text": "Production Machining",
+        "href": "/services/cnc-machining/production-capabilities/"
+      },
+      {
+        "text": "Threading Options",
+        "href": "/services/cnc-machining/threaded-holes-guidelines/"
+      },
+      {
+        "text": "Quality",
+        "href": "/services/cnc-machining/quality/"
+      },
+      {
+        "text": "Finishing Options",
+        "href": "/services/cnc-machining/post-processing/"
+      },
+      {
+        "text": "3D Printing Service",
+        "href": "/services/3d-printing/"
+      },
+      {
+        "text": "Metal 3D Printing",
+        "href": "/services/3d-printing/direct-metal-laser-sintering/"
+      },
+      {
+        "text": "Stereolithography",
+        "href": "/services/3d-printing/stereolithography/"
+      },
+      {
+        "text": "Multi Jet Fusion",
+        "href": "/services/3d-printing/multi-jet-fusion/"
+      }
+    ],
+    "headings": [
+      "Online CNC Machining Service",
+      "CNC Machining Capabilities",
+      "CNC Milling",
+      "CNC Turning",
+      "Protolabs Network",
+      "CNC Machining Services for End-Use Parts",
+      "CNC Machining Materials",
+      "Metals",
+      "Aluminum",
+      "Brass",
+      "Copper",
+      "Stainless Steel",
+      "Steel Alloy",
+      "Steel Mild Low Carbon",
+      "Titanium",
+      "Plastics",
+      "ABS",
+      "Acetal"
+    ],
+    "bodySample": "Get high‑quality machined parts in as fast as 4 days with our expanded automated CNC milling!|Start a Projectarrow_right_alt close Services Materials Industries Resources About Us search Sign In Get Instant Quote Services CNC Machining Online CNC Machining Service Machined prototypes and production parts in as fast as 1 day. Request an online quote today. Get Instant Quote View Materials Certifications ISO 9001:2015 | AS9100D | ITAR Innovative Companies We Support CNC Machining Capabilities CNC Milling CNC milling is a subtractive manufacturing process that uses 3-axis milling and 5-axis index",
+    "bg": "rgb(255, 255, 255)",
+    "fonts": [
+      "Circular, Arial, \"Hiragino Kaku Gothic Pro\", \"Meiryo UI\", Meiryo, sans-serif",
+      "Circular, Arial, \"Hiragino Kaku Gothic Pro\", \"Meiryo UI\", Meiryo, sans-serif"
+    ]
+  }
+}
