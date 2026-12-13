@@ -5,6 +5,7 @@ import { buildBreadcrumbSchema, serializeJsonLd, siteOriginForDomain } from '@/l
 import { siteContentMetadata } from '@/lib/site-content/site-content'
 import { getArticles, getStorefrontTenant } from '@/lib/storefront-data'
 import { PageHero } from '@/components/site/section-heading'
+import { RfqSection } from '@/components/site/faq-rfq'
 
 export const revalidate = 60
 
@@ -34,7 +35,7 @@ export default async function NewsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(crumbSchema) }} />
       <PageHero eyebrow="News" title="Company updates" description="Factory news and export updates will be published here." />
-      <section className="bg-background">
+      <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           {articles.length === 0 ? (
             <div className="border border-dashed border-border p-10 text-center">
@@ -87,6 +88,7 @@ export default async function NewsPage() {
           )}
         </div>
       </section>
+      <RfqSection tenant={tenant} />
     </>
   )
 }

@@ -37,8 +37,36 @@ export function ProductCatalog({
   const tabs = [{ slug: 'all', name: 'All series' }, ...categories]
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Component families">
+        {categories.map((c) => {
+          const active = category === c.slug
+          const count = products.filter((p) => p.category === c.slug).length
+          return (
+            <button
+              key={c.slug}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setCategory(active ? 'all' : c.slug)}
+              className={cn(
+                'flex flex-col justify-between border p-5 text-left transition-colors hover:border-primary',
+                active ? 'border-primary bg-background' : 'border-border bg-background',
+              )}
+            >
+              <div>
+                <p className="font-mono text-xs text-primary">{count} {count === 1 ? 'series' : 'series'}</p>
+                <p className="mt-2 text-base font-semibold text-foreground">{c.name}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.description}</p>
+              </div>
+              <span className={cn('mt-4 inline-block text-xs font-semibold', active ? 'text-primary' : 'text-muted-foreground')}>
+                {active ? 'Active filter (click to reset)' : 'Filter family'}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="mt-10 flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
         <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-x-6 gap-y-2">
           {tabs.map((t) => (
             <button
@@ -86,7 +114,7 @@ export function ProductCatalog({
               'lg:col-span-3'
             return (
               <li key={p.slug} className={colSpan}>
-                <ProductCard product={p} categoryName={catName[p.category]} priority={idx < 3} />
+                <ProductCard product={p} categoryName={catName[p.category]} />
               </li>
             )
           })}

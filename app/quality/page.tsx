@@ -50,6 +50,14 @@ export default async function QualityPage() {
       />
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="Business License" title="Registered manufacturer" />
+          <div className="mt-10">
+            <LicenseShowcase tenant={tenant} priority />
+          </div>
+        </div>
+      </section>
+      <section className="border-b border-border bg-background">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Inspection Flow" title="From incoming material to outgoing pallet" />
           <ol className="mt-10 grid gap-10 md:grid-cols-3">
             {flow.map((f, i) => (
@@ -61,15 +69,7 @@ export default async function QualityPage() {
             ))}
           </ol>
           <div className="mt-14">
-            <WorkshopGallery items={qcPhotos} headingLevel="h3" layout="grid3" priority />
-          </div>
-        </div>
-      </section>
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Business License" title="Registered manufacturer" />
-          <div className="mt-10">
-            <LicenseShowcase tenant={tenant} />
+            <WorkshopGallery items={qcPhotos} headingLevel="h3" layout="grid3" />
           </div>
         </div>
       </section>

@@ -7,9 +7,11 @@ import { verifiedAssets, type StorefrontTenant } from '@/lib/engineering-referen
 export function LicenseShowcase({
   id = 'standalone-license-qualification',
   tenant,
+  priority = false,
 }: {
   id?: string
   tenant?: StorefrontTenant
+  priority?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -58,7 +60,8 @@ export function LicenseShowcase({
             className="aspect-[4/3] w-full border border-border bg-background object-contain"
             width={1600}
             height={1200}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
           />
           <span className="mt-3 inline-flex items-center gap-2 border border-border bg-background px-4 py-2 text-sm font-medium text-foreground group-hover:border-primary group-hover:text-primary">
             <Maximize2 className="size-4" aria-hidden />

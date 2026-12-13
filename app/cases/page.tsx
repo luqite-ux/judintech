@@ -38,7 +38,46 @@ export default async function CasesPage() {
       />
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <CaseGrid headingLevel="h2" priority />
+          <SectionHeading
+            eyebrow="Customer Markets & Delivery"
+            title="Serving Italian woodworking OEMs and domestic textile builders"
+            description="Long-term repeat manufacturing partnerships backed by 37 CNC/grinding machines, 300K-500K pcs monthly output, and >98% historical on-time delivery."
+          />
+          <div className="mt-10 grid gap-6 border border-border bg-background p-6 sm:p-8 lg:grid-cols-3">
+            <div className="border-t-2 border-primary pt-3">
+              <p className="font-mono text-xs text-primary">01 · ITALY WOODWORKING EXPORT</p>
+              <h2 className="mt-2 text-lg font-semibold">Feeder Stands & Precision Shafts</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Multi-axis articulated feeder assemblies and hard-chrome columns palletized for European woodworking equipment lines (JD179-02 / JD179-05).
+              </p>
+            </div>
+            <div className="border-t-2 border-primary pt-3">
+              <p className="font-mono text-xs text-primary">02 · DOMESTIC TEXTILE OEM</p>
+              <h2 className="mt-2 text-lg font-semibold">Castings, Gears & Ground Tubes</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                CNC turned stepped shafts, sprockets, bearing housings and LIZZINI-ground tubes built for continuous domestic textile machinery assembly.
+              </p>
+            </div>
+            <div className="border-t-2 border-primary pt-3">
+              <p className="font-mono text-xs text-primary">03 · NON-STANDARD REPEATABILITY</p>
+              <h2 className="mt-2 text-lg font-semibold">Drawing & Physical Sample Matching</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Outgoing batches are checked directly against signed customer drawings or approved physical samples before export wrapping.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="border-b border-border bg-background">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Case Assemblies"
+            title="Non-standard parts built in production batches"
+            description="Dedicated non-standard plates, machined blocks and cast iron housings from our Xinchang workshop."
+          />
+          <div className="mt-12">
+            <CaseGrid headingLevel="h3" />
+          </div>
         </div>
       </section>
       <section className="border-b border-border bg-background">
