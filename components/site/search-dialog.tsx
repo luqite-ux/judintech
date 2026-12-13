@@ -59,7 +59,7 @@ export function SearchDialog({
             <li key={p.slug}>
               <Link href={`/products/${p.slug}`} onClick={() => setSearchOpen(false)} className="flex items-center gap-4 px-4 py-3 hover:text-primary">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt="" className="size-14 object-contain" loading="lazy" />
+                <img src={p.image} alt={p.name} className="size-14 object-contain" loading="lazy" />
                 <span>
                   <span className="block text-sm font-semibold">{p.name}</span>
                   <span className="block text-sm text-muted-foreground">{catName[p.category] ?? p.category}</span>

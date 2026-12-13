@@ -24,9 +24,20 @@ export async function generateMetadata(): Promise<Metadata> {
   const tenant = await getStorefrontTenant('en')
   const origin = siteOriginForDomain(tenant.domain)
   const preview = await isSitePreviewEnabled()
+  const host = (tenant.domain || '').trim().toLowerCase()
+  const isFormalHost = Boolean(
+    host &&
+      host.includes('.') &&
+      !host.endsWith('.vercel.app') &&
+      host !== 'localhost' &&
+      !host.endsWith('.local'),
+  )
 
   return {
     metadataBase: new URL(origin),
+    alternates: {
+      canonical: './',
+    },
     title: {
       default: tenant.seoTitle,
       template: '%s | JUDINTECH',
@@ -46,17 +57,18 @@ export async function generateMetadata(): Promise<Metadata> {
       description: tenant.seoDescription,
       type: 'website',
     },
-    robots: preview
-      ? { index: false, follow: false }
-      : {
-          index: true,
-          follow: true,
-          googleBot: {
+    robots:
+      preview || !isFormalHost
+        ? { index: false, follow: false }
+        : {
             index: true,
             follow: true,
-            'max-image-preview': 'large',
+            googleBot: {
+              index: true,
+              follow: true,
+              'max-image-preview': 'large',
+            },
           },
-        },
   }
 }
 

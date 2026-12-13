@@ -116,7 +116,7 @@ export function SiteHeader({
                         <Link href={`/products?category=${c.slug}`} className="group block focus-visible:outline-2">
                           {thumb && (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={thumb} alt="" className="aspect-[4/3] w-full object-contain" loading="lazy" />
+                            <img src={thumb} alt={first?.name ?? c.name} className="aspect-[4/3] w-full object-contain" loading="lazy" />
                           )}
                           <span className="mt-3 block text-sm font-semibold group-hover:text-primary group-focus-visible:text-primary">
                             {c.name}

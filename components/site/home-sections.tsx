@@ -81,7 +81,7 @@ export function CategorySpectrum({
                     <div className="flex">
                       {items.map((p) => (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img key={p.slug} src={p.image} alt="" className="size-20 object-contain" loading="lazy" />
+                        <img key={p.slug} src={p.image} alt={p.name} className="size-20 object-contain" loading="lazy" />
                       ))}
                     </div>
                     <ArrowRight className="size-5 text-primary transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />

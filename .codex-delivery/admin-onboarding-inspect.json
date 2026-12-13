@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "issue_id": "BACKEND-PROXY-ORIGIN-ROUNDTRIP",
+  "pass": false,
+  "phase": "platform",
+  "tenant_id": "08490074-7d45-4e5e-9e31-42a91b3b9664",
+  "base_url": "https://judintech.vercel.app",
+  "project_id": "prj_BtewKlSMYV9h7VuYcQ0RYg9b8PQ2",
+  "origin_hosts": [
+    "judintech.vercel.app"
+  ],
+  "site_deployment_id": "dpl_3mjHiM13jWnUuVehmNosx3PdQvJf",
+  "site_sha": "cdc31b7ec3911546bb3edb3a9c31dbf126f945e4",
+  "environment_verification": [
+    {
+      "key": "NEXT_PUBLIC_TENANT_ID",
+      "environment_id": "ljl2IG19xx5eh1v7",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "NEXT_PUBLIC_ADMIN_URL",
+      "environment_id": "1VaXZEjSaShysYyU",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_URL",
+      "environment_id": "jFZgX1CGa1wbz2fP",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "environment_id": "l9tn029Hsrb77H0v",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "SUPABASE_SERVICE_ROLE_KEY",
+      "environment_id": "bUxwH7klwq5OjdfC",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    }
+  ],
+  "checks": {
+    "tenant_account": true,
+    "project_ownership": true,
+    "site_environment": true
+  },
+  "configuration": {
+    "changed": true,
+    "missing": [
+      "judintech.vercel.app"
+    ]
+  },
+  "status": "INSPECTED_ONLY"
+}
