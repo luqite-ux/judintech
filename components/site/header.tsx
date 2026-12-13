@@ -32,7 +32,11 @@ export function SiteHeader({
   const panelRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const linkTypo = resolveSiteTypographyStyle(navItemStyles, 'links[].label')
+  const navStyleFor = (id?: string) =>
+    (id ? resolveSiteTypographyStyle(navItemStyles, `links.${id}.label`) : undefined) ??
+    resolveSiteTypographyStyle(navItemStyles, 'links.nav-products.label')
+  const productsLink = navLinks.find((l) => l.href === '/products')
+  const productsLinkStyle = navStyleFor(productsLink?.id ?? 'nav-products')
   const regularLinks = navLinks.filter((l) => l.href !== '/products')
 
   useEffect(() => {
@@ -89,14 +93,14 @@ export function SiteHeader({
                   requestAnimationFrame(() => links()[0]?.focus())
                 } else if (e.key === 'Escape') setMegaOpen(false)
               }}
-              style={linkTypo}
+              style={productsLinkStyle}
               className={cn(
                 'inline-flex items-center gap-1 px-3 py-2 text-sm font-medium hover:text-primary',
-                linkTypo && 'hq-typography',
+                productsLinkStyle && 'hq-typography',
                 pathname.startsWith('/products') && 'text-primary',
               )}
             >
-              {navLinks.find((l) => l.href === '/products')?.label || 'Products'}
+              {productsLink?.label || 'Products'}
               <ChevronDown className={cn('size-4 transition-transform', megaOpen && 'rotate-180')} aria-hidden />
             </button>
             {megaOpen && (
@@ -137,21 +141,24 @@ export function SiteHeader({
               </div>
             )}
           </div>
-          {regularLinks.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
-              style={linkTypo}
-              className={cn(
-                'px-3 py-2 text-sm font-medium hover:text-primary',
-                linkTypo && 'hq-typography',
-                pathname.startsWith(l.href) && 'text-primary',
-              )}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {regularLinks.map((l) => {
+            const st = navStyleFor(l.id)
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
+                style={st}
+                className={cn(
+                  'px-3 py-2 text-sm font-medium hover:text-primary',
+                  st && 'hq-typography',
+                  pathname.startsWith(l.href) && 'text-primary',
+                )}
+              >
+                {l.label}
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
@@ -201,10 +208,10 @@ export function SiteHeader({
             <li>
               <Link
                 href="/products"
-                style={linkTypo}
-                className={cn('block border-b border-border py-3 text-base font-medium', linkTypo && 'hq-typography')}
+                style={productsLinkStyle}
+                className={cn('block border-b border-border py-3 text-base font-medium', productsLinkStyle && 'hq-typography')}
               >
-                {navLinks.find((l) => l.href === '/products')?.label || 'Products'}
+                {productsLink?.label || 'Products'}
               </Link>
               <ul className="border-b border-border pb-2 pl-4">
                 {categories.map((c) => (
@@ -216,17 +223,20 @@ export function SiteHeader({
                 ))}
               </ul>
             </li>
-            {regularLinks.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  style={linkTypo}
-                  className={cn('block border-b border-border py-3 text-base font-medium', linkTypo && 'hq-typography')}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            {regularLinks.map((l) => {
+              const st = navStyleFor(l.id)
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    style={st}
+                    className={cn('block border-b border-border py-3 text-base font-medium', st && 'hq-typography')}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              )
+            })}
             <li className="py-3">
               <Link href="/contact#rfq-inquiry" className="inline-flex bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
                 Request Quote

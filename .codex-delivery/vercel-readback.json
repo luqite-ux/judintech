@@ -1,12 +1,12 @@
 {
   "result": "PASS",
   "projectId": "prj_BtewKlSMYV9h7VuYcQ0RYg9b8PQ2",
-  "deploymentId": "dpl_3mjHiM13jWnUuVehmNosx3PdQvJf",
-  "deploymentUrl": "https://judintech-n4ji3wbee-huanqiu.vercel.app",
+  "deploymentId": "dpl_J6R7fQDxxahjG1v8E35c81rkSadB",
+  "deploymentUrl": "https://judintech-2w9qmdx06-huanqiu.vercel.app",
   "platformUrl": "https://judintech.vercel.app",
   "readyState": "READY",
-  "gitSha": "cdc31b7ec3911546bb3edb3a9c31dbf126f945e4",
-  "region": "iad1::v8qhn-1797145253735-db135313bce3",
+  "gitSha": "453c87fe66073834aede54d4617520364fb68943",
+  "region": "iad1::frr99-1797145448187-c0f6b789ae99",
   "homepageHttpStatus": 200,
-  "checkedAt": "2026-12-13T07:00:54.962Z"
+  "checkedAt": "2026-12-13T07:04:09.181Z"
 }
