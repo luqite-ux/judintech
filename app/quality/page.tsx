@@ -12,11 +12,15 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const scMeta = await siteContentMetadata('/quality', 'en')
+  const title = scMeta.title ?? 'Quality & License'
+  const description =
+    scMeta.description ??
+    'Incoming material check, in-process verification, sample-matched outgoing inspection and official company business license.'
   return {
-    title: scMeta.title ?? 'Quality & License',
-    description:
-      scMeta.description ??
-      'Incoming material check, in-process verification, sample-matched outgoing inspection and official company business license.',
+    title,
+    description,
+    alternates: { canonical: '/quality' },
+    openGraph: { title, description, type: 'website', url: '/quality' },
     ...(scMeta.robots ? { robots: scMeta.robots } : {}),
   }
 }

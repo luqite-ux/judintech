@@ -396,6 +396,8 @@ export function ContactFacts({ tenant }: { tenant?: StorefrontTenant }) {
   const legalName = tenant?.legalName ?? 'Xinchang County Jiuding Machinery Co., Ltd.'
   const address =
     tenant?.contactAddress ?? 'No. 99 Xinhe South Road, Nanming Subdistrict, Xinchang County, Zhejiang, China'
+  const email = tenant?.contactEmail ?? 'info@jiudingmachineryparts.com'
+  const emailHref = tenant?.contactEmailHref ?? 'mailto:info@jiudingmachineryparts.com'
   const phone = tenant?.contactPhone ?? '+86 13858416778'
   const phoneHref = tenant?.contactPhoneHref ?? 'tel:+8613858416778'
   return (
@@ -403,6 +405,12 @@ export function ContactFacts({ tenant }: { tenant?: StorefrontTenant }) {
       <div className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr]">
         <dt className="text-sm text-muted-foreground">Company</dt>
         <dd className="text-base">{legalName}</dd>
+      </div>
+      <div className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr]">
+        <dt className="text-sm text-muted-foreground">Email</dt>
+        <dd>
+          <a href={emailHref} className="font-mono text-base hover:text-primary">{email}</a>
+        </dd>
       </div>
       <div className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr]">
         <dt className="text-sm text-muted-foreground">Address</dt>

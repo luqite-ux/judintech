@@ -14,11 +14,15 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const scMeta = await siteContentMetadata('/about', 'en')
+  const title = scMeta.title ?? 'About Us'
+  const description =
+    scMeta.description ??
+    'Founded in 2014 in Xinchang, Zhejiang, producing custom CNC feeder stands, shafts, castings and hardware for global machinery builders.'
   return {
-    title: scMeta.title ?? 'About Us',
-    description:
-      scMeta.description ??
-      'Founded in 2014 in Xinchang, Zhejiang, producing custom CNC feeder stands, shafts, castings and hardware for global machinery builders.',
+    title,
+    description,
+    alternates: { canonical: '/about' },
+    openGraph: { title, description, type: 'website', url: '/about' },
     ...(scMeta.robots ? { robots: scMeta.robots } : {}),
   }
 }

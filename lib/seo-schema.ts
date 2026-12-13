@@ -193,9 +193,9 @@ export function buildArticleSchema(input: ArticleSchemaInput) {
 }
 
 export function siteOriginForDomain(domain?: string | null): string {
-  const clean = (domain || 'judintech.vercel.app')
+  const clean = (domain || 'jiudingmachineryparts.com')
     .trim()
     .replace(/^https?:\/\//i, '')
     .replace(/\/.*$/, '')
-  return `https://${clean || 'judintech.vercel.app'}`
+  return `https://${clean || 'jiudingmachineryparts.com'}`
 }

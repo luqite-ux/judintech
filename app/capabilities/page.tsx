@@ -11,11 +11,15 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const scMeta = await siteContentMetadata('/capabilities', 'en')
+  const title = scMeta.title ?? 'Capabilities'
+  const description =
+    scMeta.description ??
+    '1,600 sq m plant with 37 machines: RFCZ20 and H36 CNC lathes, DATAN centers, UK gear cutting and LIZZINI cylindrical grinders.'
   return {
-    title: scMeta.title ?? 'Capabilities',
-    description:
-      scMeta.description ??
-      '1,600 sq m plant with 37 machines: RFCZ20 and H36 CNC lathes, DATAN centers, UK gear cutting and LIZZINI cylindrical grinders.',
+    title,
+    description,
+    alternates: { canonical: '/capabilities' },
+    openGraph: { title, description, type: 'website', url: '/capabilities' },
     ...(scMeta.robots ? { robots: scMeta.robots } : {}),
   }
 }

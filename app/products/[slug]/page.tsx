@@ -8,6 +8,7 @@ import {
   serializeJsonLd,
   siteOriginForDomain,
 } from '@/lib/seo-schema'
+import { clampSeoText } from '@/lib/seo-host-guard'
 import { getCategories, getProductBySlug, getProducts, getStorefrontTenant } from '@/lib/storefront-data'
 import { AddToQuoteButton } from '@/components/site/product-card'
 import { RfqSection } from '@/components/site/faq-rfq'
@@ -23,9 +24,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const p = await getProductBySlug(slug, 'en')
   if (!p) return { title: 'Product' }
+  const title = clampSeoText(p.name, 52)
+  const description = clampSeoText(p.description, 155)
+  const path = `/products/${p.slug}`
   return {
-    title: p.name.slice(0, 52),
-    description: p.description.slice(0, 152),
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: path,
+      ...(p.image ? { images: [{ url: p.image }] } : {}),
+    },
   }
 }
 

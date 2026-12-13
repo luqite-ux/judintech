@@ -17,15 +17,21 @@ export function SiteFooter({
     <footer className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={tenant.logoUrl}
-            alt={tenant.brandLockup}
-            className="h-24 w-24 object-contain"
-            width={96}
-            height={96}
-            loading="lazy"
-          />
+          <Link
+            href="/"
+            aria-label={`${tenant.brandLockup} Home`}
+            className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={tenant.logoUrl}
+              alt={tenant.brandLockup}
+              className="h-24 w-24 object-contain"
+              width={96}
+              height={96}
+              loading="lazy"
+            />
+          </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Precision CNC mechanical components for woodworking and textile machinery, made from your drawings or samples in Xinchang, Zhejiang.
           </p>
@@ -58,6 +64,9 @@ export function SiteFooter({
           <h2 className="text-sm font-semibold">Engineering Inquiries</h2>
           <address className="mt-4 flex flex-col gap-3 text-sm not-italic leading-relaxed text-muted-foreground">
             <span>{tenant.contactAddress}</span>{' '}
+            <a href={tenant.contactEmailHref} className="font-mono text-foreground hover:text-primary">
+              {tenant.contactEmail}
+            </a>
             <a href={tenant.contactPhoneHref} className="font-mono text-foreground hover:text-primary">
               {tenant.contactPhone}
             </a>
@@ -66,7 +75,7 @@ export function SiteFooter({
       </div>
       <div className="border-t border-border">
         <p className="mx-auto max-w-7xl px-4 py-5 text-sm text-muted-foreground sm:px-6 lg:px-8">
-          &copy; {year} {tenant.legalName} ({tenant.brandLockup})
+          &copy; {year} {tenant.legalName} All rights reserved.
         </p>
       </div>
     </footer>

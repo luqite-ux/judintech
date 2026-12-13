@@ -73,6 +73,8 @@ export interface StorefrontTenant {
   faviconUrl: string
   contactPhone: string
   contactPhoneHref: string
+  contactEmail: string
+  contactEmailHref: string
   contactAddress: string
   contactAddressShort: string
   creditCode: string

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { faqs } from '@/lib/engineering-reference'
+import { faqs, verifiedAssets } from '@/lib/engineering-reference'
 import {
   buildFaqPageSchema,
   buildOrganizationAndWebsiteSchema,
@@ -29,9 +29,19 @@ export async function generateMetadata(): Promise<Metadata> {
     getStorefrontTenant('en'),
     siteContentMetadata('/', 'en'),
   ])
+  const title = scMeta.title ?? tenant.seoTitle
+  const description = scMeta.description ?? tenant.seoDescription
   return {
-    title: scMeta.title ?? tenant.seoTitle,
-    description: scMeta.description ?? tenant.seoDescription,
+    title,
+    description,
+    alternates: { canonical: '/' },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: '/',
+      images: [{ url: verifiedAssets.banners[0] }],
+    },
     ...(scMeta.robots ? { robots: scMeta.robots } : {}),
   }
 }
@@ -75,6 +85,7 @@ export default async function HomePage() {
       legalName: tenant.legalName,
       brandName: tenant.brandLockup,
       logoUrl: tenant.logoUrl,
+      email: tenant.contactEmail,
       telephone: tenant.contactPhone,
       address: {
         streetAddress: 'No. 99 Xinhe South Road, Nanming Subdistrict',

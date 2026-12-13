@@ -25,7 +25,7 @@ export const getStorefrontTenant = unstable_cache(
     const { data, error } = await sb
       .from('tenants')
       .select(
-        'id, domain, name, logo_url, favicon_url, default_language, supported_languages, site_title_i18n, site_tagline_i18n, site_description_i18n, seo_title_i18n, seo_description_i18n, seo_keywords_i18n, contact_phone, contact_address_short, contact_address_i18n, extra_settings',
+        'id, domain, name, logo_url, favicon_url, default_language, supported_languages, site_title_i18n, site_tagline_i18n, site_description_i18n, seo_title_i18n, seo_description_i18n, seo_keywords_i18n, contact_email, public_contact_email, contact_phone, contact_address_short, contact_address_i18n, extra_settings',
       )
       .eq('id', id)
       .single()
@@ -33,6 +33,9 @@ export const getStorefrontTenant = unstable_cache(
     const extra = (data.extra_settings ?? {}) as Record<string, unknown>
     const defLang = data.default_language || 'en'
     const phone = data.contact_phone || '+86 13858416778'
+    const contactEmail = String(
+      data.public_contact_email || data.contact_email || 'info@jiudingmachineryparts.com',
+    ).trim()
     const kwRaw = data.seo_keywords_i18n as Record<string, unknown> | undefined
     const kwVal = kwRaw?.[locale] ?? kwRaw?.[defLang]
     const seoKeywords = Array.isArray(kwVal)
@@ -43,7 +46,7 @@ export const getStorefrontTenant = unstable_cache(
 
     return {
       id: data.id,
-      domain: data.domain || 'judintech.vercel.app',
+      domain: data.domain || 'jiudingmachineryparts.com',
       name: data.name || 'judintech',
       legalName:
         String(extra.legal_name_en ?? '').trim() || 'Xinchang County Jiuding Machinery Co., Ltd.',
@@ -83,6 +86,8 @@ export const getStorefrontTenant = unstable_cache(
       faviconUrl: data.favicon_url || '/icon.png',
       contactPhone: phone,
       contactPhoneHref: `tel:${phone.replace(/\s+/g, '')}`,
+      contactEmail,
+      contactEmailHref: `mailto:${contactEmail}`,
       contactAddress: resolveLocalizedText(
         data.contact_address_i18n as Record<string, unknown>,
         'No. 99 Xinhe South Road, Nanming Subdistrict, Xinchang County, Zhejiang, China',
@@ -99,7 +104,7 @@ export const getStorefrontTenant = unstable_cache(
       supportedLanguages: Array.isArray(data.supported_languages) ? data.supported_languages : ['en'],
     }
   },
-  ['judintech-tenant-v1'],
+  ['judintech-tenant-v2'],
   { revalidate: 60 },
 )
 

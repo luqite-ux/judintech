@@ -8,6 +8,7 @@ import {
   serializeJsonLd,
   siteOriginForDomain,
 } from '@/lib/seo-schema'
+import { clampSeoText } from '@/lib/seo-host-guard'
 import { getArticleBySlug, getStorefrontTenant } from '@/lib/storefront-data'
 import { RfqSection } from '@/components/site/faq-rfq'
 
@@ -17,9 +18,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const article = await getArticleBySlug(slug, 'en')
   if (!article) return { title: 'Article' }
+  const title = clampSeoText(article.seoTitle || article.title, 52)
+  const description = clampSeoText(article.seoDescription || article.excerpt || article.title, 155)
+  const path = `/news/${article.slug}`
   return {
-    title: (article.seoTitle || article.title).slice(0, 52),
-    description: (article.seoDescription || article.excerpt || article.title).slice(0, 152),
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      url: path,
+      ...(article.featuredImage ? { images: [{ url: article.featuredImage }] } : {}),
+    },
   }
 }
 

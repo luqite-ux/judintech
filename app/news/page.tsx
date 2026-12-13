@@ -11,11 +11,15 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const scMeta = await siteContentMetadata('/news', 'en')
+  const title = scMeta.title ?? 'Company News'
+  const description =
+    scMeta.description ??
+    'Manufacturing notes, capability updates and engineering articles from Xinchang County Jiuding Machinery Co., Ltd.'
   return {
-    title: scMeta.title ?? 'Company News',
-    description:
-      scMeta.description ??
-      'Manufacturing notes, capability updates and engineering articles from Xinchang County Jiuding Machinery Co., Ltd.',
+    title,
+    description,
+    alternates: { canonical: '/news' },
+    openGraph: { title, description, type: 'website', url: '/news' },
     ...(scMeta.robots ? { robots: scMeta.robots } : {}),
   }
 }

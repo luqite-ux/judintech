@@ -11,11 +11,15 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const scMeta = await siteContentMetadata('/products', 'en')
+  const title = scMeta.title ?? 'Product Catalog'
+  const description =
+    scMeta.description ??
+    'Browse woodworking feeder stands, CNC mechanical parts, machined castings, ground steel tubes, aluminum parts and hardware fittings.'
   return {
-    title: scMeta.title ?? 'Product Catalog',
-    description:
-      scMeta.description ??
-      'Browse woodworking feeder stands, CNC mechanical parts, machined castings, ground steel tubes, aluminum parts and hardware fittings.',
+    title,
+    description,
+    alternates: { canonical: '/products' },
+    openGraph: { title, description, type: 'website', url: '/products' },
     ...(scMeta.robots ? { robots: scMeta.robots } : {}),
   }
 }

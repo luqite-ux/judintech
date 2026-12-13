@@ -9,11 +9,15 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const scMeta = await siteContentMetadata('/contact', 'en')
+  const title = scMeta.title ?? 'Contact & Request Quote'
+  const description =
+    scMeta.description ??
+    'Send engineering drawings, material grade and target quantity to request a custom machining quotation from JUDINTECH.'
   return {
-    title: scMeta.title ?? 'Contact & Request Quote',
-    description:
-      scMeta.description ??
-      'Send engineering drawings, material grade and target quantity to request a custom machining quotation from JUDINTECH.',
+    title,
+    description,
+    alternates: { canonical: '/contact' },
+    openGraph: { title, description, type: 'website', url: '/contact' },
     ...(scMeta.robots ? { robots: scMeta.robots } : {}),
   }
 }

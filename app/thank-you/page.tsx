@@ -25,7 +25,11 @@ export default async function ThankYouPage() {
             <CheckCircle2 className="size-10 text-primary" aria-hidden="true" />
             <h2 className="mt-4 text-2xl font-semibold">Next steps for quotation & sampling</h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Our engineering desk at {tenant.contactAddressShort} will follow up regarding material specifications, machining fixtures and our standard ~45-day production schedule. For immediate assistance, call{' '}
+              Our engineering desk at {tenant.contactAddressShort} will follow up regarding material specifications, machining fixtures and our standard ~45-day production schedule. For immediate assistance, email{' '}
+              <a href={tenant.contactEmailHref} className="font-mono font-medium text-foreground hover:text-primary">
+                {tenant.contactEmail}
+              </a>{' '}
+              or call{' '}
               <a href={tenant.contactPhoneHref} className="font-mono font-medium text-foreground hover:text-primary">
                 {tenant.contactPhone}
               </a>
