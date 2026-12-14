@@ -70,7 +70,7 @@
       "receipt": "deliverables/mcp-case-library-receipt.json"
     },
     {
-      "sectionId": "standalone-license-qualification",
+      "sectionId": "quality-inspection-assurance",
       "query": "trust-strip industrial cnc machinery",
       "candidates": [
         {

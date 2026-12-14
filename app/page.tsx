@@ -18,7 +18,8 @@ import {
   MetricsStrip,
   NewsPreview,
 } from '@/components/site/home-sections'
-import { LicenseShowcase } from '@/components/site/license-card'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { SectionHeading } from '@/components/site/section-heading'
 import { FaqSection, RfqSection } from '@/components/site/faq-rfq'
 
@@ -117,16 +118,54 @@ export default async function HomePage() {
       <FeaturedProducts products={products} categories={categories} />
       <CasesShowcase />
       <EquipmentWorkshop />
-      <section className="border-b border-border bg-background">
+      <section id="quality-inspection-assurance" className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Qualifications"
-            title="Registered manufacturer, on the record"
-            description="Our business license, shown in full. Select the document to inspect it fullscreen."
-          />
-          <div className="mt-12">
-            <LicenseShowcase tenant={tenant} />
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Quality Control"
+              title="Three-stage inspection matched to your approved sample"
+              description="Every machining run follows incoming material checks, stage-by-stage shop verification, and sample-matched outgoing inspection before export palletizing."
+            />
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/quality"
+                className="inline-flex items-center gap-2 border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                Quality &amp; qualifications <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 border border-border bg-background px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                Company profile
+              </Link>
+            </div>
           </div>
+          <ol className="mt-12 grid gap-8 md:grid-cols-3">
+            {[
+              {
+                step: '01',
+                title: 'Incoming material check',
+                text: 'Steel bars, seamless tubes, castings, and aluminum stock are checked against order material grades before entering CNC turning or milling.',
+              },
+              {
+                step: '02',
+                title: 'In-process stage verification',
+                text: 'Machinists verify key bores, threads, chamfers, and surface finish between turning, milling, gear cutting, and LIZZINI cylindrical grinding.',
+              },
+              {
+                step: '03',
+                title: 'Sample-matched outgoing QC',
+                text: 'Finished mechanical parts and woodworking feeder assemblies are verified directly against customer drawings or signed reference samples prior to export packing.',
+              },
+            ].map((stage) => (
+              <li key={stage.step} data-reveal="" className="border-t-2 border-primary pt-5">
+                <span className="font-mono text-xs font-semibold text-primary">{stage.step}</span>
+                <h3 className="mt-2 text-lg font-semibold text-foreground">{stage.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{stage.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       <NewsPreview articles={articles} />

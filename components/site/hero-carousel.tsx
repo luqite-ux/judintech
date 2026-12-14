@@ -92,16 +92,16 @@ export function HeroCarousel({
                   src={s.image}
                   alt={s.alt}
                   className="aspect-[12/5] w-full object-cover"
-                  width={1920}
-                  height={800}
+                  width={2880}
+                  height={1200}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : 'auto'}
                 />
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-ink/75 to-transparent md:block"
+                  className="pointer-events-none absolute inset-y-0 left-0 hidden w-[54%] bg-gradient-to-r from-ink/75 to-transparent md:block"
                 />
-                <div className="absolute inset-y-0 left-0 hidden w-[42%] items-center pl-[4%] md:flex">
+                <div className="absolute inset-y-0 left-0 hidden w-[48%] items-center pl-[7%] md:flex">
                   <SlideText slide={s} index={i} active={active} tone="overlay" headlineStyle={i === 0 ? headlineStyle : undefined} copyStyle={i === 0 ? copyStyle : undefined} />
                 </div>
               </div>

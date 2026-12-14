@@ -185,14 +185,14 @@
       ]
     },
     {
-      "sectionId": "standalone-license-qualification",
+      "sectionId": "quality-inspection-assurance",
       "type": "trust-strip",
-      "informationGain": "Showcases 营业执照.jpg individually in uncropped crisp frame with registry code 91330624313570856T.",
-      "purpose": "Satisfy owner directive to feature every certificate individually without fabricating ISO/CE docs.",
-      "factSource": "营业执照.jpg",
+      "informationGain": "Details the three-stage quality control workflow (incoming material check, in-process verification, sample-matched outgoing QC) with direct routes to /quality and /about credentials.",
+      "purpose": "Establish verifiable quality discipline on homepage while placing business license and registered capital on /quality and /about per anti-pattern gate.",
+      "factSource": "FAQ问题!Row 25-26 + 企业资料!C15",
       "contentType": "trust-strip",
-      "desktopStrategy": "Clean paper frame object-contain + click-to-zoom lightbox.",
-      "mobile390Strategy": "Single-column legible license showcase.",
+      "desktopStrategy": "Pure #ffffff 3-column numbered process grid with hairline top rules.",
+      "mobile390Strategy": "Single-column stacked 3-stage inspection flow.",
       "componentDecision": "Customer-specific Next.js implementation.",
       "referencePeers": [
         "spaleck.eu"

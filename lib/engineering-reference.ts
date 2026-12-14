@@ -127,9 +127,9 @@ export const verifiedAssets = {
   logo: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/brand/logo-judintech.webp',
   license: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/certificates/business-license.webp',
   banners: [
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/banners/banner-1.webp',
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/banners/banner-2.webp',
-    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/banners/banner-3.webp',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/banners/banner-1-hd.webp',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/banners/banner-2-hd.webp',
+    'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/banners/banner-3-hd.webp',
   ],
   workshop: [
     { src: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/workshop/factory-1.webp', title: 'Plant gatehouse', note: 'Nanming Subdistrict, Xinchang County', alt: 'Judintech plant gatehouse entrance on Xinhe South Road' },
