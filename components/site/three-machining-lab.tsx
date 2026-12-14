@@ -30,8 +30,13 @@ function makeMaterials() {
     paint: new THREE.MeshStandardMaterial({ color: 0xe8ece9, metalness: 0.1, roughness: 0.55 }),
     dark: new THREE.MeshStandardMaterial({ color: 0x2a2e33, metalness: 0.4, roughness: 0.55 }),
     liner: new THREE.MeshStandardMaterial({ color: 0x3a3f45, metalness: 0.6, roughness: 0.5, side: THREE.BackSide }),
-    accent: new THREE.MeshStandardMaterial({ color: 0x6ec200, emissive: 0x6ec200, emissiveIntensity: 0.25, roughness: 0.4 }),
-    scan: new THREE.MeshBasicMaterial({ color: 0x3f7600, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false }),
+    shank: new THREE.MeshStandardMaterial({ color: 0x22272e, metalness: 0.72, roughness: 0.34 }),
+    spindle: new THREE.MeshStandardMaterial({ color: 0xd6dce2, metalness: 0.92, roughness: 0.18 }),
+    carbide: new THREE.MeshStandardMaterial({ color: 0xc99c42, metalness: 0.86, roughness: 0.24 }),
+    grit: new THREE.MeshStandardMaterial({ color: 0xd0d7de, metalness: 0.12, roughness: 0.82 }),
+    accent: new THREE.MeshStandardMaterial({ color: 0x4f8a00, emissive: 0x4f8a00, emissiveIntensity: 0.3, roughness: 0.35 }),
+    contact: new THREE.MeshBasicMaterial({ color: 0x6ec200, transparent: true, opacity: 0.65, side: THREE.DoubleSide }),
+    scan: new THREE.MeshBasicMaterial({ color: 0x3f7600, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }),
   }
 }
 
@@ -127,6 +132,160 @@ function buildHousing(m: Mats) {
   return g
 }
 
+function buildTurningTool(m: Mats) {
+  // CNC External Turning Toolholder (CNMG-style): cutting nose at local (0, 0, 0), shank extending toward +Z
+  const g = new THREE.Group()
+
+  // Diamond TiN-coated carbide insert (80-degree rhombic CNMG profile)
+  const insShape = new THREE.Shape()
+  insShape.moveTo(0, 0)
+  insShape.lineTo(0.14, 0.16)
+  insShape.lineTo(0, 0.32)
+  insShape.lineTo(-0.14, 0.16)
+  insShape.closePath()
+  const insGeo = new THREE.ExtrudeGeometry(insShape, {
+    depth: 0.065,
+    bevelEnabled: true,
+    bevelSize: 0.008,
+    bevelThickness: 0.008,
+    bevelSegments: 2,
+  })
+  insGeo.rotateX(Math.PI / 2)
+  const insertMesh = place(g, new THREE.Mesh(insGeo, m.carbide), 0, 0.036, 0.01)
+  insertMesh.rotation.y = 0
+
+  // Central Torx locking pin & shim under insert
+  place(g, cyl(0.032, 0.08, m.dark, 16), 0, 0.01, 0.17)
+  place(g, box(0.24, 0.06, 0.24, m.dark), 0, -0.055, 0.2).rotation.y = Math.PI / 4
+
+  // Chamfered steel toolhead neck
+  place(g, box(0.24, 0.22, 0.34, m.shank), 0, -0.04, 0.36)
+  // Top clamp finger holding insert
+  place(g, box(0.11, 0.055, 0.22, m.spindle), 0, 0.085, 0.28)
+  place(g, cyl(0.038, 0.05, m.dark, 6), 0, 0.125, 0.34)
+
+  // Square hardened steel tool shank
+  place(g, box(0.26, 0.26, 1.05, m.shank), 0, -0.02, 0.98)
+  // Subtle brand-green precision index band
+  place(g, box(0.272, 0.272, 0.04, m.accent), 0, -0.02, 1.18)
+
+  // Turret mounting block + 2 hex clamp bolts
+  place(g, box(0.42, 0.42, 0.44, m.dark), 0, 0.02, 1.56)
+  for (const zOff of [1.45, 1.66]) {
+    place(g, cyl(0.052, 0.06, m.spindle, 6), 0, 0.26, zOff)
+  }
+
+  // Subtle green contact focus ring right at cutting tip
+  const tipGlow = new THREE.Mesh(new THREE.RingGeometry(0.028, 0.055, 24), m.contact)
+  tipGlow.position.set(0, 0.005, -0.01)
+  tipGlow.rotation.x = Math.PI / 2
+  g.add(tipGlow)
+
+  return { group: g, tipGlow }
+}
+
+function buildMillingTool(m: Mats) {
+  // BT40 Vertical CNC Milling Spindle + ER32 Collet + 4-Flute Helical Carbide End Mill
+  // Cutting tip sits at local y = 0, spindle extends toward +Y
+  const g = new THREE.Group()
+  const rotor = new THREE.Group()
+
+  // Solid carbide end-mill core & chamfered cutting bottom
+  place(rotor, cyl(0.078, 0.62, m.shank, 24), 0, 0.33, 0)
+  place(rotor, new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.082, 0.06, 24), m.carbide), 0, 0.03, 0)
+
+  // 4 helical cutting flutes wrapping around the end-mill shank
+  for (let f = 0; f < 4; f++) {
+    const startAngle = (f / 4) * Math.PI * 2
+    const pts: THREE.Vector3[] = []
+    const steps = 18
+    for (let s = 0; s <= steps; s++) {
+      const frac = s / steps
+      const ang = startAngle + frac * Math.PI * 1.6
+      pts.push(new THREE.Vector3(Math.cos(ang) * 0.088, 0.03 + frac * 0.52, Math.sin(ang) * 0.088))
+    }
+    const fluteGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.022, 6, false)
+    place(rotor, new THREE.Mesh(fluteGeo, m.spindle), 0, 0, 0)
+  }
+
+  // Smooth upper cutter shank entering ER collet
+  place(rotor, cyl(0.092, 0.22, m.spindle, 24), 0, 0.66, 0)
+  // ER32 hexagonal collet clamping nut
+  place(rotor, new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.165, 0.22, 6), m.shank), 0, 0.84, 0)
+  // Tapered toolholder body
+  place(rotor, new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.175, 0.22, 32), m.spindle), 0, 1.05, 0)
+  // BT40 V-groove ATC toolchanger flange
+  place(rotor, cyl(0.31, 0.08, m.spindle, 36), 0, 1.19, 0)
+  place(rotor, cyl(0.255, 0.06, m.dark, 36), 0, 1.255, 0)
+  place(rotor, cyl(0.31, 0.07, m.spindle, 36), 0, 1.315, 0)
+  g.add(rotor)
+
+  // Non-rotating spindle nose housing + fine brand-green collar ring
+  place(g, cyl(0.35, 0.22, m.shank, 36), 0, 1.46, 0)
+  place(g, cyl(0.358, 0.03, m.accent, 36), 0, 1.375, 0)
+
+  // Subtle green contact focus ring at cutting end
+  const tipGlow = new THREE.Mesh(new THREE.RingGeometry(0.065, 0.11, 24), m.contact)
+  tipGlow.position.set(0, 0.005, 0)
+  tipGlow.rotation.x = Math.PI / 2
+  g.add(tipGlow)
+
+  return { group: g, rotor, tipGlow }
+}
+
+function buildGrindingWheel(m: Mats) {
+  // Precision Cylindrical Grinding Wheel Assembly (LIZZINI style):
+  // Wheel rotates around local X axis (parallel to shaft), outer perimeter contacts workpiece along -Z
+  const g = new THREE.Group()
+  const rotor = new THREE.Group()
+
+  // Vitrified alumina abrasive grinding wheel (radius 0.50, width 0.20)
+  const wheelMain = place(rotor, cyl(0.5, 0.2, m.grit, 56), 0, 0, 0)
+  wheelMain.rotation.z = Math.PI / 2
+  // Subtle recessed wheel side faces
+  for (const xSide of [-0.102, 0.102]) {
+    const ring = place(rotor, new THREE.Mesh(new THREE.RingGeometry(0.23, 0.46, 48), m.steel), xSide, 0, 0)
+    ring.rotation.y = xSide > 0 ? Math.PI / 2 : -Math.PI / 2
+  }
+  // Stepped dark steel clamping flange hub + 6 stainless bolts
+  const hub = place(rotor, cyl(0.23, 0.25, m.shank, 32), 0, 0, 0)
+  hub.rotation.z = Math.PI / 2
+  const arbor = place(rotor, cyl(0.11, 0.46, m.spindle, 24), 0.1, 0, 0)
+  arbor.rotation.z = Math.PI / 2
+  const lockNut = place(rotor, new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.08, 6), m.dark), -0.15, 0, 0)
+  lockNut.rotation.z = Math.PI / 2
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2
+    const bolt = place(rotor, cyl(0.022, 0.27, m.spindle, 12), 0, Math.cos(a) * 0.165, Math.sin(a) * 0.165)
+    bolt.rotation.z = Math.PI / 2
+  }
+  g.add(rotor)
+
+  // Upper-rear protective wheel guard hood (leaves front-bottom cutting edge & wheel face cleanly visible)
+  const guardGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.26, 36, 1, true, -Math.PI * 0.15, Math.PI * 0.75)
+  guardGeo.rotateZ(Math.PI / 2)
+  const guard = place(g, new THREE.Mesh(guardGeo, m.shank), 0, 0, 0)
+  guard.material = m.shank.clone()
+  guard.material.side = THREE.DoubleSide
+  // Fine brand-green stripe on top guard ridge
+  const guardTrimGeo = new THREE.CylinderGeometry(0.568, 0.568, 0.036, 32, 1, true, -Math.PI * 0.12, Math.PI * 0.7)
+  guardTrimGeo.rotateZ(Math.PI / 2)
+  const guardTrim = place(g, new THREE.Mesh(guardTrimGeo, m.accent), 0, 0, 0)
+  guardTrim.material = m.accent.clone()
+  guardTrim.material.side = THREE.DoubleSide
+
+  // Precision grinding head support arm & hub saddle extending toward +Z
+  place(g, cyl(0.145, 0.14, m.dark, 24), 0.17, 0, 0).rotation.z = Math.PI / 2
+  place(g, box(0.18, 0.22, 0.68, m.dark), 0.17, 0.02, 0.36)
+
+  // Subtle green contact line right where wheel rim touches workpiece (-Z edge)
+  const contactLine = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.035), m.contact)
+  contactLine.position.set(0, 0, -0.51)
+  g.add(contactLine)
+
+  return { group: g, rotor, contactLine, extraMats: [guard.material, guardTrim.material] }
+}
+
 function tri(t: number) {
   return t < 0.5 ? t * 2 : (1 - t) * 2
 }
@@ -200,7 +359,7 @@ export function ThreeMachiningLab({
     const envScene = new RoomEnvironment()
     scene.environment = pmrem.fromScene(envScene, 0.04).texture
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100)
-    camera.position.set(7, 4.6, 8.4)
+    camera.position.set(7.4, 5.0, 8.9)
 
     const sun = new THREE.DirectionalLight(0xffffff, 1.6)
     sun.position.set(5, 9, 4)
@@ -227,15 +386,12 @@ export function ThreeMachiningLab({
     controls.minPolarAngle = 0.5
 
     const mats = makeMaterials()
-    const tool = new THREE.Group()
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.45, 24), mats.accent)
-    cone.position.y = 0.225
-    tool.add(cone)
-    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 48), mats.accent)
-    wheel.rotation.x = Math.PI / 2
+    const turning = buildTurningTool(mats)
+    const milling = buildMillingTool(mats)
+    const grinding = buildGrindingWheel(mats)
     const scanPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mats.scan)
     scanPlane.rotation.y = Math.PI / 2
-    scene.add(tool, wheel, scanPlane)
+    scene.add(turning.group, milling.group, grinding.group, scanPlane)
 
     const state = { stage: latest.current.stage, t: 0, playing: latest.current.playing, visible: true }
     let holder: THREE.Group | null = null
@@ -267,7 +423,9 @@ export function ThreeMachiningLab({
       bb.setFromObject(holder)
       bb.getSize(size)
       bb.getCenter(center)
-      controls.target.copy(center)
+      const camScale = size.y > 2.4 ? 1.18 : 1.0
+      controls.target.set(center.x, center.y + (size.y > 2.4 ? 0.35 : 0.15), center.z)
+      camera.position.set(7.2 * camScale, (4.8 + (size.y > 2.4 ? 0.9 : 0)) * camScale, 8.6 * camScale)
       frame = new THREE.Box3Helper(bb, 0x3f7600)
       scene.add(frame)
       scanPlane.scale.set(size.z + 0.4, size.y + 0.4, 1)
@@ -335,22 +493,26 @@ export function ThreeMachiningLab({
       const p = (state.stage + state.t) / 4
       mats.steel.roughness = 0.75 - 0.45 * p
 
-      tool.visible = state.stage < 2
-      wheel.visible = state.stage === 2
+      turning.group.visible = state.stage === 0
+      milling.group.visible = state.stage === 1
+      grinding.group.visible = state.stage === 2
       scanPlane.visible = frame ? state.stage === 3 : false
       if (frame) frame.visible = state.stage === 3
 
       const t = state.t
       const midY = bb.min.y + size.y * 0.5
+      const pulse = 0.88 + 0.18 * Math.sin(clock.elapsedTime * 14)
       if (state.stage === 0) {
-        tool.rotation.set(-Math.PI / 2, 0, 0)
-        tool.position.set(bb.min.x + size.x * tri(t), midY, bb.max.z + 0.55)
+        turning.group.position.set(bb.min.x + size.x * tri(t), midY, bb.max.z + 0.08)
+        turning.tipGlow.scale.setScalar(pulse)
       } else if (state.stage === 1) {
-        tool.rotation.set(Math.PI, 0, 0)
-        tool.position.set(bb.min.x + size.x * tri((t * 3) % 1), bb.max.y + 0.7, bb.min.z + size.z * t)
+        milling.group.position.set(bb.min.x + size.x * tri((t * 2.5) % 1), bb.max.y + 0.08, bb.min.z + size.z * t)
+        milling.rotor.rotation.y += dt * 22
+        milling.tipGlow.scale.setScalar(pulse)
       } else if (state.stage === 2) {
-        wheel.position.set(bb.min.x + size.x * tri(t * 2 % 1), midY, bb.max.z + 0.2)
-        wheel.rotation.y += dt * 14
+        grinding.group.position.set(bb.min.x + size.x * tri((t * 2) % 1), midY, bb.max.z + 0.54)
+        grinding.rotor.rotation.x -= dt * 16
+        grinding.contactLine.scale.set(1, pulse, 1)
       } else {
         scanPlane.position.set(bb.min.x + size.x * t, midY, center.z)
       }
@@ -366,8 +528,10 @@ export function ThreeMachiningLab({
       controls.dispose()
       if (holder) disposeObject(holder)
       if (frame) frame.geometry.dispose()
-      cone.geometry.dispose()
-      wheel.geometry.dispose()
+      disposeObject(turning.group)
+      disposeObject(milling.group)
+      disposeObject(grinding.group)
+      grinding.extraMats.forEach((x) => x.dispose())
       scanPlane.geometry.dispose()
       ground.geometry.dispose()
       Object.values(mats).forEach((x) => x.dispose())
