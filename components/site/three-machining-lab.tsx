@@ -11,21 +11,30 @@ import { cn } from '@/lib/utils'
 
 const STAGE_SECONDS = 4.2
 
-const PART_MEDIA: Record<string, { image: string; alt: string; code: string; toleranceNote: string }> = {
+const PART_MEDIA: Record<
+  string,
+  { image: string; width: number; height: number; alt: string; code: string; toleranceNote: string }
+> = {
   feeder: {
-    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/stage/feeder-stand-cutout.webp',
+    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/stage/feeder-stand-cutout-v2.webp',
+    width: 1303,
+    height: 774,
     alt: 'Woodworking machinery feeder stand assembly manufactured by Judintech',
     code: 'JD-FS / WOODWORKING',
     toleranceNote: 'Cast iron base + precision ground column & clamping arm',
   },
   shaft: {
-    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/stage/cnc-parts-cutout.webp',
+    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/stage/cnc-parts-cutout-v2.webp',
+    width: 1134,
+    height: 1076,
     alt: 'Precision CNC turned shafts, gears, and mechanical assemblies',
     code: 'JD-MP / TEXTILE & CNC',
     toleranceNote: 'Turned on RFCZ20/H36, gear-cut & LIZZINI cylindrical ground',
   },
   housing: {
-    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/stage/castings-housings-cutout.webp',
+    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/judintech/media/stage/castings-housings-cutout-v2.webp',
+    width: 1023,
+    height: 1140,
     alt: 'CNC machined cast iron brackets and industrial housings',
     code: 'JD-CH / NON-STANDARD',
     toleranceNote: 'Bored bearing seats & datum faces milled on DATAN ME1160',
@@ -504,7 +513,7 @@ export function ThreeMachiningLab({
               </div>
 
               {/* Center Interactive Real-Photography Showcase (Solid Opaque Top Layer) */}
-              <div className="relative z-10 flex h-[calc(100%-132px)] items-center justify-center px-6 py-3 sm:px-10">
+              <div className="relative z-10 flex h-[calc(100%-116px)] items-center justify-center px-4 py-2 sm:px-6">
                 {viewMode === 'product' ? (
                   <div
                     className="flex h-full w-full items-center justify-center transition-transform duration-300 ease-out"
@@ -516,9 +525,9 @@ export function ThreeMachiningLab({
                       key={partMedia.image}
                       src={partMedia.image}
                       alt={partMedia.alt}
-                      width={1400}
-                      height={1400}
-                      className="max-h-[260px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.12)] transition-opacity duration-300 sm:max-h-[320px] lg:max-h-[360px]"
+                      width={partMedia.width}
+                      height={partMedia.height}
+                      className="h-auto max-h-[300px] w-auto max-w-[92%] object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.12)] transition-opacity duration-300 sm:max-h-[365px] lg:max-h-[410px]"
                     />
                   </div>
                 ) : (
