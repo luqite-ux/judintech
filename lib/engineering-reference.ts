@@ -250,9 +250,9 @@ export const labParts = [
   },
   {
     id: 'shaft',
-    name: 'RFCZ20 Stepped Precision Shaft',
-    short: 'Stepped Shaft',
-    spec: 'Stepped precision shaft turned on RFCZ20 and ground on LIZZINI - keyway, shoulders, bearing journals',
+    name: 'CNC Precision Mechanical Parts',
+    short: 'CNC Parts',
+    spec: 'Precision CNC turned and milled mechanical parts - bushings, shafts, brackets and textile assemblies',
   },
   {
     id: 'housing',
