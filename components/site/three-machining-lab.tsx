@@ -459,16 +459,16 @@ export function ThreeMachiningLab({
               />
 
               {/* Top Engineering HUD bar */}
-              <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 pt-4 sm:px-5 sm:pt-5">
-                <div className="inline-flex items-center gap-2 border border-border/80 bg-background/90 px-3 py-1.5 backdrop-blur-sm">
-                  <span className="size-2 rounded-full bg-primary" aria-hidden />
-                  <span className="font-mono text-xs font-medium tracking-wider text-foreground">
+              <div className="relative z-20 flex items-center justify-between gap-2 px-3 pt-3 sm:px-5 sm:pt-5">
+                <div className="inline-flex min-w-0 items-center gap-1.5 border border-border/80 bg-background/90 px-2.5 py-1 backdrop-blur-sm sm:gap-2 sm:px-3 sm:py-1.5">
+                  <span className="size-1.5 shrink-0 rounded-full bg-primary sm:size-2" aria-hidden />
+                  <span className="truncate font-mono text-[11px] font-medium tracking-wider text-foreground sm:text-xs">
                     {partMedia.code}
                   </span>
                 </div>
 
                 <div
-                  className="inline-flex border border-border/80 bg-background/90 p-0.5 backdrop-blur-sm"
+                  className="inline-flex shrink-0 border border-border/80 bg-background/90 p-0.5 backdrop-blur-sm"
                   role="tablist"
                   aria-label="Stage visual mode"
                 >
@@ -478,7 +478,7 @@ export function ThreeMachiningLab({
                     aria-selected={viewMode === 'product'}
                     onClick={() => setViewMode('product')}
                     className={cn(
-                      'px-3 py-1 text-xs font-medium transition-colors',
+                      'px-2.5 py-1 text-[11px] font-medium transition-colors sm:px-3 sm:text-xs',
                       viewMode === 'product'
                         ? 'bg-primary text-primary-foreground'
                         : 'text-muted-foreground hover:text-foreground',
@@ -492,7 +492,7 @@ export function ThreeMachiningLab({
                     aria-selected={viewMode === 'workshop'}
                     onClick={() => setViewMode('workshop')}
                     className={cn(
-                      'px-3 py-1 text-xs font-medium transition-colors',
+                      'px-2.5 py-1 text-[11px] font-medium transition-colors sm:px-3 sm:text-xs',
                       viewMode === 'workshop'
                         ? 'bg-primary text-primary-foreground'
                         : 'text-muted-foreground hover:text-foreground',
@@ -504,10 +504,10 @@ export function ThreeMachiningLab({
               </div>
 
               {/* Center Interactive Real-Photography Showcase */}
-              <div className="relative z-10 flex h-[calc(100%-132px)] items-center justify-center px-6 py-3 sm:px-10">
+              <div className="flex h-[calc(100%-132px)] items-center justify-center px-6 py-3 sm:px-10">
                 {viewMode === 'product' ? (
                   <div
-                    className="relative flex h-full w-full items-center justify-center transition-transform duration-300 ease-out"
+                    className="flex h-full w-full items-center justify-center mix-blend-multiply transition-transform duration-300 ease-out"
                     style={{
                       transform: `translate3d(${tilt.x}px, ${-tilt.y}px, 0)`,
                     }}
@@ -518,11 +518,11 @@ export function ThreeMachiningLab({
                       alt={partMedia.alt}
                       width={1400}
                       height={1400}
-                      className="max-h-[260px] w-auto object-contain mix-blend-multiply transition-opacity duration-300 sm:max-h-[320px] lg:max-h-[360px]"
+                      className="max-h-[260px] w-auto object-contain transition-opacity duration-300 sm:max-h-[320px] lg:max-h-[360px]"
                     />
                   </div>
                 ) : (
-                  <div className="relative h-full w-full max-w-[580px] overflow-hidden border border-border/80 bg-surface">
+                  <div className="relative z-10 h-full w-full max-w-[580px] overflow-hidden border border-border/80 bg-surface">
                     <img
                       key={stageShot.image}
                       src={stageShot.image}
