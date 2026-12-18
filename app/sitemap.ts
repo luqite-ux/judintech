@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getArticles, getProducts, getStorefrontTenant } from '@/lib/storefront-data'
+import { localizeHref } from '@/lib/i18n'
 import { siteOriginForDomain } from '@/lib/seo-schema'
 
 export const revalidate = 60
@@ -11,11 +12,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getArticles('en'),
   ])
   const origin = siteOriginForDomain(tenant.domain)
-  const routes = ['', '/products', '/cases', '/capabilities', '/quality', '/about', '/news', '/contact']
-
-  return [
-    ...routes.map((r) => ({ url: `${origin}${r}`, changeFrequency: 'monthly' as const })),
-    ...products.map((p) => ({ url: `${origin}/products/${p.slug}`, changeFrequency: 'monthly' as const })),
-    ...articles.map((a) => ({ url: `${origin}/news/${a.slug}`, changeFrequency: 'monthly' as const })),
+  const hasZh = tenant.supportedLanguages.includes('zh')
+  const staticPaths = ['', '/products', '/cases', '/capabilities', '/quality', '/about', '/news', '/contact']
+  const allPaths = [
+    ...staticPaths,
+    ...products.map((p) => `/products/${p.slug}`),
+    ...articles.map((a) => `/news/${a.slug}`),
   ]
+
+  const entries: MetadataRoute.Sitemap = []
+  for (const p of allPaths) {
+    const enPath = p === '' ? '/' : p
+    const enUrl = `${origin}${p}`
+    const zhUrl = `${origin}${localizeHref(enPath, 'zh')}`
+    const alternates = hasZh
+      ? {
+          languages: {
+            en: enUrl,
+            'zh-CN': zhUrl,
+            'x-default': enUrl,
+          },
+        }
+      : undefined
+
+    entries.push({
+      url: enUrl,
+      changeFrequency: 'monthly',
+      ...(alternates ? { alternates } : {}),
+    })
+    if (hasZh) {
+      entries.push({
+        url: zhUrl,
+        changeFrequency: 'monthly',
+        alternates,
+      })
+    }
+  }
+
+  return entries
 }

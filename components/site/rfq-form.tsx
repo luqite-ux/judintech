@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
-import { labLines } from '@/lib/engineering-reference'
+import { getLocalizedReference, getUiText, localizeHref, type Locale } from '@/lib/i18n'
 import { InquiryCaptchaField } from './inquiry-captcha-field'
 import { useQuote } from './quote-context'
 
@@ -12,7 +12,15 @@ type Status = 'idle' | 'submitting' | 'error' | 'success'
 const fieldClass =
   'mt-2 w-full border border-input bg-background px-3 py-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30'
 
-export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
+export function RfqForm({
+  phone = '+86 13858416778',
+  locale = 'en',
+}: {
+  phone?: string
+  locale?: Locale
+}) {
+  const ui = getUiText(locale)
+  const { labLines } = getLocalizedReference(locale)
   const router = useRouter()
   const { items, specDraft, setSpecDraft, clear } = useQuote()
   const [status, setStatus] = useState<Status>('idle')
@@ -42,7 +50,7 @@ export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
 
     if (captchaAnswer.length !== 4 || !captchaToken || !captchaScope) {
       setStatus('error')
-      setMessage('Enter the 4-character verification code.')
+      setMessage(ui.formCaptchaInvalid)
       return
     }
 
@@ -72,17 +80,17 @@ export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
       if (!res.ok || !data.ok) {
         setStatus('error')
-        setMessage(data.error || `Unable to record your inquiry. Please call ${phone}.`)
+        setMessage(data.error || ui.formSubmitFailed(phone))
         setCaptchaRefresh((n) => n + 1)
         return
       }
       setStatus('success')
       clear()
       setSpecDraft('')
-      router.push('/thank-you')
+      router.push(localizeHref('/thank-you', locale))
     } catch {
       setStatus('error')
-      setMessage(`We could not send your inquiry. Please try again or call ${phone}.`)
+      setMessage(ui.formNetworkFailed(phone))
       setCaptchaRefresh((n) => n + 1)
     }
   }
@@ -91,10 +99,10 @@ export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
     return (
       <div role="status" className="border border-border p-8">
         <CheckCircle2 className="size-8 text-primary" aria-hidden />
-        <h3 className="mt-4 text-xl font-semibold">Inquiry received</h3>
-        <p className="mt-2 text-base leading-relaxed text-muted-foreground">Our engineers will review your drawing or sample and reply with a quotation.</p>
+        <h3 className="mt-4 text-xl font-semibold">{ui.formSuccessTitle}</h3>
+        <p className="mt-2 text-base leading-relaxed text-muted-foreground">{ui.formSuccessDesc}</p>
         <button type="button" onClick={reset} className="mt-6 border border-border px-4 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary">
-          Send another inquiry
+          {ui.formSendAnother}
         </button>
       </div>
     )
@@ -105,44 +113,43 @@ export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
   return (
     <form onSubmit={onSubmit} aria-busy={busy} className="grid gap-5 sm:grid-cols-2">
       <label className="text-sm font-medium">
-        Name *
+        {ui.formName}
         <input name="name" required minLength={2} autoComplete="name" className={fieldClass} />
       </label>
       <label className="text-sm font-medium">
-        Business Email *
+        {ui.formEmail}
         <input name="email" type="email" required autoComplete="email" className={fieldClass} />
       </label>
       <label className="text-sm font-medium">
-        Company
+        {ui.formCompany}
         <input name="company" autoComplete="organization" className={fieldClass} />
       </label>
       <label className="text-sm font-medium">
-        Phone / WhatsApp
+        {ui.formPhone}
         <input name="phone" autoComplete="tel" className={fieldClass} />
       </label>
       <label className="text-sm font-medium">
-        Country / Region
+        {ui.formCountry}
         <input name="country" autoComplete="country-name" className={fieldClass} />
       </label>
       <label className="text-sm font-medium">
-        Estimated Volume
-        <input name="volume" placeholder="e.g. 2,000 pcs / batch" className={fieldClass} />
+        {ui.formVolume}
+        <input name="volume" placeholder={ui.formVolumePlaceholder} className={fieldClass} />
       </label>
       <label className="text-sm font-medium sm:col-span-2">
-        Application line / Interest *
+        {ui.formInterest}
         <select name="interest" required className={fieldClass} defaultValue={labLines[0].name}>
           {labLines.map((l) => (
             <option key={l.id}>{l.name}</option>
           ))}
-          <option>Feeder Stand & Woodworking Parts</option>
-          <option>Textile Mechanical Parts & Castings</option>
-          <option>Precision Steel Tubes & Aluminum CNC</option>
-          <option>Custom Hardware & Copper Fittings</option>
+          {ui.formInterestExtras.map((opt) => (
+            <option key={opt}>{opt}</option>
+          ))}
         </select>
       </label>
       {items.length > 0 && (
         <div className="sm:col-span-2">
-          <p className="text-sm font-medium">From your quote list</p>
+          <p className="text-sm font-medium">{ui.formFromQuoteList}</p>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
             {items.map((i) => (
               <li key={i.slug}>{i.name}</li>
@@ -151,7 +158,7 @@ export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
         </div>
       )}
       <label className="text-sm font-medium sm:col-span-2">
-        Part specification *
+        {ui.formSpec}
         <textarea
           name="spec"
           rows={5}
@@ -159,13 +166,13 @@ export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
           minLength={2}
           value={spec}
           onChange={(e) => setSpec(e.target.value)}
-          placeholder="Material, quantity, surface treatment, target delivery. Mention whether you will share drawings or a sample."
+          placeholder={ui.formSpecPlaceholder}
           className={fieldClass}
         />
       </label>
 
       <div className="sm:col-span-2">
-        <InquiryCaptchaField refreshKey={captchaRefresh} />
+        <InquiryCaptchaField refreshKey={captchaRefresh} locale={locale} />
       </div>
 
       {status === 'error' && (
@@ -182,10 +189,10 @@ export function RfqForm({ phone = '+86 13858416778' }: { phone?: string }) {
           className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-ink disabled:opacity-60"
         >
           {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
-          {busy ? 'Sending' : 'Submit RFQ'}
+          {busy ? ui.formSending : ui.formSubmit}
         </button>
         <button type="button" onClick={reset} disabled={busy} className="text-sm font-medium text-muted-foreground hover:text-foreground">
-          Reset form
+          {ui.formReset}
         </button>
       </div>
     </form>

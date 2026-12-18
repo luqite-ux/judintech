@@ -44,40 +44,48 @@ export const getStorefrontTenant = unstable_cache(
         ? kwVal
         : 'precision CNC parts, woodworking feeder stand, textile mechanical parts, machined castings'
 
+    const isZh = locale === 'zh'
     return {
       id: data.id,
       domain: data.domain || 'jiudingmachineryparts.com',
       name: data.name || 'judintech',
-      legalName:
-        String(extra.legal_name_en ?? '').trim() || 'Xinchang County Jiuding Machinery Co., Ltd.',
+      legalName: isZh
+        ? String(extra.legal_name_zh ?? '').trim() || '新昌县久鼎机械有限公司'
+        : String(extra.legal_name_en ?? '').trim() || 'Xinchang County Jiuding Machinery Co., Ltd.',
       brandLockup: String(extra.brand_lockup ?? '').trim() || 'JUDINTECH',
       siteTitle: resolveLocalizedText(
         data.site_title_i18n as Record<string, unknown>,
-        'JUDINTECH | Precision CNC Components Manufacturer',
+        isZh ? 'JUDINTECH 久鼎机械 | 精密数控机械配件制造商' : 'JUDINTECH | Precision CNC Components Manufacturer',
         locale,
         defLang,
       ),
       siteTagline: resolveLocalizedText(
         data.site_tagline_i18n as Record<string, unknown>,
-        'Custom feeder stands, precision shafts, castings and aluminum assemblies.',
+        isZh
+          ? '定制送料机支架、精密轴类、机加工铸件及铝合金配件。'
+          : 'Custom feeder stands, precision shafts, castings and aluminum assemblies.',
         locale,
         defLang,
       ),
       siteDescription: resolveLocalizedText(
         data.site_description_i18n as Record<string, unknown>,
-        'Xinchang County Jiuding Machinery Co., Ltd. machines CNC feeder stands, shafts, castings and aluminum fittings from drawings or samples.',
+        isZh
+          ? '新昌县久鼎机械有限公司专注来图来样定制数控送料机支架、精密轴件、铸件及铝合金机械配件。'
+          : 'Xinchang County Jiuding Machinery Co., Ltd. machines CNC feeder stands, shafts, castings and aluminum fittings from drawings or samples.',
         locale,
         defLang,
       ),
       seoTitle: resolveLocalizedText(
         data.seo_title_i18n as Record<string, unknown>,
-        'JUDINTECH | Precision CNC Parts & Feeder Stands',
+        isZh ? 'JUDINTECH 久鼎机械 | 精密数控机械配件与送料机支架' : 'JUDINTECH | Precision CNC Parts & Feeder Stands',
         locale,
         defLang,
       ),
       seoDescription: resolveLocalizedText(
         data.seo_description_i18n as Record<string, unknown>,
-        'Custom CNC machining of woodworking feeder stands, stepped shafts, castings and aluminum parts in Xinchang, China. 300K-500K pcs monthly output.',
+        isZh
+          ? '浙江新昌专业数控机加工厂，定制木工送料机支架、阶梯轴、铸件及铝合金机械配件，月产能30万至50万件。'
+          : 'Custom CNC machining of woodworking feeder stands, stepped shafts, castings and aluminum parts in Xinchang, China. 300K-500K pcs monthly output.',
         locale,
         defLang,
       ),
@@ -90,21 +98,23 @@ export const getStorefrontTenant = unstable_cache(
       contactEmailHref: `mailto:${contactEmail}`,
       contactAddress: resolveLocalizedText(
         data.contact_address_i18n as Record<string, unknown>,
-        'No. 99 Xinhe South Road, Nanming Subdistrict, Xinchang County, Zhejiang, China',
+        isZh
+          ? '浙江省绍兴市新昌县南明街道新和南路99号'
+          : 'No. 99 Xinhe South Road, Nanming Subdistrict, Xinchang County, Zhejiang, China',
         locale,
         defLang,
       ),
-      contactAddressShort: data.contact_address_short || 'Xinchang, Zhejiang, China',
+      contactAddressShort: isZh ? '浙江新昌' : data.contact_address_short || 'Xinchang, Zhejiang, China',
       creditCode: String(extra.uscc ?? '91330624313570856T'),
       founded: '2014-09-01',
-      foundedLong: String(extra.established_date ?? 'September 1, 2014'),
-      legalRep: String(extra.legal_representative ?? 'Liang Baogang'),
-      capital: String(extra.registered_capital ?? 'RMB 500,000'),
+      foundedLong: isZh ? '2014年9月1日' : String(extra.established_date ?? 'September 1, 2014'),
+      legalRep: isZh ? '梁柏钢' : String(extra.legal_representative ?? 'Liang Baogang'),
+      capital: isZh ? '人民币 50 万元' : String(extra.registered_capital ?? 'RMB 500,000'),
       defaultLanguage: defLang,
       supportedLanguages: Array.isArray(data.supported_languages) ? data.supported_languages : ['en'],
     }
   },
-  ['judintech-tenant-v2'],
+  ['judintech-tenant-v3'],
   { revalidate: 60 },
 )
 
@@ -139,16 +149,20 @@ export const getCategories = unstable_cache(
       }
     })
   },
-  ['judintech-categories-v1'],
+  ['judintech-categories-v2'],
   { revalidate: 60 },
 )
 
 function mapProductRow(row: Record<string, unknown>, locale: string): StorefrontProduct {
+  const isZh = locale === 'zh'
   const extra = (row.extra_data ?? {}) as Record<string, unknown>
   const specsObj = (row.specs ?? {}) as Record<string, unknown>
-  const specsRows = Array.isArray(extra.specs_rows)
-    ? (extra.specs_rows as [string, string][])
-    : Object.entries(specsObj).map(([k, v]) => [k, String(v ?? '')] as [string, string])
+  const specsRows =
+    isZh && Array.isArray(extra.specs_rows_zh)
+      ? (extra.specs_rows_zh as [string, string][])
+      : Array.isArray(extra.specs_rows)
+        ? (extra.specs_rows as [string, string][])
+        : Object.entries(specsObj).map(([k, v]) => [k, String(v ?? '')] as [string, string])
   const specsMap = Object.fromEntries(specsRows)
   const rawGallery = Array.isArray(extra.gallery) ? extra.gallery.map(String) : []
   const primaryImage = String(row.image_url ?? '')
@@ -181,8 +195,16 @@ function mapProductRow(row: Record<string, unknown>, locale: string): Storefront
     description,
     overview,
     specs: specsRows,
-    process: specsMap.Processes || specsMap.process || 'CNC turning, 3-axis milling, precision grinding',
-    materials: specsMap.Materials || specsMap.materials || 'Steel, cast iron, aluminum alloy',
+    process:
+      specsMap['加工工艺'] ||
+      specsMap.Processes ||
+      specsMap.process ||
+      (isZh ? '数控车削、三轴铣削、精密磨削' : 'CNC turning, 3-axis milling, precision grinding'),
+    materials:
+      specsMap['常用材质'] ||
+      specsMap.Materials ||
+      specsMap.materials ||
+      (isZh ? '碳钢、铸铁、铝合金' : 'Steel, cast iron, aluminum alloy'),
     features: resolveLocalizedList(row.features_i18n as Record<string, unknown>, row.features, locale),
     applications: resolveLocalizedList(
       row.applications_i18n as Record<string, unknown>,
@@ -213,7 +235,7 @@ export const getProducts = unstable_cache(
     if (error) throw new Error(`Failed to fetch products: ${error.message}`)
     return (data ?? []).map((row) => mapProductRow(row as Record<string, unknown>, locale))
   },
-  ['judintech-products-v1'],
+  ['judintech-products-v2'],
   { revalidate: 60 },
 )
 
@@ -233,7 +255,7 @@ export const getProductBySlug = unstable_cache(
     if (error) throw new Error(`Failed to fetch product ${slug}: ${error.message}`)
     return data ? mapProductRow(data as Record<string, unknown>, locale) : null
   },
-  ['judintech-product-detail-v1'],
+  ['judintech-product-detail-v2'],
   { revalidate: 60 },
 )
 

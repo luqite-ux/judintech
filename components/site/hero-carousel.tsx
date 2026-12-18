@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
-import { defaultHeroSlides } from '@/lib/engineering-reference'
+import { getLocalizedReference, getUiText, localizeHref, type Locale } from '@/lib/i18n'
 import { resolveSiteTypographyStyle } from './site-typography'
 import { cn } from '@/lib/utils'
 
@@ -21,24 +21,28 @@ export type HeroSlideOverride = {
 export function HeroCarousel({
   primaryOverride,
   heroStyles,
+  locale = 'en',
 }: {
   primaryOverride?: HeroSlideOverride
   heroStyles?: unknown
+  locale?: Locale
 }) {
-  const slides = defaultHeroSlides.map((s, idx) =>
+  const ui = getUiText(locale)
+  const { heroSlides } = getLocalizedReference(locale)
+  const slides = heroSlides.map((s, idx) =>
     idx === 0 && primaryOverride
       ? {
           ...s,
-          ...(primaryOverride.eyebrow ? { eyebrow: primaryOverride.eyebrow } : {}),
+          eyebrow: primaryOverride.eyebrow || ui.heroEyebrow,
           ...(primaryOverride.title ? { title: primaryOverride.title } : {}),
           ...(primaryOverride.copy ? { copy: primaryOverride.copy } : {}),
           ...(primaryOverride.cta ? { cta: primaryOverride.cta } : {}),
-          ...(primaryOverride.href ? { href: primaryOverride.href } : {}),
+          ...(primaryOverride.href ? { href: localizeHref(primaryOverride.href, locale) } : {}),
           ...(primaryOverride.image ? { image: primaryOverride.image } : {}),
           ...(primaryOverride.mobileImage ? { mobileImage: primaryOverride.mobileImage } : {}),
           ...(primaryOverride.alt ? { alt: primaryOverride.alt } : {}),
         }
-      : { ...s, eyebrow: 'JUDINTECH / XINCHANG, ZHEJIANG' },
+      : { ...s, href: localizeHref(s.href, locale), eyebrow: ui.heroEyebrow },
   )
 
   const headlineStyle = resolveSiteTypographyStyle(heroStyles, 'headline')
@@ -64,7 +68,7 @@ export function HeroCarousel({
     <section
       id="hero-banner-carousel"
       aria-roledescription="carousel"
-      aria-label="Judintech highlights"
+      aria-label={ui.heroCarouselLabel}
       className="relative border-b border-border bg-background"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -79,7 +83,7 @@ export function HeroCarousel({
               key={s.image + i}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${slides.length}`}
+              aria-label={ui.slideOf(i + 1, slides.length)}
               aria-hidden={!active}
               className={cn(
                 'col-start-1 row-start-1 transition-opacity duration-700 motion-reduce:transition-none',
@@ -102,11 +106,11 @@ export function HeroCarousel({
                   className="pointer-events-none absolute inset-y-0 left-0 hidden w-[54%] bg-gradient-to-r from-ink/75 to-transparent md:block"
                 />
                 <div className="absolute inset-y-0 left-0 hidden w-[48%] items-center pl-[7%] md:flex">
-                  <SlideText slide={s} index={i} active={active} tone="overlay" headlineStyle={i === 0 ? headlineStyle : undefined} copyStyle={i === 0 ? copyStyle : undefined} />
+                  <SlideText slide={s} index={i} active={active} tone="overlay" defaultEyebrow={ui.heroEyebrow} headlineStyle={i === 0 ? headlineStyle : undefined} copyStyle={i === 0 ? copyStyle : undefined} />
                 </div>
               </div>
               <div className="bg-ink px-5 py-8 md:hidden">
-                <SlideText slide={s} index={i} active={active} tone="panel" headlineStyle={i === 0 ? headlineStyle : undefined} copyStyle={i === 0 ? copyStyle : undefined} />
+                <SlideText slide={s} index={i} active={active} tone="panel" defaultEyebrow={ui.heroEyebrow} headlineStyle={i === 0 ? headlineStyle : undefined} copyStyle={i === 0 ? copyStyle : undefined} />
               </div>
             </div>
           )
@@ -118,7 +122,7 @@ export function HeroCarousel({
           <button
             type="button"
             onClick={() => go(index - 1)}
-            aria-label="Previous slide"
+            aria-label={ui.prevSlide}
             className="inline-flex size-9 items-center justify-center hover:text-primary focus-visible:outline-2"
           >
             <ChevronLeft className="size-4" />
@@ -128,7 +132,7 @@ export function HeroCarousel({
               key={i}
               type="button"
               onClick={() => go(i)}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={ui.goToSlide(i + 1)}
               aria-current={i === index}
               className="flex min-h-11 min-w-8 items-center justify-center px-1 focus-visible:outline-2"
             >
@@ -138,7 +142,7 @@ export function HeroCarousel({
           <button
             type="button"
             onClick={() => go(index + 1)}
-            aria-label="Next slide"
+            aria-label={ui.nextSlide}
             className="inline-flex size-9 items-center justify-center hover:text-primary focus-visible:outline-2"
           >
             <ChevronRight className="size-4" />
@@ -148,7 +152,7 @@ export function HeroCarousel({
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          aria-label={paused ? 'Play hero slides' : 'Pause hero slides'}
+          aria-label={paused ? ui.playSlides : ui.pauseSlides}
           className="inline-flex size-11 items-center justify-center border border-border bg-background hover:text-primary focus-visible:outline-2"
         >
           {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
@@ -163,6 +167,7 @@ function SlideText({
   index,
   active,
   tone,
+  defaultEyebrow,
   headlineStyle,
   copyStyle,
 }: {
@@ -170,13 +175,14 @@ function SlideText({
   index: number
   active: boolean
   tone: 'overlay' | 'panel'
+  defaultEyebrow: string
   headlineStyle?: CSSProperties
   copyStyle?: CSSProperties
 }) {
   const Heading = index === 0 ? 'h1' : 'h2'
   return (
     <div className="max-w-xl text-ink-foreground">
-      <p className="font-mono text-xs tracking-wide text-accent">{slide.eyebrow || 'JUDINTECH / XINCHANG, ZHEJIANG'}</p>
+      <p className="font-mono text-xs tracking-wide text-accent">{slide.eyebrow || defaultEyebrow}</p>
       <Heading
         style={headlineStyle}
         className={cn(

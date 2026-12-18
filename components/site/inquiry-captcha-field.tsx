@@ -5,6 +5,7 @@ import {
   createInquiryCaptchaScope,
   createLatestCaptchaRequestController,
 } from '@/lib/inquiry-captcha-scope'
+import { getUiText, type Locale } from '@/lib/i18n'
 
 type CaptchaResponse = {
   svg: string
@@ -18,6 +19,7 @@ type InquiryCaptchaFieldProps = {
   scopeName?: string
   refreshKey?: number
   className?: string
+  locale?: Locale
 }
 
 export function InquiryCaptchaField({
@@ -26,7 +28,9 @@ export function InquiryCaptchaField({
   scopeName = 'captchaScope',
   refreshKey = 0,
   className = '',
+  locale = 'en',
 }: InquiryCaptchaFieldProps) {
+  const ui = getUiText(locale)
   const inputId = useId()
   const [scope] = useState(() => createInquiryCaptchaScope())
   const [requests] = useState(() => createLatestCaptchaRequestController())
@@ -51,11 +55,11 @@ export function InquiryCaptchaField({
       setChallenge(body)
     } catch {
       if (!requests.isCurrent(request)) return
-      setError('Failed to load verification code. Please click Refresh and try again.')
+      setError(ui.captchaError)
     } finally {
       if (requests.isCurrent(request)) setLoading(false)
     }
-  }, [requests, scope])
+  }, [requests, scope, ui.captchaError])
 
   useEffect(() => {
     void refresh()
@@ -65,7 +69,7 @@ export function InquiryCaptchaField({
   return (
     <div className={className}>
       <label htmlFor={inputId} className="mb-2 block text-sm font-medium text-foreground">
-        Verification code (4 characters)
+        {ui.captchaLabel}
       </label>
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex h-14 w-40 items-center justify-center overflow-hidden border border-border bg-background">
@@ -74,13 +78,13 @@ export function InquiryCaptchaField({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(challenge.svg)}`}
-              alt="4-character verification code image"
+              alt={ui.captchaAlt}
               width={160}
               height={56}
             />
           ) : (
             <span className="px-2 text-center text-xs text-muted-foreground">
-              {loading ? 'Loading...' : 'Unavailable'}
+              {loading ? ui.captchaLoading : ui.captchaUnavailable}
             </span>
           )}
         </div>
@@ -101,7 +105,7 @@ export function InquiryCaptchaField({
           inputMode="text"
           aria-describedby={error ? `${inputId}-error` : undefined}
           className="h-11 w-32 border border-input bg-background px-3 font-mono text-base uppercase tracking-[0.25em] text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50"
-          placeholder="Code"
+          placeholder={ui.captchaPlaceholder}
         />
         <button
           type="button"
@@ -109,7 +113,7 @@ export function InquiryCaptchaField({
           disabled={loading}
           className="min-h-11 border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Refresh
+          {ui.captchaRefresh}
         </button>
       </div>
       {error ? (

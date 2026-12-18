@@ -1,25 +1,33 @@
 import Link from 'next/link'
 import type { NavItem, StorefrontCategory, StorefrontTenant } from '@/lib/engineering-reference'
+import { getUiText, localizeHref, type Locale } from '@/lib/i18n'
 
 export function SiteFooter({
   tenant,
   categories,
   navLinks,
+  locale = 'en',
 }: {
   tenant: StorefrontTenant
   categories: StorefrontCategory[]
   navLinks: NavItem[]
+  locale?: Locale
 }) {
+  const ui = getUiText(locale)
   const year = new Date().getFullYear()
-  const companyNav = navLinks.filter((l) => l.href !== '/products' && l.href !== '/')
+  const homeHref = localizeHref('/', locale)
+  const productsHref = localizeHref('/products', locale)
+  const companyNav = navLinks
+    .map((l) => ({ ...l, href: localizeHref(l.href, locale) }))
+    .filter((l) => l.href !== productsHref && l.href !== homeHref)
 
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <Link
-            href="/"
-            aria-label={`${tenant.brandLockup} Home`}
+            href={homeHref}
+            aria-label={`${tenant.brandLockup} ${ui.home}`}
             className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,23 +41,23 @@ export function SiteFooter({
             />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Precision CNC mechanical components for woodworking and textile machinery, made from your drawings or samples in Xinchang, Zhejiang.
+            {ui.footerBlurb}
           </p>
         </div>
-        <nav aria-label="Products">
-          <h2 className="text-sm font-semibold">Products</h2>
+        <nav aria-label={ui.footerProductsHeading}>
+          <h2 className="text-sm font-semibold">{ui.footerProductsHeading}</h2>
           <ul className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link href={`/products?category=${c.slug}`} className="hover:text-primary">
+                <Link href={localizeHref(`/products?category=${c.slug}`, locale)} className="hover:text-primary">
                   {c.name}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <nav aria-label="Company">
-          <h2 className="text-sm font-semibold">Company</h2>
+        <nav aria-label={ui.footerCompanyHeading}>
+          <h2 className="text-sm font-semibold">{ui.footerCompanyHeading}</h2>
           <ul className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">
             {companyNav.map((l) => (
               <li key={l.href}>
@@ -61,7 +69,7 @@ export function SiteFooter({
           </ul>
         </nav>
         <div>
-          <h2 className="text-sm font-semibold">Engineering Inquiries</h2>
+          <h2 className="text-sm font-semibold">{ui.footerContactHeading}</h2>
           <address className="mt-4 flex flex-col gap-3 text-sm not-italic leading-relaxed text-muted-foreground">
             <span>{tenant.contactAddress}</span>{' '}
             <a href={tenant.contactEmailHref} className="font-mono text-foreground hover:text-primary">
@@ -75,7 +83,7 @@ export function SiteFooter({
       </div>
       <div className="border-t border-border">
         <p className="mx-auto max-w-7xl px-4 py-5 text-sm text-muted-foreground sm:px-6 lg:px-8">
-          &copy; {year} {tenant.legalName} All rights reserved.
+          &copy; {year} {tenant.legalName} {ui.copyrightAllRights}
         </p>
       </div>
     </footer>

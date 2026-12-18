@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Pause, Play, RotateCcw } from 'lucide-react'
-import { labLines, labParts, labStages, verifiedAssets } from '@/lib/engineering-reference'
+import { verifiedAssets } from '@/lib/engineering-reference'
+import { getLocalizedReference, getUiText, type Locale } from '@/lib/i18n'
 import { resolveSiteTypographyStyle } from './site-typography'
 import { useQuote } from './quote-context'
 import { SectionHeading } from './section-heading'
@@ -98,15 +99,21 @@ const DEFAULT_STAGE_SUBTITLE =
   'Select an application line and representative workpiece to match CNC turning, milling, grinding, and sample-matched inspection equipment.'
 
 export function ThreeMachiningLab({
-  heading = 'Walk a part through the shop floor',
-  subtitle = DEFAULT_STAGE_SUBTITLE,
+  heading,
+  subtitle,
   stageStyles,
+  locale = 'en',
 }: {
   heading?: string
   subtitle?: string
   stageStyles?: unknown
+  locale?: Locale
 } = {}) {
-  const resolvedSubtitle = /drag the model to orbit/i.test(subtitle) ? DEFAULT_STAGE_SUBTITLE : subtitle
+  const ui = getUiText(locale)
+  const { labLines, labParts, labStages, workshop } = getLocalizedReference(locale)
+  const resolvedHeading = heading || ui.labDefaultHeading
+  const rawSubtitle = subtitle || ui.labDefaultSubtitle
+  const resolvedSubtitle = /drag the model to orbit/i.test(rawSubtitle) ? ui.labDefaultSubtitle : rawSubtitle
   const { setSpecDraft } = useQuote()
   const [partIdx, setPartIdx] = useState(0)
   const [lineIdx, setLineIdx] = useState(0)
@@ -123,8 +130,18 @@ export function ThreeMachiningLab({
 
   const part = labParts[partIdx]
   const line = labLines[lineIdx]
-  const partMedia = PART_MEDIA[part.id] ?? PART_MEDIA.feeder
-  const stageShot = STAGE_FLOOR_SHOTS[stage] ?? STAGE_FLOOR_SHOTS[0]
+  const basePartMedia = PART_MEDIA[part.id] ?? PART_MEDIA.feeder
+  const localizedPartText = ui.labPartMedia[part.id as keyof typeof ui.labPartMedia] ?? ui.labPartMedia.feeder
+  const partMedia = { ...basePartMedia, ...localizedPartText }
+  const baseStageShot = STAGE_FLOOR_SHOTS[stage] ?? STAGE_FLOOR_SHOTS[0]
+  const localizedStageText = ui.labFloorShots[stage] ?? ui.labFloorShots[0]
+  const stageShotIdx = [6, 2, 5, 9][stage] ?? 6
+  const stageShot = {
+    ...baseStageShot,
+    alt: workshop[stageShotIdx]?.alt ?? baseStageShot.alt,
+    machine: localizedStageText.machine,
+    detail: localizedStageText.detail,
+  }
 
   // Auto-advance stages while playing
   useEffect(() => {
@@ -398,9 +415,8 @@ export function ThreeMachiningLab({
   }
 
   const rfqText = useMemo(
-    () =>
-      `${part.spec}. Application line: ${line.name}. Equipment match: ${line.equipment}. Material scope: ${line.material}. Capacity reference: 300K-500K pcs/month. Standard lead: ~45 days. Please quote this part spec.`,
-    [part, line],
+    () => ui.labRfqTemplate(part.spec, line.name, line.equipment, line.material),
+    [part, line, ui],
   )
 
   const requestQuote = () => {
@@ -424,18 +440,18 @@ export function ThreeMachiningLab({
   }
 
   const params = [
-    ['Equipment Match', line.equipment],
-    ['Material Scope', line.material],
-    ['Capacity', '300K-500K/mo'],
-    ['Standard Lead', '~45 Days'],
+    [ui.labParamEquip, line.equipment],
+    [ui.labParamMaterial, line.material],
+    [ui.labParamCapacity, ui.labParamCapacityVal],
+    [ui.labParamLead, ui.labParamLeadVal],
   ]
 
   return (
     <section id="three-machining-lab" className="border-b border-border bg-background">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Engineering Studio"
-          title={heading}
+          eyebrow={ui.labEyebrow}
+          title={resolvedHeading}
           description={resolvedSubtitle}
           headingStyle={resolveSiteTypographyStyle(stageStyles, 'heading')}
           descriptionStyle={resolveSiteTypographyStyle(stageStyles, 'subtitle')}
@@ -493,7 +509,7 @@ export function ThreeMachiningLab({
                         : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
-                    Workpiece
+                    {ui.labTabWorkpiece}
                   </button>
                   <button
                     type="button"
@@ -507,7 +523,7 @@ export function ThreeMachiningLab({
                         : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
-                    Shop Floor
+                    {ui.labTabWorkshop}
                   </button>
                 </div>
               </div>
@@ -549,7 +565,7 @@ export function ThreeMachiningLab({
                 <div className="flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-                      Stage {String(stage + 1).padStart(2, '0')} · {labStages[stage].name}
+                      {ui.labStagePrefix} {String(stage + 1).padStart(2, '0')} · {labStages[stage].name}
                     </p>
                     <p className="mt-0.5 truncate text-sm font-medium text-foreground">
                       {stageShot.machine} — <span className="font-normal text-muted-foreground">{stageShot.detail}</span>
@@ -558,7 +574,7 @@ export function ThreeMachiningLab({
                   <button
                     type="button"
                     onClick={() => setViewMode((m) => (m === 'product' ? 'workshop' : 'product'))}
-                    aria-label={viewMode === 'product' ? 'View shop floor machine photo' : 'Return to workpiece photo'}
+                    aria-label={viewMode === 'product' ? ui.labSeeMachine : ui.labSeePart}
                     className="hidden shrink-0 items-center gap-2.5 border border-border bg-background p-1 pr-2.5 text-left transition-colors hover:border-primary sm:flex"
                   >
                     <img
@@ -572,7 +588,7 @@ export function ThreeMachiningLab({
                       )}
                     />
                     <span className="text-xs font-medium text-foreground">
-                      {viewMode === 'product' ? 'See machine' : 'See part'}
+                      {viewMode === 'product' ? ui.labSeeMachine : ui.labSeePart}
                     </span>
                   </button>
                 </div>
@@ -585,7 +601,7 @@ export function ThreeMachiningLab({
 
           <div className="flex flex-col gap-8 lg:col-span-5">
             <div>
-              <h3 className="text-sm font-semibold">Application line</h3>
+              <h3 className="text-sm font-semibold">{ui.labAppLine}</h3>
               <div className="mt-3 flex flex-col divide-y divide-border border-y border-border">
                 {labLines.map((l, i) => (
                   <button
@@ -606,7 +622,7 @@ export function ThreeMachiningLab({
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold">Workpiece mode</h3>
+              <h3 className="text-sm font-semibold">{ui.labWorkpieceMode}</h3>
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {labParts.map((p, i) => (
                   <button
@@ -632,7 +648,7 @@ export function ThreeMachiningLab({
 
             <div>
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold">Manufacturing stage</h3>
+                <h3 className="text-sm font-semibold">{ui.labStageHeading}</h3>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -640,7 +656,7 @@ export function ThreeMachiningLab({
                     className="inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
                   >
                     {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-                    {playing ? 'Pause' : 'Resume'}
+                    {playing ? ui.labPause : ui.labResume}
                   </button>
                   <button
                     type="button"
@@ -648,7 +664,7 @@ export function ThreeMachiningLab({
                     className="inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
                   >
                     <RotateCcw className="size-4" aria-hidden />
-                    Replay
+                    {ui.labReplay}
                   </button>
                 </div>
               </div>
@@ -689,7 +705,7 @@ export function ThreeMachiningLab({
               onClick={requestQuote}
               className="self-start bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-ink"
             >
-              Request Quote for This Part Spec
+              {ui.labCta}
             </button>
           </div>
         </div>

@@ -2,10 +2,11 @@
 
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
-import { faqs } from '@/lib/engineering-reference'
+import { getLocalizedReference, type Locale } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
-export function FaqAccordion() {
+export function FaqAccordion({ locale = 'en' }: { locale?: Locale }) {
+  const { faqs } = getLocalizedReference(locale)
   const [open, setOpen] = useState<number | null>(0)
   return (
     <ul className="divide-y divide-border border-y border-border">

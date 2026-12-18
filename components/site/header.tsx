@@ -3,8 +3,9 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { ChevronDown, ClipboardList, Menu, Search, X } from 'lucide-react'
+import { ChevronDown, ClipboardList, Globe, Menu, Search, X } from 'lucide-react'
 import type { NavItem, ProductSearchDto, StorefrontCategory } from '@/lib/engineering-reference'
+import { getUiText, localizeHref, switchLocalePath, type Locale } from '@/lib/i18n'
 import { resolveSiteTypographyStyle } from './site-typography'
 import { useQuote } from './quote-context'
 import { cn } from '@/lib/utils'
@@ -16,6 +17,8 @@ export function SiteHeader({
   productDtos,
   navLinks,
   navItemStyles,
+  locale = 'en',
+  supportedLanguages = ['en', 'zh'],
 }: {
   logoUrl: string
   brandLockup: string
@@ -23,8 +26,11 @@ export function SiteHeader({
   productDtos: ProductSearchDto[]
   navLinks: NavItem[]
   navItemStyles?: unknown
+  locale?: Locale
+  supportedLanguages?: string[]
 }) {
-  const pathname = usePathname()
+  const pathname = usePathname() || (locale === 'zh' ? '/zh' : '/')
+  const ui = getUiText(locale)
   const { items, setQuoteOpen, setSearchOpen } = useQuote()
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -33,12 +39,24 @@ export function SiteHeader({
   const panelRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
+  const homeHref = localizeHref('/', locale)
+  const productsHref = localizeHref('/products', locale)
+  const contactRfqHref = localizeHref('/contact#rfq-inquiry', locale)
+  const showLangSwitch = supportedLanguages.includes('en') && supportedLanguages.includes('zh')
+  const targetLocale: Locale = locale === 'zh' ? 'en' : 'zh'
+  const switchHref = switchLocalePath(pathname, targetLocale)
+
   const navStyleFor = (id?: string) =>
     (id ? resolveSiteTypographyStyle(navItemStyles, `links.${id}.label`) : undefined) ??
     resolveSiteTypographyStyle(navItemStyles, 'links.nav-products.label')
-  const productsLink = navLinks.find((l) => l.href === '/products')
+
+  const normalizedLinks = navLinks.map((l) => ({
+    ...l,
+    href: localizeHref(l.href, locale),
+  }))
+  const productsLink = normalizedLinks.find((l) => l.href === productsHref)
   const productsLinkStyle = navStyleFor(productsLink?.id ?? 'nav-products')
-  const regularLinks = navLinks.filter((l) => l.href !== '/products')
+  const regularLinks = normalizedLinks.filter((l) => l.href !== productsHref)
 
   useEffect(() => {
     setMegaOpen(false)
@@ -85,7 +103,7 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="shrink-0" aria-label={`${brandLockup} home`}>
+        <Link href={homeHref} className="shrink-0" aria-label={`${brandLockup} ${ui.home}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logoUrl}
@@ -118,10 +136,10 @@ export function SiteHeader({
               className={cn(
                 'inline-flex items-center gap-1 px-3 py-2 text-sm font-medium hover:text-primary',
                 productsLinkStyle && 'hq-typography',
-                pathname.startsWith('/products') && 'text-primary',
+                pathname.startsWith(productsHref) && 'text-primary',
               )}
             >
-              {productsLink?.label || 'Products'}
+              {productsLink?.label || ui.products}
               <ChevronDown className={cn('size-4 transition-transform', megaOpen && 'rotate-180')} aria-hidden />
             </button>
             {megaOpen && (
@@ -138,7 +156,10 @@ export function SiteHeader({
                     const thumb = first?.image || c.image
                     return (
                       <li key={c.slug}>
-                        <Link href={`/products?category=${c.slug}`} className="group block focus-visible:outline-2">
+                        <Link
+                          href={localizeHref(`/products?category=${c.slug}`, locale)}
+                          className="group block focus-visible:outline-2"
+                        >
                           {thumb && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={thumb} alt={first?.name ?? c.name} className="aspect-[4/3] w-full object-contain" loading="lazy" />
@@ -147,7 +168,7 @@ export function SiteHeader({
                             {c.name}
                           </span>
                           <span className="block font-mono text-xs text-muted-foreground">
-                            {count} series
+                            {ui.seriesCount(count)}
                           </span>
                         </Link>
                       </li>
@@ -155,8 +176,8 @@ export function SiteHeader({
                   })}
                 </ul>
                 <div className="mt-5 border-t border-border pt-4">
-                  <Link href="/products" className="text-sm font-medium text-primary hover:underline">
-                    View full product catalog
+                  <Link href={productsHref} className="text-sm font-medium text-primary hover:underline">
+                    {ui.viewFullCatalog}
                   </Link>
                 </div>
               </div>
@@ -183,11 +204,22 @@ export function SiteHeader({
         </nav>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          {showLangSwitch && (
+            <Link
+              href={switchHref}
+              hrefLang={targetLocale === 'zh' ? 'zh-CN' : 'en'}
+              aria-label={locale === 'zh' ? 'Switch to English' : 'Switch language to Chinese'}
+              className="inline-flex h-9 items-center gap-1.5 border border-border px-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <Globe className="size-3.5 text-muted-foreground" aria-hidden />
+              <span>{locale === 'zh' ? 'EN' : 'ZH'}</span>
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             className="inline-flex size-10 items-center justify-center hover:text-primary"
-            aria-label="Search products"
+            aria-label={ui.searchProducts}
           >
             <Search className="size-5" aria-hidden />
           </button>
@@ -195,7 +227,7 @@ export function SiteHeader({
             type="button"
             onClick={() => setQuoteOpen(true)}
             className="relative inline-flex size-10 items-center justify-center hover:text-primary"
-            aria-label={`Open quote list, ${items.length} items`}
+            aria-label={ui.openQuoteList(items.length)}
           >
             <ClipboardList className="size-5" aria-hidden />
             {items.length > 0 && (
@@ -205,10 +237,10 @@ export function SiteHeader({
             )}
           </button>
           <Link
-            href="/contact#rfq-inquiry"
+            href={contactRfqHref}
             className="ml-2 hidden bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-ink sm:inline-flex"
           >
-            Request Quote
+            {ui.requestQuote}
           </Link>
           <button
             ref={mobileBtnRef}
@@ -216,7 +248,7 @@ export function SiteHeader({
             className="inline-flex size-10 items-center justify-center lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-label={mobileOpen ? ui.closeMenu : ui.openMenu}
             onClick={() => setMobileOpen((v) => !v)}
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -229,16 +261,19 @@ export function SiteHeader({
           <ul className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
             <li>
               <Link
-                href="/products"
+                href={productsHref}
                 style={productsLinkStyle}
                 className={cn('block border-b border-border py-3 text-base font-medium', productsLinkStyle && 'hq-typography')}
               >
-                {productsLink?.label || 'Products'}
+                {productsLink?.label || ui.products}
               </Link>
               <ul className="border-b border-border pb-2 pl-4">
                 {categories.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/products?category=${c.slug}`} className="block py-2 text-sm text-muted-foreground">
+                    <Link
+                      href={localizeHref(`/products?category=${c.slug}`, locale)}
+                      className="block py-2 text-sm text-muted-foreground"
+                    >
                       {c.name}
                     </Link>
                   </li>
@@ -259,9 +294,21 @@ export function SiteHeader({
                 </li>
               )
             })}
+            {showLangSwitch && (
+              <li className="border-b border-border py-3">
+                <Link
+                  href={switchHref}
+                  hrefLang={targetLocale === 'zh' ? 'zh-CN' : 'en'}
+                  className="inline-flex items-center gap-2 font-mono text-sm font-medium text-primary"
+                >
+                  <Globe className="size-4" aria-hidden />
+                  {locale === 'zh' ? 'Switch to English (EN)' : 'Chinese (ZH)'}
+                </Link>
+              </li>
+            )}
             <li className="py-3">
-              <Link href="/contact#rfq-inquiry" className="inline-flex bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
-                Request Quote
+              <Link href={contactRfqHref} className="inline-flex bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
+                {ui.requestQuote}
               </Link>
             </li>
           </ul>
