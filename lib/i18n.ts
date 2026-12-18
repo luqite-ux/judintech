@@ -29,7 +29,9 @@ export function localizeHref(href: string, locale: Locale): string {
   ) {
     return href
   }
-  const clean = href.startsWith('/') ? href : `/${href}`
+  let clean = href.startsWith('/') ? href : `/${href}`
+  if (clean === '/index' || clean === '/index.html') clean = '/'
+  if (clean === '/zh/index' || clean === '/zh/index.html') clean = '/zh'
   if (locale === 'en') {
     if (clean === '/zh') return '/'
     if (clean.startsWith('/zh/')) return clean.slice(3)

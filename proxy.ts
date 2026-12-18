@@ -9,6 +9,16 @@ import {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  if (pathname === '/zh/index' || pathname === '/zh/index.html') {
+    const url = request.nextUrl.clone()
+    url.pathname = '/zh'
+    return NextResponse.redirect(url, { status: 308 })
+  }
+  if (pathname === '/index' || pathname === '/index.html') {
+    const url = request.nextUrl.clone()
+    url.pathname = '/'
+    return NextResponse.redirect(url, { status: 308 })
+  }
   const hasPreview = request.cookies.has(PREVIEW_COOKIE)
   const host = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '').toLowerCase()
   const canonicalHost = (process.env.SITE_CONTENT_DOMAIN || 'jiudingmachineryparts.com').trim().toLowerCase()
