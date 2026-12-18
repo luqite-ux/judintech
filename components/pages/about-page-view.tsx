@@ -20,7 +20,7 @@ export async function buildAboutMetadata(locale: Locale): Promise<Metadata> {
       : 'Founded in 2014 in Xinchang, Zhejiang, producing custom CNC feeder stands, shafts, castings and hardware for global machinery builders.')
   const alternates = buildAlternates('/about', locale)
   return {
-    title,
+    title: /judintech|久鼎机械|jiuding/i.test(title) ? { absolute: title } : title,
     description,
     alternates,
     openGraph: { title, description, type: 'website', url: alternates.canonical },

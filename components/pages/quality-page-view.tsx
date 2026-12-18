@@ -18,7 +18,7 @@ export async function buildQualityMetadata(locale: Locale): Promise<Metadata> {
       : 'Incoming material check, in-process verification, sample-matched outgoing inspection and official company business license.')
   const alternates = buildAlternates('/quality', locale)
   return {
-    title,
+    title: /judintech/i.test(title) ? { absolute: title } : title,
     description,
     alternates,
     openGraph: { title, description, type: 'website', url: alternates.canonical },

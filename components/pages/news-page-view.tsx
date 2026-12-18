@@ -18,7 +18,7 @@ export async function buildNewsMetadata(locale: Locale): Promise<Metadata> {
       : 'Manufacturing notes, capability updates and engineering articles from Xinchang County Jiuding Machinery Co., Ltd.')
   const alternates = buildAlternates('/news', locale)
   return {
-    title,
+    title: /judintech/i.test(title) ? { absolute: title } : title,
     description,
     alternates,
     openGraph: { title, description, type: 'website', url: alternates.canonical },

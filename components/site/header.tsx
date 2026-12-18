@@ -118,30 +118,42 @@ export function SiteHeader({
 
         <nav aria-label="Primary" className="hidden flex-1 items-center gap-1 lg:flex">
           <div className="relative" onMouseEnter={openMega} onMouseLeave={scheduleClose}>
-            <button
-              ref={triggerRef}
-              type="button"
-              aria-expanded={megaOpen}
-              aria-haspopup="true"
-              aria-controls="mega-products"
-              onClick={() => setMegaOpen((v) => !v)}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowDown') {
-                  e.preventDefault()
-                  setMegaOpen(true)
-                  requestAnimationFrame(() => links()[0]?.focus())
-                } else if (e.key === 'Escape') setMegaOpen(false)
-              }}
-              style={productsLinkStyle}
-              className={cn(
-                'inline-flex items-center gap-1 px-3 py-2 text-sm font-medium hover:text-primary',
-                productsLinkStyle && 'hq-typography',
-                pathname.startsWith(productsHref) && 'text-primary',
-              )}
-            >
-              {productsLink?.label || ui.products}
-              <ChevronDown className={cn('size-4 transition-transform', megaOpen && 'rotate-180')} aria-hidden />
-            </button>
+            <div className="inline-flex items-center">
+              <Link
+                href={productsHref}
+                aria-current={pathname.startsWith(productsHref) ? 'page' : undefined}
+                style={productsLinkStyle}
+                className={cn(
+                  'inline-flex items-center gap-1 py-2 pl-3 pr-1 text-sm font-medium hover:text-primary',
+                  productsLinkStyle && 'hq-typography',
+                  pathname.startsWith(productsHref) && 'text-primary',
+                )}
+              >
+                {productsLink?.label || ui.products}
+              </Link>
+              <button
+                ref={triggerRef}
+                type="button"
+                aria-expanded={megaOpen}
+                aria-haspopup="true"
+                aria-controls="mega-products"
+                aria-label={productsLink?.label || ui.products}
+                onClick={() => setMegaOpen((v) => !v)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault()
+                    setMegaOpen(true)
+                    requestAnimationFrame(() => links()[0]?.focus())
+                  } else if (e.key === 'Escape') setMegaOpen(false)
+                }}
+                className={cn(
+                  'inline-flex items-center justify-center py-2 pl-0.5 pr-2 text-sm hover:text-primary',
+                  pathname.startsWith(productsHref) && 'text-primary',
+                )}
+              >
+                <ChevronDown className={cn('size-4 transition-transform', megaOpen && 'rotate-180')} aria-hidden />
+              </button>
+            </div>
             {megaOpen && (
               <div
                 id="mega-products"

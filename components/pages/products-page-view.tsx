@@ -18,7 +18,7 @@ export async function buildProductsMetadata(locale: Locale): Promise<Metadata> {
       : 'Browse woodworking feeder stands, CNC mechanical parts, machined castings, ground steel tubes, aluminum parts and hardware fittings.')
   const alternates = buildAlternates('/products', locale)
   return {
-    title,
+    title: /judintech/i.test(title) ? { absolute: title } : title,
     description,
     alternates,
     openGraph: { title, description, type: 'website', url: alternates.canonical },

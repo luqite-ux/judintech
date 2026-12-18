@@ -17,7 +17,7 @@ export async function buildCasesMetadata(locale: Locale): Promise<Metadata> {
       : 'Custom non-standard CNC plates, bushings and heavy cast iron housings exported to Italian woodworking builders and textile OEMs.')
   const alternates = buildAlternates('/cases', locale)
   return {
-    title,
+    title: /judintech/i.test(title) ? { absolute: title } : title,
     description,
     alternates,
     openGraph: { title, description, type: 'website', url: alternates.canonical },

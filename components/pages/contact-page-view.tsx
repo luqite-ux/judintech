@@ -16,7 +16,7 @@ export async function buildContactMetadata(locale: Locale): Promise<Metadata> {
       : 'Send engineering drawings, material grade and target quantity to request a custom machining quotation from JUDINTECH.')
   const alternates = buildAlternates('/contact', locale)
   return {
-    title,
+    title: /judintech/i.test(title) ? { absolute: title } : title,
     description,
     alternates,
     openGraph: { title, description, type: 'website', url: alternates.canonical },

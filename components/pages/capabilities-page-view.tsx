@@ -17,7 +17,7 @@ export async function buildCapabilitiesMetadata(locale: Locale): Promise<Metadat
       : '1,600 sq m plant with 37 machines: RFCZ20 and H36 CNC lathes, DATAN centers, UK gear cutting and LIZZINI cylindrical grinders.')
   const alternates = buildAlternates('/capabilities', locale)
   return {
-    title,
+    title: /judintech/i.test(title) ? { absolute: title } : title,
     description,
     alternates,
     openGraph: { title, description, type: 'website', url: alternates.canonical },
