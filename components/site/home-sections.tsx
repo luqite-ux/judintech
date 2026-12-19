@@ -416,7 +416,7 @@ export function ContactFacts({
   const address =
     tenant?.contactAddress ??
     (locale === 'zh'
-      ? '浙江省绍兴市新昌县南明街道新和南路99号'
+      ? '浙江省绍兴市新昌县南明街道新荷南路99号'
       : 'No. 99 Xinhe South Road, Nanming Subdistrict, Xinchang County, Zhejiang, China')
   const email = tenant?.contactEmail ?? 'info@jiudingmachineryparts.com'
   const emailHref = tenant?.contactEmailHref ?? 'mailto:info@jiudingmachineryparts.com'

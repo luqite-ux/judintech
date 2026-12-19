@@ -77,7 +77,7 @@ export interface LocalizedWorkshopItem {
 }
 
 const zhWorkshop: LocalizedWorkshopItem[] = [
-  { src: verifiedAssets.workshop[0].src, title: '厂区大门', note: '浙江新昌县南明街道新和南路99号', alt: '新昌县久鼎机械有限公司厂区大门' },
+  { src: verifiedAssets.workshop[0].src, title: '厂区大门', note: '浙江新昌县南明街道新荷南路99号', alt: '新昌县久鼎机械有限公司厂区大门' },
   { src: verifiedAssets.workshop[1].src, title: '数控车削产线走廊', note: '多工位数控车床与自动送料配置', alt: '久鼎机械车间数控车削产线' },
   { src: verifiedAssets.workshop[2].src, title: 'DATAN ME1160 加工中心', note: '大行程三轴立式数控铣削加工中心', alt: '配备刀库的 DATAN ME1160 立式加工中心' },
   { src: verifiedAssets.workshop[3].src, title: '铣削与多孔钻加工单元', note: '固定工作台钻孔与二次精加工产线', alt: '车间铣削与多轴钻孔工位' },
@@ -327,7 +327,7 @@ export function getUiText(locale: Locale) {
         {
           tag: '01 · 出口配套',
           title: '意大利木工机械长期合作伙伴',
-          desc: '稳定供应多轴送料机支架、镀铬立柱及精加工铸铁夹紧座，按标准出口托盘（JD179-02 / JD179-05）打托发运。',
+          desc: '稳定供应多轴送料机支架、钢管立柱及精加工铸铁夹紧座，按标准出口托盘（JD179-02 / JD179-05）打托发运。',
         },
         {
           tag: '02 · 国内整机厂配套',
@@ -487,7 +487,7 @@ export function getUiText(locale: Locale) {
         {
           tag: '01 · 意大利木工机械出口',
           title: '送料机支架与精密轴类',
-          desc: '面向欧洲木工机械产线的多轴铰接送料机总成与镀铬立柱，按 JD179-02 / JD179-05 标准出口托盘打托发运。',
+          desc: '面向欧洲木工机械产线的多轴铰接送料机总成与钢管立柱，按 JD179-02 / JD179-05 标准出口托盘打托发运。',
         },
         {
           tag: '02 · 国内纺织机械整机厂',
@@ -636,7 +636,7 @@ export function getUiText(locale: Locale) {
       {
         tag: '01 · EXPORT SUPPLY',
         title: 'Italian Woodworking Machinery Partners',
-        desc: 'Long-term supply of multi-axis feeder stands, chrome support columns and machined cast brackets packed on export pallets (JD179-02 / JD179-05).',
+        desc: 'Long-term supply of multi-axis feeder stands, steel tube columns and machined cast brackets packed on export pallets (JD179-02 / JD179-05).',
       },
       {
         tag: '02 · DOMESTIC OEM',
@@ -796,7 +796,7 @@ export function getUiText(locale: Locale) {
       {
         tag: '01 · ITALY WOODWORKING EXPORT',
         title: 'Feeder Stands & Precision Shafts',
-        desc: 'Multi-axis articulated feeder assemblies and hard-chrome columns palletized for European woodworking equipment lines (JD179-02 / JD179-05).',
+        desc: 'Multi-axis articulated feeder assemblies and steel tube columns palletized for European woodworking equipment lines (JD179-02 / JD179-05).',
       },
       {
         tag: '02 · DOMESTIC TEXTILE OEM',

@@ -93,7 +93,7 @@ export async function HomePageView({ locale }: { locale: Locale }) {
       address: {
         streetAddress:
           locale === 'zh'
-            ? '南明街道新和南路99号'
+            ? '南明街道新荷南路99号'
             : 'No. 99 Xinhe South Road, Nanming Subdistrict',
         addressLocality: locale === 'zh' ? '绍兴市新昌县' : 'Xinchang County, Shaoxing',
         addressRegion: locale === 'zh' ? '浙江省' : 'Zhejiang',
